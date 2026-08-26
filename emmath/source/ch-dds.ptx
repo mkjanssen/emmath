@@ -38,11 +38,11 @@
     </p>
 
     <definition xml:id="def-sequence">
-      <index>sequence</index>
-      <index>
+      <idx>sequence</idx>
+      <idx>
         <h>sequence</h>
         <h>terms of</h>
-      </index>
+      </idx>
       <statement>
         <p>
           A <term>sequence</term> is an ordered list of numbers, called <term>terms</term>.

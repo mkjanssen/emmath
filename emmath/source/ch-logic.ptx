@@ -41,12 +41,12 @@
 
 
     <definition>
-      <index>proposition</index>
-      <index>
+      <idx>proposition</idx>
+      <idx>
         <h>proposition</h>
         <h>elementary</h>
-      </index>
-      <index>logical connectives</index>
+      </idx>
+      <idx>logical connectives</idx>
       <p>
         A <term>proposition</term> is a declarative sentence which is either true or false, but not both.
         An <term>elementary proposition</term> is a sentence with a subject and a verb, but no connectives (such as <em>and, or, not, if-then,</em> or <em>if-and-only-if</em>).
@@ -98,11 +98,11 @@
     </p>
 
     <definition>
-      <index>negation</index>
-      <index>
+      <idx>negation</idx>
+      <idx>
         <h>logical connectives</h>
         <h>negation</h>
-      </index>
+      </idx>
       <statement>
         <p>
           Suppose <m>P</m> and <m>Q</m> are statements (e.g., like those in
@@ -146,11 +146,11 @@
     </definition>
 
     <definition>
-      <index>and</index>
-      <index>
+      <idx>and</idx>
+      <idx>
         <h>logical connectives</h>
         <h>and</h>
-      </index>
+      </idx>
       <statement>
         <p>
           The <term>conjunction</term> of <m>P</m> and <m>Q</m>, denoted <m>P \land Q</m> and read <q>
@@ -225,11 +225,11 @@
     </definition>
 
     <definition>
-      <index>or</index>
-      <index>
+      <idx>or</idx>
+      <idx>
         <h>logical connectives</h>
         <h>or</h>
-      </index>
+      </idx>
       <statement>
 
         <p>
@@ -374,13 +374,13 @@
     </p>
 
     <definition xml:id="def-implications">
-      <index>implication</index>
-      <index>if-then</index>
-      <index>conditional statements</index>
-      <index>
+      <idx>implication</idx>
+      <idx>if-then</idx>
+      <idx>conditional statements</idx>
+      <idx>
         <h>logical connectives</h>
         <h>implies</h>
-      </index>
+      </idx>
       <p>
         Let <m>P</m> and <m>Q</m> be statements.
         The <term>implication</term>, "<m>P</m> implies <m>Q</m>" (or "if <m>P</m>, then <m>Q</m>") is denoted <m>P\Rightarrow Q</m>, and is false only when <m>P</m> is true but <m>Q</m> is false.
@@ -499,7 +499,7 @@
     </p>
 
     <activity>
-      <index>vacuous truth</index>
+      <idx>vacuous truth</idx>
       <statement>
         <p>
           Suppose your professor promises that, if everyone has solved a Rubik's cube by Friday, then they will bring snacks to class<fn>This is purely hypothetical.</fn>.
@@ -539,7 +539,7 @@
 
 
     <exploration>
-      <index>contrapositive</index>
+      <idx>contrapositive</idx>
       <statement>
         <p>
           Let <m>P</m> and <m>Q</m> be statements.
@@ -995,7 +995,7 @@
 
 
       <p>
-        <index>incompleteness theorems</index>
+        <idx>incompleteness theorems</idx>
         In the early 1930s, the Austrian mathematical logician Kurt Gödel revolutionized mathematical logic with his two <term>incompleteness theorems</term>.
         Informally, first incompleteness theorem states that any sufficiently strong, consistent formal system contains undecidable statements.
         That is, there are sensible statements, such as the one raised in

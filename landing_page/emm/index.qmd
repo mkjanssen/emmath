@@ -1,0 +1,8 @@
+---
+title: "Explorations in Modern Mathematics"
+---
+
+Welcome to the home of _Explorations in Modern Mathematics_, an OER written by [Mike Janssen](https://mkjanssen.org).
+
+
+View the [current version of the text](emm/).

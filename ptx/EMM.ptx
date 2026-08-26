@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en-US">
-  <docinfo>
-<macros>
-{\labelitemi}{$\diamond$}
-\def\arraystretch{1.5}
-\newcommand{\contentsfinish}{}
-\newcommand{\separator}{\begin{center}\rule{\columnwidth}{\arrayrulewidth}\end{center}}
-\newcommand{\tosay}[1]{\begin{center}\text{\fbox{\scriptsize{#1}}}\end{center}}
+	<docinfo>
+		<macros>
+			{\labelitemi}{$\diamond$}
+			\def\arraystretch{1.5}
+			\newcommand{\contentsfinish}{}
+			\newcommand{\separator}{\begin{center}\rule{\columnwidth}{\arrayrulewidth}\end{center}}
+			\newcommand{\tosay}[1]{\begin{center}\text{\fbox{\scriptsize{#1}}}\end{center}}
 \renewcommand{\cftsecfont}{}
 \renewcommand{\cftsecpagefont}{}
 \renewcommand{\descriptionlabel}[1]{\hspace{\labelsep}\smallcaps{#1}}
@@ -220,13 +220,13 @@
       
 	
 	
-    <part xml:id="part-play">
+    <!-- <part xml:id="part-play">
 	<title>Play</title>
 	<introduction>
 		<p>
 			
 		</p>
-	</introduction>
+	</introduction> -->
 	
 	
 	<chapter xml:id="chap-cube">
@@ -885,7 +885,7 @@
 						<li>What is the order of the move?</li>
 						<li>Practice the move until you can reliably execute it.</li>
 					</ol>
-					<figure xml:id="fig-cube-move-e">
+					<figure xml:id="fig-cube-move-er">
 						<image xml:id="img-cube-move-er" source="./images/grey_cube.svg" width="50%" />
 						<caption>A blank cube.</caption>
 					</figure>
@@ -1020,8 +1020,8 @@
 						<li>What is the order of the move?</li>
 						<li>Practice the move until you can reliably execute it.</li>
 					</ol>
-					<figure xml:id="fig-cube-move-e">
-						<image xml:id="img-cube-move-er" source="./images/grey_cube.svg" width="50%" />
+					<figure xml:id="fig-cube-move-co">
+						<image xml:id="img-cube-move-co" source="./images/grey_cube.svg" width="50%" />
 						<caption>A blank cube.</caption>
 					</figure>
 				</statement>
@@ -1045,7 +1045,7 @@
 			</heuristic>
 			
 			
-			<exploration xml:id="expl-cube-move-co">
+			<exploration xml:id="expl-cube-move-eo">
 				<title>Reorienting Edges</title>
 				<statement>
 					<p>
@@ -1058,8 +1058,8 @@
 						<li>What is the order of the move?</li>
 						<li>Practice the move until you can reliably execute it.</li>
 					</ol>
-					<figure xml:id="fig-cube-move-e">
-						<image xml:id="img-cube-move-er" source="./images/grey_cube.svg" width="50%" />
+					<figure xml:id="fig-cube-move-eo">
+						<image xml:id="img-cube-move-eo" source="./images/grey_cube.svg" width="50%" />
 						<caption>A blank cube.</caption>
 					</figure>
 				</statement>
@@ -1149,12 +1149,12 @@
 		
 	</chapter>
 	
-	</part>
+	<!-- </part> -->
 			
 			
 
 		
-	<part xml:id="part-truth">
+	<!-- <part xml:id="part-truth">
 			<title>Truth</title>
 			
 			<introduction>
@@ -1178,7 +1178,7 @@
 				<p>
 					We again acknowledge our enormous debt to <em><url href="https://www.artofmathematics.org/books/truth-reasoning-certainty-and-proof">Discovering the Art of Mathematics: Truth, Reasoning, Certainty, and Proof</url></em> by Fleron, Hotchkiss, Ecke, and von Renesse.
 				</p>
-			</introduction>
+			</introduction> -->
 			
 			<chapter xml:id="chap-reasoning">
 				<title>Inductive and Deductive Reasoning</title>
@@ -2646,11 +2646,11 @@
 		
 		
 		
-		</part>
+		<!-- </part> -->
 		
 		
 		
-		<part xml:id="part-power">
+		<!-- <part xml:id="part-power">
 			<title>Power</title>
 			
 			<introduction>
@@ -2681,10 +2681,10 @@
 					And in <xref ref="chap-coding" />, we will use ancient ideas from number theory to talk about how to reliably transmit information in the digital age.
 				</p>
 			
-			</introduction>
+			</introduction> -->
 			
 			 <chapter xml:id="chap-dynamical-systems">
-				 <title>Discrete Dynamical Systems</title>
+				 <title>Dynamical Systems</title>
 				 
 				 
 				 <introduction>
@@ -3346,7 +3346,7 @@
 										Second, assume that that those infected don't infect others until the next five day period.
 									</p>
 									<p>
-										Let <m>C_t</m> be the number of cases I've caused after <m>t</m> five-day periods. Assume <m>C_0 = 1</m> (me).
+										Let <m>C_t</m> be the number of cases Sam caused after <m>t</m> five-day periods. Assume <m>C_0 = 1</m> (Sam).
 									</p>
 									<ol>
 										<li>Explain why <m>C_1 = r_0 C_0 = r_0</m>.</li>
@@ -3454,6 +3454,81 @@
 						
 						</exercises>
 					 
+				 </section>
+				 
+				 
+				 <section xml:id="sec-cx-fractals">
+				 	<title>Complex Numbers and Fractals</title>
+					 
+					 <assemblage>
+						 <title>Motivating Questions</title>
+						 <p>
+							 <statement>
+								 In this section, we will explore the following questions.
+								 <ol>
+										<li>What is a complex number, and how do we represent them, both geometrically and arithmetically?</li>
+									   <li>What is a fractal? What are some examples of fractals?</li>
+									   <li>What is <q>sensitive dependence on initial conditions</q>?</li>
+									   
+								 </ol>
+							 </statement>
+						 </p>
+					 </assemblage>
+					 
+					 <p>
+					 	In this section, we will explore other types of dynamical systems.
+						We will see that even though these systems are deterministic, they can still generate surprising<endash />even chaotic<endash />behavior.
+					 </p>
+					 
+					 <p>
+					 	To begin, we review the basics of complex numbers.
+					 </p>
+					 
+					 
+					<subsection xml:id="subsec-cx-arithmetic-geometry">
+						<title>The Arithmetic and Geometry of Complex Numbers</title>
+						
+						
+						<definition xml:id="def-cx-number">
+							<idx>complex number</idx>
+							<idx><h>complex number</h><h>real part</h></idx>
+							<idx><h>complex number</h><h>imaginary part</h></idx>
+							<p>
+								Let <m>a</m> and <m>b</m> be real numbers.
+								The <term>complex number</term> with <term>real part</term> <m>a</m> and <term>imaginary part</term> <m>b</m> is the expression of the form <m>a+bi</m>, where <m>i^2 = -1</m>.
+							</p>
+						</definition>
+						
+						<p>
+						<idx><h>complex number</h><h>addition</h></idx>
+						<idx><h>complex number</h><h>subtraction</h></idx>
+						<idx><h>complex number</h><h>multiplication</h></idx>
+							It is straightforward to add, subtract, and multiply complex numbers according to the following rules: given complex numbers <m>a+bi</m> and <m>c+di</m>, we define:							
+						</p>
+						<md>
+							<mrow> (a+bi) \pm (c+di) \amp = (a+c) + (b+d)i</mrow>
+							<mrow> (a+bi) \cdot (c+di) \amp = (ac-bd) + (ad+bc)i</mrow>
+						</md>
+						
+						<activity>
+							<statement>
+								<p>
+									Perform the following operations.
+								</p>
+								<ol>
+									<li><m>(3 + 4i) + (1 + 2i)</m></li>
+									<li><m>(5 + 7i) - (2 + 3i)</m></li>
+									<li><m>(2+3i)\cdot (2-3i)</m></li>
+									<li><m>(-1 + 6i) + (3 - 2i)</m></li>
+									<li><m>(2 + 3i)\cdot (4 + i)</m></li>
+								</ol>
+							</statement>
+						</activity>
+						
+						
+					</subsection>
+				 	
+				 
 				 </section>
 				 
 				 
@@ -4876,11 +4951,11 @@
 				 
 			
 			
-		</part>
+		<!-- </part> -->
 		
 		
 		
-		<part xml:id="part-justice">
+		<!-- <part xml:id="part-justice">
 			<title>Justice</title>
 			
 			<introduction>
@@ -4891,13 +4966,13 @@
 				<p>
 					An example of this involves recent mathematical explorations of democracy.
 					In <xref ref="chap-voting" />, we will consider mathematical analyses of various methods of choosing winner(s) of elections and discuss the question: is there a single best, fairest system?
-					<!-- In <xref ref="chap-apportionment" />, we will explore the systems of assigning representatives to geographical areas that have been employed throughout U.S. history.
+					In <xref ref="chap-apportionment" />, we will explore the systems of assigning representatives to geographical areas that have been employed throughout U.S. history.
 					And in <xref ref="chap-redistricting" />, we'll explore the process of drawing new districts based on shifting populations to ensure that those geographical areas are represented fairly. -->
-				</p>
+				<!-- </p>
 				<p>
 					As we will see, mathematics helps us explore these questions, but it cannot provide perfect answers, as human desires<mdash />for justice, fairness, and equity<mdash /> are not mathematical constructs.
 				</p>
-			</introduction>
+			</introduction> -->
 			
 			<chapter xml:id="chap-voting">
 				<title>Voting</title>
@@ -5067,7 +5142,7 @@
 										Three possible combinations of votes by Jim, Pam, and Kevin are presented in <xref ref="table-officevote" />.
 									</p>
 						
-									<table xml:id="table-bluthvote">
+									<table xml:id="table-officevote">
 								  	<title>
 										The results of Toby's voting system.
 								  	</title>
@@ -5287,7 +5362,7 @@
 				<section xml:id="sec-plurality-borda">
 					<title>Plurality and the Borda Count</title>
 					
-					
+					<worksheet>
 					<assemblage>
 						<title>Motivating Questions</title>
 						<p>
@@ -5444,9 +5519,9 @@
 							</p>
 							<ol>
 								<li>Suppose Kevin wins with 6,000 votes out of 76,328 cast. Did he receive a majority of the votes cast for mayor? (You may want to convince yourself that this is possible!) What percentage of the overall vote did he receive?</li>
-								<li>What is the <em>smallest</em> number of votes Kevin could have received and still won the election? (Be careful!)</li>
+								<li>What is the <em>smallest</em> number of votes Kevin could have received and still won the election under the plurality method? (Be careful!)</li>
 								<li>Under the scenario described in the previous question, what is the <em>largest</em> number of voters who could have preferred Kevin <em>least</em> among all 13 candidates and still left him with a chance at winning the election?</li>
-								<li>Using your answers to the previous question, carefuly articulate a critique of the plurality method.</li>
+								<li>Using your answers to the previous question, carefully articulate a critique of the plurality method.</li>
 							</ol>
 						</statement>
 					</exploration>
@@ -5693,7 +5768,7 @@
 						<activity xml:id="act-dmprez2">
 							<statement>
 								<p>
-									Controversy at the Dunder Mifflin!
+									Controversy at the Dunder Mifflin board!
 									Due to some shenanigans involving a major shareholder, the election displayed in <xref ref="table-dmprez" /> has to be rerun. The following preference schedule is produced.
 								</p>
 								<table xml:id="table-dmprez2">
@@ -5860,6 +5935,8 @@
 					
 					</subsection>
 					
+					</worksheet>
+					
 					
 					<exercises>
 					
@@ -6012,7 +6089,7 @@
 				<section xml:id="sec-pwc-irv">
 					
 					<title>Pairwise Comparisons and Instant Runoff Voting</title>
-					
+					<worksheet>
 					<assemblage>
 						<title>Motivating Questions</title>
 						<p>
@@ -6767,7 +6844,7 @@
 							</table>
 						</statement>
 					</activity>
-					
+				
 					
 					</subsection>
 					
@@ -7063,7 +7140,7 @@
 					</conclusion>
 					
 					</subsection>
-					
+					</worksheet>
 					<exercises>
 						
 						<exercise>
@@ -8221,7 +8298,7 @@
 			
 			
 			
-		</part>
+		<!-- </part> -->
 		
 		
 		

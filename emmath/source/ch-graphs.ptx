@@ -35,7 +35,7 @@
         The study of graph theory often traces its roots to a historical problem known as the Seven Bridges of Königsberg, and its solution by the mathematician Leonhard Euler.
       </p>
 
-      <investigation permid="dGT">
+      <investigation>
         <idx>
           <h>Seven Bridges of Königsberg</h>
         </idx>
@@ -46,7 +46,7 @@
           <h>puzzle</h>
           <h>seven bridges</h>
         </idx>
-        <p permid="uFe">
+        <p>
           In the town of Königsberg in Prussia,
           there was a river containing two islands.
           The islands were connected to the banks of the river by seven bridges
@@ -57,10 +57,10 @@
           was it possible to plan a walk so that you cross each bridge once and only once?
         </p>
 
-        <sidebyside width="80%" permid="YXa">
+        <sidebyside width="80%">
 
           <figure xml:id="fig-bridges">
-            <image xml:id="gt-bridges-art" permid="fwg" source="./images/gt-bridges-art.svg" />
+            <image xml:id="gt-bridges-art" source="./images/gt-bridges-art.svg" />
             <caption>The seven bridges (credit: Oscar Levin)</caption>
           </figure>
 
@@ -333,7 +333,7 @@
       </activity>
 
       <definition>
-        <index>planar graph</index>
+        <idx>planar graph</idx>
         <statement>
           <p>
             A graph is called <term>planar</term> if it is <em>possible</em> to draw the graph in such a way that none of the edges cross.
@@ -405,6 +405,20 @@
         Another application of planar graphs arises when deciding how to color a map. A useful coloring must not color states that share a common border (that is, a part of their boundary) with the same color (otherwise it’s difficult to tell where one starts and another begins!). However, an efficient mapmaker might wonder how many colors are needed to color any world map so that no countries which share a border are given the same color.
 
       </p>
+      
+      <figure xml:id="fig-graph-coloring-sandbox">
+        <caption>
+          Click a vertex or region to cycle it through the available colours;
+          adjacent pairs that share a colour are joined by a red dashed line.
+        </caption>
+        <interactive xml:id="int-graph-coloring"
+                     platform="javascript"
+                     width="100%"
+                     aspect="10:16"
+                     source="graph-coloring.js">
+          <slate xml:id="gc-slate" surface="div" aspect="10:15"/>
+        </interactive>
+      </figure>
 
       <exploration>
         <statement>
@@ -720,7 +734,7 @@
     </p>
 
     <definition xml:id="def-tree">
-      <index>tree</index>
+      <idx>tree</idx>
       <p>
         A connected graph <m>T(V,E)</m> that does not contain any cycles is known as a <term>tree</term>.
       <aside>A graph <m>F(V,E)</m> that does not contain any cycles is known as a <term>forest</term>. Yes, a forest is a collection of trees.</aside>
@@ -933,7 +947,7 @@
           <ol>
             <li>Calculate the distance from each state capital to the others. Use this information to create a weighted graph.</li>
             <li>Calculate a minimum weight spanning tree of the graph you just found.</li>
-            <li>How could this minimum wieght spanning tree be useful?</li>
+            <li>How could this minimum weight spanning tree be useful?</li>
           </ol>
         </statement>
       </exercise>

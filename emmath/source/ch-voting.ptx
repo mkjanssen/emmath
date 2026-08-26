@@ -48,7 +48,7 @@
 
 
     <investigation xml:id="invest-dictatorship">
-      <index>dictatorship</index>
+      <idx>dictatorship</idx>
       <statement>
         <p>
           If
@@ -94,7 +94,7 @@
 
 
     <investigation xml:id="invest-imposedrule">
-      <index>imposed rule</index>
+      <idx>imposed rule</idx>
       <statement>
         <p>
           If a dictatorship isn't your style, try this one: before the election runs and the citizens of Scranton vote, it is decided that Angela will win.
@@ -119,7 +119,7 @@
     </p>
 
     <investigation xml:id="invest-minorityrule">
-      <index>minority rule</index>
+      <idx>minority rule</idx>
       <statement>
         <p>
           Consider the following system. Each citizen of Scranton votes, and the votes are counted. The winner is the candidate with the <em>smallest</em> number of votes.
@@ -138,7 +138,7 @@
 
 
     <p>
-      <index>fairness criteria</index>
+      <idx>fairness criteria</idx>
       In our quest for a mathematically just voting system, we will find it helpful to define certain desirable qualities for a fair and just system to satisfy.
       <em>However</em>: When we say that a voting system satisfies a certain criterion, we mean that it <em>always</em> satisfies it; that is, it can never violate that criterion.
       We will refer to these important criteria as <term>fairness criteria</term>. We have already observed a few important criteria that we now formally define.
@@ -146,18 +146,18 @@
 
 
     <definition xml:id="def-fairness1">
-      <index>
+      <idx>
         <h>fairness criteria</h>
         <h>anonymous</h>
-      </index>
-      <index>
+      </idx>
+      <idx>
         <h>fairness criteria</h>
         <h>neutral</h>
-      </index>
-      <index>
+      </idx>
+      <idx>
         <h>fairness criteria</h>
         <h>monotone</h>
-      </index>
+      </idx>
       <p>
         A voting system for a two-candidate election is <term>anonymous</term> if it treats all voters equally. That is, if any two voters switched their votes, the outcome of the election should remain the same.
       </p>
@@ -495,14 +495,14 @@
         </activity>
 
         <p>
-          <index>spoiler candidate</index>
+          <idx>spoiler candidate</idx>
           In fact, many political scientists believe that Ralph Nader was a <em>spoiler candidate</em> for Gore in 2000; that is, they believe that a large percentage of the Nader voters likely would have voted for Gore if Nader had not been on the ballot.
           In this section, we'll explore the wrinkles introduced by additional candidates, and develop alternative systems for choosing winners of elections.
           First, we'll define an important term for a concept you are likely already familiar with.
         </p>
 
         <definition xml:id="def-plurality">
-          <index>plurality</index>
+          <idx>plurality</idx>
           <p>
             A candidate in an election who receives more votes than any of the other candidates is said to receive a <term>plurality</term> of the votes cast.
           </p>
@@ -526,15 +526,15 @@
         </p>
 
         <definition xml:id="def-majoritypluralityrule">
-          <index>
+          <idx>
             <h>majority rule</h>
             <h>with more than two candidates</h>
-          </index>
-          <index>plurality method</index>
-          <index>
+          </idx>
+          <idx>plurality method</idx>
+          <idx>
             <h>voting system</h>
             <h>plurality method</h>
-          </index>
+          </idx>
           <statement>
             <p>
               Consider an election with more than two candidates.
@@ -581,7 +581,7 @@
         </exploration>
 
         <!-- <exploration xml:id="expl-office-voting">
-          <index>societal preference order</index>
+          <idx>societal preference order</idx>
           <statement>
             <p>
               Twenty-one people filed paperwork with the U.S. Federal Election Commission as candidates for the 2016 Republication nomination for president.
@@ -613,7 +613,7 @@
         </p>
 
         <p>
-          <index>preference order</index>
+          <idx>preference order</idx>
           We will therefore explore methods of voting and fairness criteria that account for a full top-to-bottom ranking of candidates by voters, called a <term>preference order</term>.
           If there are three candidates in an election, say Michael, Angela, and Stanley, and my preference order is that Michael is my top candidate, Stanley my second choice, and Angela my third, we may write <m>M \succ S \succ A</m>, where the symbol <m>\succ</m> means "is preferred to".
         </p>
@@ -628,7 +628,7 @@
         </activity>
 
         <p>
-          <index>preference ballot</index>
+          <idx>preference ballot</idx>
           Since our voters will be casting <term>preference ballots</term>, we need a different way of displaying the votes cast.
         </p>
 
@@ -780,11 +780,11 @@
         </p>
 
         <definition>
-          <index>Borda count</index>
-          <index>
+          <idx>Borda count</idx>
+          <idx>
             <h>voting system</h>
             <h>Borda count</h>
-          </index>
+          </idx>
           <p>
             Consider an election with <m>N</m> candidates.
             The <term>Borda count</term> works as follows.
@@ -927,11 +927,11 @@
         </p>
 
         <definition xml:id="def-majoritycriterion">
-          <index>majority criterion</index>
-          <index>
+          <idx>majority criterion</idx>
+          <idx>
             <h>fairness criteria</h>
             <h>majority</h>
-          </index>
+          </idx>
           <p>
             A voting system satisfies the <term>majority criterion</term> if whenever a candidate is ranked first by a majority of voters, that candidate will be ranked first in the resulting societal preference order.
           </p>
@@ -955,18 +955,18 @@
 
 
         <definition xml:id="def-fairness2">
-          <index>
+          <idx>
             <h>fairness criteria</h>
             <h>anonymous</h>
-          </index>
-          <index>
+          </idx>
+          <idx>
             <h>fairness criteria</h>
             <h>majority</h>
-          </index>
-          <index>
+          </idx>
+          <idx>
             <h>fairness criteria</h>
             <h>neutral</h>
-          </index>
+          </idx>
           <ul>
             <li>A voting system is <term>anonymous</term> if it treats all of the voters equally, meaning that if any two voters traded <em>preference orders</em>, the outcome of the election (and the resulting societal preference order) would remain the same.</li>
             <li>A voting system is <term>neutral</term> if it treats all of the candidates equally, meaning that if <em>every</em> voter switched the positions of two particular candidates in their individual preference orders, the positions of these two candidates would switch in the resulting societal preference order as well.</li>
@@ -2098,7 +2098,7 @@
         </p>
 
         <definition xml:id="def-mono-crit">
-          <index>monotonicity criterion</index>
+          <idx>monotonicity criterion</idx>
           <statement>
             <p>
               A voting system is said to satisfy the <term>monotonicity criterion</term> if when a candidate <m>X</m> wins, and on a recount or reelection, only changes favorable to <m>X</m> occur, then <m>X</m> will still win.

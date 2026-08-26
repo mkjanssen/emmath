@@ -98,19 +98,19 @@
 
 
       <definition>
-        <index>cubie</index>
-        <index>
+        <idx>cubie</idx>
+        <idx>
           <h>cubie</h>
           <h>center</h>
-        </index>
-        <index>
+        </idx>
+        <idx>
           <h>cubie</h>
           <h>corner</h>
-        </index>
-        <index>
+        </idx>
+        <idx>
           <h>cubie</h>
           <h>edge</h>
-        </index>
+        </idx>
         <statement>
           <p>
             The little cubes which make up the Cube are often called <term>cubies</term>. The cubies located at the corners are imaginatively called <term>corner cubies</term>, the cubies located at the centers <term>center cubies</term>, and the others <term>edge cubies</term>.
@@ -258,12 +258,12 @@
       </p>
 
       <definition xml:id="def-cube-face">
-        <index>Cube face</index>
-        <index>face</index>
-        <index>
+        <idx>Cube face</idx>
+        <idx>face</idx>
+        <idx>
           <h>Cube face</h>
           <h>solved</h>
-        </index>
+        </idx>
         <statement>
           <p>
             A <term>face</term> of the Cube refers to one of its sides.
@@ -294,12 +294,12 @@
       </p>
 
       <definition xml:id="def-cube-layer">
-        <index>Cube layer</index>
-        <index>layer</index>
-        <index>
+        <idx>Cube layer</idx>
+        <idx>layer</idx>
+        <idx>
           <h>Cube layer</h>
           <h>solved</h>
-        </index>
+        </idx>
         <statement>
           <p>
             A <term>layer</term> of the Cube consists of a face and all of the stickers on Cubies which compose the face.
@@ -439,10 +439,10 @@
       </p>
 
       <definition xml:id="def-face-moves">
-        <index>
+        <idx>
           <h>Cube move</h>
           <h>face rotation</h>
-        </index>
+        </idx>
         <statement>
           <p>
             A given face name, e.g., <m>R</m>, describes a <m>90^\circ</m> clockwise turn of that face, <em>as you look at the face</em>.
@@ -490,10 +490,10 @@
       </p>
 
       <definition xml:id="def-order">
-        <index>
+        <idx>
           <h>Cube move</h>
           <h>order</h>
-        </index>
+        </idx>
         <statement>
           <p>
             The <term>order</term> of a cube move <m>M</m> is the least number of times <m>n \gt 1</m> that <m>M</m> can be repeated before a solved Cube is solved again.
@@ -615,10 +615,10 @@
     </heuristic>
 
     <exploration xml:id="expl-cube-move-cr">
-      <index>
+      <idx>
         <h>Cube move</h>
         <h>moving corners</h>
-      </index>
+      </idx>
       <statement>
         <p>
           The Cube move described in
@@ -655,10 +655,10 @@
     </p>
 
     <definition xml:id="def-sr">
-      <index>
+      <idx>
         <h>Cube move</h>
         <h>middle slice</h>
-      </index>
+      </idx>
       <statement>
         <p>
           By <m>S_R</m> we mean a clockwise rotation of the (vertical) middle slice <em>as we look at the right face</em>.
@@ -678,10 +678,10 @@
 
 
     <heuristic xml:id="cube-move-er">
-      <index>
+      <idx>
         <h>Cube move</h>
         <h>moving edges</h>
-      </index>
+      </idx>
       <title>Moving Edges</title>
       <statement>
         <p>
@@ -834,10 +834,10 @@
     </p>
 
     <heuristic xml:id="cube-move-co">
-      <index>
+      <idx>
         <h>Cube move</h>
         <h>reorienting corners</h>
-      </index>
+      </idx>
       <statement>
         <p>
           Consider the following sequence of Cube moves.
@@ -879,10 +879,10 @@
     </p>
 
     <heuristic xml:id="cube-move-eo">
-      <index>
+      <idx>
         <h>Cube move</h>
         <h>reorienting edges</h>
-      </index>
+      </idx>
       <statement>
         <p>
           Consider the following sequence of Cube moves.

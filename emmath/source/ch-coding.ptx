@@ -59,11 +59,11 @@
     </hypothesis>
 
     <assemblage xml:id="thm-divalg">
-      <index>division algorithm</index>
-      <index>dividend</index>
-      <index>divisor</index>
-      <index>quotient</index>
-      <index>remainder</index>
+      <idx>division algorithm</idx>
+      <idx>dividend</idx>
+      <idx>divisor</idx>
+      <idx>quotient</idx>
+      <idx>remainder</idx>
       <title>The Division Algorithm</title>
       <p>
         <statement>
@@ -125,9 +125,9 @@
     </p>
 
     <definition xml:id="def-congruence">
-      <index>congruence modulo <m>m</m>
-      </index>
-      <index>modulus</index>
+      <idx>congruence modulo <m>m</m>
+      </idx>
+      <idx>modulus</idx>
       <statement>
         <p>
           Let <m>a,b</m> be integers and <m>m \gt 1</m> an integer.
@@ -268,7 +268,7 @@
       <exercise>
         <statement>
           <p>
-            Find all solutions to the congruence <m>6x \equiv 5\mod 15</m>.
+            Find all solutions to the congruence <m>6x \equiv 9\mod 15</m>.
           </p>
         </statement>
       </exercise>

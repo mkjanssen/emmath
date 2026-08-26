@@ -13,15 +13,15 @@
 <xsl:import href="./core/pretext-html.xsl"/>
 
 <!-- List Chapters and Sections in sidebar Table of Contents -->
-<xsl:param name="toc.level" select="'2'" />
+<!-- <xsl:param name="toc.level" select="'2'" /> -->
 
 <!-- Examples and inline exercises are knowlized by default -->
 <!-- We disable this behavior  -->
-<xsl:param name="html.knowl.example" select="'no'" />
-<xsl:param name="html.knowl.exercise.inline" select="'no'" />
+<!-- <xsl:param name="html.knowl.example" select="'no'" />
+<xsl:param name="html.knowl.exercise.inline" select="'no'" /> -->
 
 <!-- Exercises may have hint, answer, and solution -->
-<xsl:param name="exercise.divisional.statement" select="'yes'" />
+<!-- <xsl:param name="exercise.divisional.statement" select="'yes'" />
 
 <xsl:param name="exercise.divisional.hint" select="'yes'" />
 <xsl:param name="exercise.divisional.answer" select="'no'" />
@@ -34,7 +34,7 @@
 <xsl:param name="project.statement" select="'yes'" />
 <xsl:param name="project.hint" select="'yes'" />
 <xsl:param name="project.answer" select="'no'" />
-<xsl:param name="project.solution" select="'no'" /> 
+<xsl:param name="project.solution" select="'no'" />  -->
 
 
 <!-- Specify the color scheme to use for HTML -->
@@ -43,6 +43,6 @@
 <!-- Kill all proofs in output -->
 <xsl:template match="proof" />
 
-<xsl:param name="debug.project.number" select="'true'" />
+<!-- <xsl:param name="debug.project.number" select="'true'" /> -->
 
 </xsl:stylesheet>

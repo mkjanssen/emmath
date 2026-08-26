@@ -80,7 +80,7 @@
 
 
     <definition>
-      <index>inductive reasoning</index>
+      <idx>inductive reasoning</idx>
       <p>
         <term>Inductive reasoning</term> is the process of drawing general conclusions from particular instances, generally known as <term>data</term>.
       </p>

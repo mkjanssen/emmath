@@ -22,10 +22,14 @@
   <!-- <appendix> <title>List of Symbols</title> <notation-list/> </appendix> -->
 
   <!-- <index> <title>Index</title> <index-list/> </index> -->
-
-  <colophon>
+    <references>
+    <biblio xml:id="Su2020">
+      F. E. Su, C. Jackson, <em>Mathematics for Human Flourishing</em>. Yale University Press, 2020.
+    </biblio>
+  </references>
+  <!-- <colophon>
     <p> This book was authored in
       <pretext />.
     </p>
-  </colophon>
+  </colophon> -->
 </backmatter>

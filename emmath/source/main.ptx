@@ -28,7 +28,7 @@
 
     <xi:include href="./ch-voting.ptx" />
     
-    <xi:include href="./ch-geometry.ptx" />
+    <xi:include href="./ch-fractals.ptx" />
 
     <!-- Include backmatter -->
     <xi:include href="./backmatter.ptx" />

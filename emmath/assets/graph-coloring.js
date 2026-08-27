@@ -1,6 +1,6 @@
 /*
  * graph-coloring.js
- * Interactive vertex-colouring sandbox for "Explorations in Modern Mathematics",
+ * Interactive vertex-coloring sandbox for "Explorations in Modern Mathematics",
  * Section 5.2 (Planar Graphs and Graph Coloring).
  *
  * Usage in PreTeXt:
@@ -22,7 +22,7 @@
   "use strict";
 
   /* ---------- palette -------------------------------------------------- */
-  /* Chosen to stay distinguishable under the most common forms of colour
+  /* Chosen to stay distinguishable under the most common forms of color
      vision deficiency, and to remain legible when printed in greyscale
      (the lightness values are deliberately spread out).                    */
   var PALETTE = [
@@ -61,8 +61,8 @@
       edges: edges,
       chromatic: n % 2 === 0 ? 2 : 3,
       note: n % 2 === 0
-        ? "Even cycle: two colours are enough."
-        : "Odd cycle: two colours always fail somewhere, so three are needed."
+        ? "Even cycle: two colors are enough."
+        : "Odd cycle: two colors always fail somewhere, so three are needed."
     };
   }
 
@@ -77,7 +77,7 @@
       nodes: nodes,
       edges: edges,
       chromatic: n,
-      note: "Every pair of vertices is adjacent, so every vertex needs its own colour."
+      note: "Every pair of vertices is adjacent, so every vertex needs its own color."
     };
   }
 
@@ -95,7 +95,7 @@
       nodes: nodes,
       edges: edges,
       chromatic: n % 2 === 0 ? 3 : 4,
-      note: "The hub touches every rim vertex, so it always needs a colour the rim does not use."
+      note: "The hub touches every rim vertex, so it always needs a color the rim does not use."
     };
   }
 
@@ -116,7 +116,7 @@
       nodes: nodes,
       edges: edges,
       chromatic: 3,
-      note: "Not planar, yet three colours suffice. Planarity and colourability are different questions."
+      note: "Not planar, yet three colors suffice. Planarity and colorability are different questions."
     };
   }
 
@@ -139,12 +139,12 @@
       nodes: nodes,
       edges: edges,
       chromatic: 2,
-      note: "Not planar, but only two colours are needed. Houses take one colour, utilities the other."
+      note: "Not planar, but only two colors are needed. Houses take one color, utilities the other."
     };
   }
 
   function examGraph() {
-    var labels = ["Calc", "Stats", "Bio", "Chem", "Hist", "Art"];
+    var labels = ["EMM", "Stats", "Bio", "Chem", "Hist", "Art"];
     var nodes = ring(6, 230, 200, 145, "c", labels);
     var e = [
       ["c0", "c1"], ["c1", "c2"], ["c0", "c2"],
@@ -158,7 +158,7 @@
       nodes: nodes,
       edges: e,
       chromatic: 3,
-      note: "Vertices are courses, edges mean a shared student. Colours are exam timeslots."
+      note: "Vertices are courses, edges mean a shared student. Colors are exam timeslots."
     };
   }
 
@@ -169,7 +169,7 @@
       kind: "map",
       name: "Western states",
       chromatic: 4,
-      note: "Nevada is ringed by five states that form an odd cycle, so this region needs four colours.",
+      note: "Nevada is ringed by five states that form an odd cycle, so this region needs four colors.",
       regions: [
         { id: "OR", label: "OR", lx: 110, ly: 78,
           points: "40,40 180,40 180,110 110,112 40,108" },
@@ -205,7 +205,7 @@
       kind: "map",
       name: "Upper Midwest",
       chromatic: 3,
-      note: "Iowa is ringed by six states forming an even cycle, so three colours are enough here.",
+      note: "Iowa is ringed by six states forming an even cycle, so three colors are enough here.",
       regions: [
         { id: "SD", label: "SD", lx: 120, ly: 105, points: "56,60 180,58 180,144 108,146 54,142" },
         { id: "MN", label: "MN", lx: 232, ly: 95, points: "180,38 286,45 282,142 180,144" },
@@ -298,7 +298,7 @@
       if (ci > 0) colored++;
       var fill = ci > 0 ? PALETTE[ci - 1].fill : "var(--gc-node-bg)";
       var txt = ci > 0 ? "#ffffff" : "var(--gc-fg-soft)";
-      var aria = nd.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncoloured");
+      var aria = nd.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncolored");
       svg += '<g class="gc-hit" role="button" tabindex="0" aria-label="' + esc(aria) +
         '" data-node="' + esc(nd.id) + '">' +
         '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="19" fill="' + fill +
@@ -320,7 +320,7 @@
       if (ci > 0) colored++;
       var fill = ci > 0 ? PALETTE[ci - 1].fill : "var(--gc-node-bg)";
       var txt = ci > 0 ? "#ffffff" : "var(--gc-fg-soft)";
-      var aria = rg.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncoloured");
+      var aria = rg.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncolored");
       svg += '<g class="gc-hit" role="button" tabindex="0" aria-label="' + esc(aria) +
         '" data-node="' + esc(rg.id) + '">' +
         '<polygon points="' + rg.points + '" fill="' + fill +
@@ -365,7 +365,7 @@
 
     root.querySelector(".gc-canvas").innerHTML =
       '<svg viewBox="0 0 460 400" width="100%" style="max-width:460px;height:auto;display:block;margin:0 auto" ' +
-      'role="group" aria-label="' + esc(g.name) + ' colouring canvas">' + r.svg + "</svg>";
+      'role="group" aria-label="' + esc(g.name) + ' coloring canvas">' + r.svg + "</svg>";
 
     /* swatch legend */
     var sw = "";
@@ -382,7 +382,7 @@
     } else if (r.colored < r.total) {
       msg = "No conflicts yet &middot; " + r.colored + "/" + r.total + " filled";
     } else {
-      msg = '<strong class="gc-good">Valid colouring using ' + S.budget + " colour" +
+      msg = '<strong class="gc-good">Valid coloring using ' + S.budget + " color" +
         (S.budget === 1 ? "" : "s") + ".</strong>";
     }
     root.querySelector(".gc-status").innerHTML = msg;
@@ -529,14 +529,14 @@
         '" aria-pressed="false">' + esc(p.label) + "</button>";
     }).join(""),
     "</div>",
-    '<p class="gc-hint">Click a vertex or region to cycle it through the available colours. ',
-    "Adjacent pairs sharing a colour are joined by a red dashed line.</p>",
+    '<p class="gc-hint">Click a vertex or region to cycle it through the available colors. ',
+    "Adjacent pairs sharing a color are joined by a red dashed line.</p>",
     '<div class="gc-slider-row gc-param-wrap">',
     '<label class="gc-param-label">n</label>',
     '<input type="range" class="gc-param" min="3" max="10" step="1" value="5" />',
     '<span class="gc-out gc-param-out">5</span></div>',
     '<div class="gc-slider-row">',
-    "<label>Colours allowed</label>",
+    "<label>Colors allowed</label>",
     '<input type="range" class="gc-budget" min="2" max="6" step="1" value="3" />',
     '<span class="gc-out gc-budget-out">3</span>',
     '<span class="gc-swatches"></span></div>',

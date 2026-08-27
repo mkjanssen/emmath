@@ -344,11 +344,22 @@
       <exploration>
         <statement>
           <p>
-            Consider the graphs below. For each graph, determine whether it is planar. If so, draw it so none of the edges cross. If not, explain why not.
+            Consider the graphs below. Use the widget to determine whether each graph is planar. 
           </p>
 
-          <figure xml:id="fig-planarity">
-            <image width="65%" source="./images/planarity.png" />
+          <figure xml:id="fig-planarity-explorer">
+            <caption>
+              A planarity explorer. Drag the vertices to try to redraw each graph with no
+              edges crossing. Crossings are marked in red and counted as you go.
+            </caption>
+          
+            <interactive xml:id="int-graph-planarity"
+                         platform="javascript"
+                         width="100%"
+                         aspect="10:14"
+                         source="graph-planarity.js">
+              <slate xml:id="gp-slate" surface="div" aspect="10:13"/>
+            </interactive>
           </figure>
         </statement>
       </exploration>
@@ -402,23 +413,11 @@
 
       <p>
 
-        Another application of planar graphs arises when deciding how to color a map. A useful coloring must not color states that share a common border (that is, a part of their boundary) with the same color (otherwise it’s difficult to tell where one starts and another begins!). However, an efficient mapmaker might wonder how many colors are needed to color any world map so that no countries which share a border are given the same color.
+        Another application of planar graphs arises when deciding how to color regions on a map. A useful coloring must not color states that share a common border (that is, a part of their boundary) with the same color (otherwise it’s difficult to tell where one starts and another begins!). However, an efficient mapmaker might wonder how many colors are needed to color any world map so that no countries which share a border are given the same color.
 
       </p>
       
-      <figure xml:id="fig-graph-coloring-sandbox">
-        <caption>
-          Click a vertex or region to cycle it through the available colours;
-          adjacent pairs that share a colour are joined by a red dashed line.
-        </caption>
-        <interactive xml:id="int-graph-coloring"
-                     platform="javascript"
-                     width="100%"
-                     aspect="10:16"
-                     source="graph-coloring.js">
-          <slate xml:id="gc-slate" surface="div" aspect="10:15"/>
-        </interactive>
-      </figure>
+      
 
       <exploration>
         <statement>
@@ -432,9 +431,62 @@
           </figure>
         </statement>
       </exploration>
+      
+      <activity>
+        <statement>
+          <p>
+            Explain how one could create a graph to represent the border relationships found on a map.
+            How would the problem of map coloring described above translate to this graph?
+          </p>
+        </statement>
+      </activity>
+      
+      <p>
+        We thus have the following definitions.
+      </p>
+      
+      <definition xml:id="def-chromatic-number">
+        <idx>graph coloring</idx>
+        <idx>chromatic number</idx>
+        <statement>
+          <p>
+            Let <m>G</m> be a graph.
+            A <term>coloring</term> of <m>G</m> is an assignment of colors to the vertices of <m>G</m> in such a way that no vertices connected by an edge are assigned the same color.
+            The fewest number of colors required to color the vertices of <m>G</m> in this way is called the <term>chromatic number</term> of <m>G</m>, and is denoted <m>\chi(G)</m>.
+          </p>
+        </statement>
+      </definition>
+      
+      
+      <exploration xml:id="expl-graph-coloring-sandbox">
+        <statement>
+          <p>
+            Use the widget to determine the chromatic numbers of the given graphs.
+            Note that for the cycle, <m>C_n</m>, the wheel graph <m>W_n</m>, and the complete graph <m>K_n</m>, you can adjust the numbers of vertices as well as the number of available colors. How does changing this number change their respective chromatic numbers?
+          </p>
+      
+          <figure xml:id="fig-graph-coloring-sandbox">
+            <caption>
+              Click a vertex or region to cycle it through the available colours;
+              adjacent pairs that share a colour are joined by a red dashed line.
+            </caption>
+            <interactive xml:id="int-graph-coloring"
+                        platform="javascript"
+                        width="100%"
+                        aspect="10:16"
+                        source="graph-coloring.js">
+              <slate xml:id="gc-slate" surface="div" aspect="10:15"/>
+            </interactive>
+          </figure>
+        </statement>
+      </exploration>
 
+      <p>
+        A natural question one might ask is how large <m>\chi(G)</m> can possibly get.
+        In general, <m>\chi</m> can be arbitrarily large, but it turns out that for certain <q>nice</q> graphs, there is a surprising answer.
+      </p>
 
-      <theorem>
+      <theorem xml:id="thm-four-color">
         <title>Four Color Theorem</title>
         <statement>
           <p>
@@ -447,25 +499,13 @@
         The proof was very controversial, as it involves the use of computers to check thousands of cases. The proof is generally accepted now, however.
       </p>
 
-      <p>
-        We can use graphs to model maps. The graph in
-        <xref ref="fig-map-graph" /> models the borders found in the generic map shown in
-        <xref ref="fig-map" />.
-      </p>
-
-      <figure xml:id="fig-map">
-        <image source="./images/map.png" width="50%" />
-      </figure>
-
-
-      <figure xml:id="fig-map-graph">
-        <image source="./images/map-graph.svg" width="50%" />
-      </figure>
+      
 
       <question>
         <statement>
           <p>
             Why must the graph associated to a map be planar? Why must it have no loops or multiple edges?
+            How large can the chromatic number of a planar graph be?
           </p>
         </statement>
       </question>
@@ -600,34 +640,275 @@
     </conclusion>
 
     <exercises>
+    
+    <exercise xml:id="ex-pl-k4-warmup">
+      <statement>
+        <p>
+          Open <xref ref="fig-planarity-explorer"/>. The graph <m>K_4</m> is drawn
+          with one crossing.
+        </p>
+        <p>
+          <ol>
+            <li>Redraw it, by dragging, so that no two edges cross.</li>
+            <li>
+              A classmate says <q>I drew <m>K_4</m> and my edges crossed, so
+              <m>K_4</m> is not planar.</q> What is wrong with this reasoning?
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    
+    <exercise xml:id="ex-pl-euler-data">
+      <statement>
+        <p>
+          Four of the graphs in <xref ref="fig-planarity-explorer"/> can be drawn
+          without crossings: <m>K_4</m>, <m>K_{2,3}</m>, the prism, the cube, and
+          the octahedron. For each one, untangle it and record the values of
+          <m>V</m>, <m>E</m>, and <m>F</m> that the widget reports.
+        </p>
+        <p>
+          <ol>
+            <li>Organize your five rows of data into a table.</li>
+            <li>
+              Compute <m>V - E + F</m> for each. What do you notice?
+            </li>
+            <li>
+              The widget computes <m>F</m> rather than counting regions in your
+              picture. Count the regions in your own untangled drawing of the cube
+              by hand, remembering the unbounded outer region. Do you get the same
+              answer?
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    
+    
+    
+    
+    <exercise xml:id="ex-pl-edge-bound">
+      <statement>
+        <p>
+          A useful consequence of Euler's formula: in any planar simple graph with
+          <m>V \geq 3</m>, the number of edges satisfies
+          <me>E \leq 3V - 6</me>.
+        </p>
+        <p>
+          <ol>
+            <li>
+              Check this inequality for the cube, the octahedron, and the prism
+              using the data you collected in <xref ref="ex-pl-euler-data"/>.
+            </li>
+            <li>
+              Now apply it to <m>K_5</m>, which has <m>V = 5</m> and <m>E = 10</m>.
+              What do you conclude, and why is this a complete proof rather than
+              just evidence?
+            </li>
+            <li>
+              Apply the same inequality to <m>K_{3,3}</m>, which has <m>V = 6</m>
+              and <m>E = 9</m>. Does the inequality rule it out?
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    
+    <exercise xml:id="ex-pl-crossing-number">
+      <statement>
+        <p>
+          The <term>crossing number</term> of a graph is the fewest crossings in any
+          drawing of it. A graph is planar exactly when its crossing number is
+          <m>0</m>.
+        </p>
+        <p>
+          <ol>
+            <li>
+              Using <xref ref="fig-planarity-explorer"/>, find the best drawing you
+              can of <m>K_5</m>, of <m>K_{3,3}</m>, and of the Petersen graph. Then
+              use the <q>Is it planar?</q> button to compare your best with the
+              actual crossing number.
+            </li>
+            <li>
+              Explain why finding a drawing with <m>k</m> crossings proves the
+              crossing number is <em>at most</em> <m>k</m>, but never proves it is
+              exactly <m>k</m>.
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    
+    <exercise xml:id="ex-pl-polyhedra">
+      <statement>
+        <p>
+          The prism, the cube, and the octahedron in
+          <xref ref="fig-planarity-explorer"/> are all skeletons of solids: the
+          vertices and edges of a three-dimensional shape, flattened onto the page.
+        </p>
+        <p>
+          <ol>
+            <li>
+              Untangle the octahedron. Which vertex ends up in the outer region, and
+              what does that vertex correspond to on the solid?
+            </li>
+            <li>
+              Imagine a solid made of rubber with one face removed, then stretched
+              flat. Use this picture to explain why the skeleton of any convex
+              polyhedron should be planar.
+            </li>
+            <li>
+              Euler's formula for polyhedra is usually stated as
+              <m>V - E + F = 2</m>, where <m>F</m> counts faces of the solid. Your
+              flattened drawing has one region for each face except one. Which face
+              is missing, and where did it go?
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    
+    <exercise xml:id="ex-pl-subgraph">
+      <statement>
+        <p>
+          Kuratowski's theorem says a graph fails to be planar precisely when it
+          contains a copy of <m>K_5</m> or <m>K_{3,3}</m>, possibly with extra
+          vertices inserted along edges.
+        </p>
+        <p>
+          <ol>
+            <li>
+              The Petersen graph has <m>V = 10</m> and <m>E = 15</m>. Check that
+              <m>E \leq 3V - 6</m> holds, so the inequality of
+              <xref ref="ex-pl-edge-bound"/> says nothing here.
+            </li>
+            <li>
+              Nevertheless the Petersen graph is not planar. What does this tell you
+              about the relationship between the inequality <m>E \leq 3V - 6</m> and
+              planarity? Is it a test that always works?
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    
+    <exercise>
+      <statement>
+        <p>
+          As we discussed above, the utilities problem is not solvable on a flat sheet of paper (i.e., in the plane).
+          Is it solvable on another surface (e.g., a sphere? maybe something else?).
+          Draw some examples to see if you can find a solution.
+          If you run stuck, do some research online to see if you can find a solution.
+        </p>
+      </statement>
+    </exercise>
 
-      <exercise>
+      
+
+
+
+      
+
+      <exercise xml:id="ex-gc-cycle-parity">
         <statement>
           <p>
-            Determine the smallest number of colors required to color the graph in
-            <xref ref="fig-map-graph" />.
+            Open <xref ref="fig-graph-coloring-sandbox" /> and choose
+            <q>Cycle Cn</q>. Set the colour budget to <m>2</m> and try to colour
+            <m>C_4</m>, <m>C_5</m>, <m>C_6</m>, and <m>C_7</m>.
+          </p>
+          <p>
+            <ol>
+              <li>For which of these is a valid colouring possible with two colours?</li>
+              <li>
+                Make a conjecture about which cycles <m>C_n</m> can be coloured with
+                two colours, and explain why your conjecture should hold for
+                <em>every</em> such <m>n</m>, not just the ones you tried.
+              </li>
+            </ol>
           </p>
         </statement>
       </exercise>
-
-
-
-      <exercise>
+      
+      <exercise xml:id="ex-gc-wheels">
         <statement>
           <p>
-            As we discussed above, the utilities problem is not solvable on a flat sheet of paper (i.e., in the plane).
-            Is it solvable on another surface (e.g., a sphere? maybe something else?).
-            Draw some examples to see if you can find a solution.
-            If you run stuck, do some research online to see if you can find a solution.
+            A <term>wheel</term> <m>W_n</m> is a cycle <m>C_n</m> together with one
+            extra vertex joined to every vertex of the cycle. Select <q>Wheel Wn</q>
+            in <xref ref="fig-graph-coloring-sandbox" />.
+          </p>
+          <p>
+            <ol>
+              <li>
+                Find the fewest colours needed for <m>W_4</m>, <m>W_5</m>,
+                <m>W_6</m>, and <m>W_7</m>.
+              </li>
+              <li>
+                Your answers should depend on the parity of <m>n</m>. Explain how
+                this follows from what you found in
+                <xref ref="ex-gc-cycle-parity" />.
+              </li>
+            </ol>
           </p>
         </statement>
       </exercise>
-
-      <exercise>
+      
+      <exercise xml:id="ex-gc-nevada">
         <statement>
           <p>
-            A <term>cycle</term> on <m>n</m> vertices, denoted <m>C_n</m>, is the graph with vertex set <m>V = \set{v_1, v_2, v_3, \ldots, v_n}</m> and edge set <m>E = \set{v_1 v_2, v_2 v_3, \ldots, v_{n-1} v_n, v_n v_1}</m>.
-            Draw examples of <m>C_n</m> for <m>n = 3, 4, 5, 6</m>, and then calculate the fewest number of colors needed to color the vertices of a cycle for those graphs. Make a conjecture about what might be true in general and be ready to explain your thinking.
+            Select <q>Western states</q> in <xref ref="fig-graph-coloring-sandbox" />
+            and set the colour budget to <m>3</m>.
+          </p>
+          <p>
+            <ol>
+              <li>
+                Convince yourself that three colours are not enough. Which states are
+                forcing the trouble?
+              </li>
+              <li>
+                Turn on <q>Show dual graph</q>. Nevada's five neighbours form a cycle.
+                Is that cycle even or odd? Combine this with
+                <xref ref="ex-gc-wheels" /> to explain, without any further
+                trial and error, why this region needs four colours.
+              </li>
+              <li>
+                Since this region is part of the map of the United States, what does
+                your answer prove about colouring the whole country?
+              </li>
+            </ol>
+          </p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-gc-midwest">
+        <statement>
+          <p>
+            Now select <q>Upper Midwest</q>. Iowa, like Nevada, is completely
+            surrounded by its neighbours.
+          </p>
+          <p>
+            <ol>
+              <li>How many colours does this region need?</li>
+              <li>
+                Why does this region behave differently from the western one, even
+                though both are built around a single fully-enclosed state?
+              </li>
+            </ol>
+          </p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-gc-four-corners">
+        <statement>
+          <p>
+            In <xref ref="fig-graph-coloring-sandbox" />, select
+            <q>Western states</q> and give Arizona and Colorado the same colour. No
+            conflict is reported, even though the two states touch at a point.
+          </p>
+          <p>
+            Explain why this is the correct behaviour, using the wording of
+            <xref ref="thm-four-color" />. Then explain what would go wrong with the
+            Four Color Theorem if touching at a single point <em>did</em> count as
+            sharing a border.
           </p>
         </statement>
       </exercise>

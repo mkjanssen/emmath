@@ -420,7 +420,7 @@
           </p>
           <ol>
             <li>What colors are the <m>\ell f u</m> cubie?</li>
-            <li>Give the colors of the <m>br</m> cubie.</li>
+            <li>Give the colors of the <m>rb</m> cubie.</li>
             <li>How can you tell whether the cubie in the named location is a corner or edge cubie?</li>
             <li>How many letters are required to name a center cubie?</li>
             <li>Where is the edge cubie that is blue and orange?</li>
@@ -429,7 +429,17 @@
             <image xml:id="img-cubie-names" source="./images/cubie_names.svg" width="50%" />
             <caption>A scrambled cube.</caption>
           </figure>
-
+          
+          
+          <interactive xml:id="cube-lab-1-3-1" platform="javascript"
+                       source="cube-lab.js" aspect="4:3" width="95%">
+            <slate xml:id="cube-lab-1-3-1-slate" surface="div"/>
+            <instructions>
+              <p>Run the move a few times. Mark a corner cubie by tapping it, then watch where it
+              travels.</p>
+            </instructions>
+          </interactive>
+          
         </statement>
       </activity>
 

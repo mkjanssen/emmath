@@ -1,6 +1,6 @@
 /*
  * graph-coloring.js
- * Interactive vertex-coloring sandbox for "Explorations in Modern Mathematics",
+ * Interactive vertex-colouring sandbox for "Explorations in Modern Mathematics",
  * Section 5.2 (Planar Graphs and Graph Coloring).
  *
  * Usage in PreTeXt:
@@ -21,8 +21,21 @@
 (function () {
   "use strict";
 
+  /* Rendered size of vertices and labels, in viewBox units. On a narrow
+     screen the SVG is scaled down a lot, so these are enlarged to keep
+     labels legible at the smaller rendered size. */
+  var GEO = { r: 19, fs: 13, dot: 6 };
+  function updateGeo() {
+    var w = S.root ? S.root.clientWidth : 460;
+    var narrow = w > 0 && w < 430;
+    GEO.r = narrow ? 24 : 19;
+    GEO.fs = narrow ? 17 : 13;
+    GEO.dot = narrow ? 8 : 6;
+  }
+  function baseline(y) { return y + Math.round(GEO.fs * 0.36); }
+
   /* ---------- palette -------------------------------------------------- */
-  /* Chosen to stay distinguishable under the most common forms of color
+  /* Chosen to stay distinguishable under the most common forms of colour
      vision deficiency, and to remain legible when printed in greyscale
      (the lightness values are deliberately spread out).                    */
   var PALETTE = [
@@ -61,8 +74,8 @@
       edges: edges,
       chromatic: n % 2 === 0 ? 2 : 3,
       note: n % 2 === 0
-        ? "Even cycle: two colors are enough."
-        : "Odd cycle: two colors always fail somewhere, so three are needed."
+        ? "Even cycle: two colours are enough."
+        : "Odd cycle: two colours always fail somewhere, so three are needed."
     };
   }
 
@@ -77,7 +90,7 @@
       nodes: nodes,
       edges: edges,
       chromatic: n,
-      note: "Every pair of vertices is adjacent, so every vertex needs its own color."
+      note: "Every pair of vertices is adjacent, so every vertex needs its own colour."
     };
   }
 
@@ -95,7 +108,7 @@
       nodes: nodes,
       edges: edges,
       chromatic: n % 2 === 0 ? 3 : 4,
-      note: "The hub touches every rim vertex, so it always needs a color the rim does not use."
+      note: "The hub touches every rim vertex, so it always needs a colour the rim does not use."
     };
   }
 
@@ -116,7 +129,7 @@
       nodes: nodes,
       edges: edges,
       chromatic: 3,
-      note: "Not planar, yet three colors suffice. Planarity and colorability are different questions."
+      note: "Not planar, yet three colours suffice. Planarity and colourability are different questions."
     };
   }
 
@@ -139,12 +152,12 @@
       nodes: nodes,
       edges: edges,
       chromatic: 2,
-      note: "Not planar, but only two colors are needed. Houses take one color, utilities the other."
+      note: "Not planar, but only two colours are needed. Houses take one colour, utilities the other."
     };
   }
 
   function examGraph() {
-    var labels = ["EMM", "Stats", "Bio", "Chem", "Hist", "Art"];
+    var labels = ["Calc", "Stats", "Bio", "Chem", "Hist", "Art"];
     var nodes = ring(6, 230, 200, 145, "c", labels);
     var e = [
       ["c0", "c1"], ["c1", "c2"], ["c0", "c2"],
@@ -158,7 +171,7 @@
       nodes: nodes,
       edges: e,
       chromatic: 3,
-      note: "Vertices are courses, edges mean a shared student. Colors are exam timeslots."
+      note: "Vertices are courses, edges mean a shared student. Colours are exam timeslots."
     };
   }
 
@@ -169,7 +182,7 @@
       kind: "map",
       name: "Western states",
       chromatic: 4,
-      note: "Nevada is ringed by five states that form an odd cycle, so this region needs four colors.",
+      note: "Nevada is ringed by five states that form an odd cycle, so this region needs four colours.",
       regions: [
         { id: "OR", label: "OR", lx: 110, ly: 78,
           points: "40,40 180,40 180,110 110,112 40,108" },
@@ -205,7 +218,7 @@
       kind: "map",
       name: "Upper Midwest",
       chromatic: 3,
-      note: "Iowa is ringed by six states forming an even cycle, so three colors are enough here.",
+      note: "Iowa is ringed by six states forming an even cycle, so three colours are enough here.",
       regions: [
         { id: "SD", label: "SD", lx: 120, ly: 105, points: "56,60 180,58 180,144 108,146 54,142" },
         { id: "MN", label: "MN", lx: 232, ly: 95, points: "180,38 286,45 282,142 180,144" },
@@ -234,9 +247,9 @@
     { key: "complete",label: "Complete Kn",param: { min: 3, max: 6,  val: 5, label: "n" }, build: completeGraph },
     { key: "petersen",label: "Petersen",   build: petersenGraph },
     { key: "k33",     label: "K3,3",       build: k33Graph },
-    { key: "exam",    label: "Exam schedule", build: examGraph },
-    { key: "west",    label: "Western states", build: westMap },
-    { key: "midwest", label: "Upper Midwest",  build: midwestMap }
+    { key: "exam",    label: "Exams",       build: examGraph },
+    { key: "west",    label: "West US",     build: westMap },
+    { key: "midwest", label: "Midwest",     build: midwestMap }
   ];
 
   /* ---------- state ----------------------------------------------------- */
@@ -298,12 +311,12 @@
       if (ci > 0) colored++;
       var fill = ci > 0 ? PALETTE[ci - 1].fill : "var(--gc-node-bg)";
       var txt = ci > 0 ? "#ffffff" : "var(--gc-fg-soft)";
-      var aria = nd.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncolored");
+      var aria = nd.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncoloured");
       svg += '<g class="gc-hit" role="button" tabindex="0" aria-label="' + esc(aria) +
         '" data-node="' + esc(nd.id) + '">' +
-        '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="19" fill="' + fill +
+        '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="' + GEO.r + '" fill="' + fill +
         '" stroke="' + (ci > 0 ? fill : "var(--gc-edge)") + '" stroke-width="1.6" />' +
-        '<text x="' + nd.x + '" y="' + (nd.y + 5) + '" text-anchor="middle" font-size="13" ' +
+        '<text x="' + nd.x + '" y="' + baseline(nd.y) + '" text-anchor="middle" font-size="' + GEO.fs + '" ' +
         'fill="' + txt + '" pointer-events="none">' + esc(nd.label) + '</text></g>';
     }
     return { svg: svg, conflicts: conflicts, colored: colored, total: g.nodes.length };
@@ -320,12 +333,12 @@
       if (ci > 0) colored++;
       var fill = ci > 0 ? PALETTE[ci - 1].fill : "var(--gc-node-bg)";
       var txt = ci > 0 ? "#ffffff" : "var(--gc-fg-soft)";
-      var aria = rg.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncolored");
+      var aria = rg.label + ", " + (ci > 0 ? PALETTE[ci - 1].name : "uncoloured");
       svg += '<g class="gc-hit" role="button" tabindex="0" aria-label="' + esc(aria) +
         '" data-node="' + esc(rg.id) + '">' +
         '<polygon points="' + rg.points + '" fill="' + fill +
         '" stroke="var(--gc-fg)" stroke-width="1.2" stroke-linejoin="round" />' +
-        '<text x="' + rg.lx + '" y="' + (rg.ly + 5) + '" text-anchor="middle" font-size="13" ' +
+        '<text x="' + rg.lx + '" y="' + baseline(rg.ly) + '" text-anchor="middle" font-size="' + GEO.fs + '" ' +
         'fill="' + txt + '" pointer-events="none">' + esc(rg.label) + '</text></g>';
     }
 
@@ -349,7 +362,7 @@
     if (S.overlay) {
       for (i = 0; i < g.regions.length; i++) {
         var c = centroidOf(g.regions[i]);
-        over += '<circle cx="' + c.x + '" cy="' + c.y + '" r="6" fill="var(--gc-fg)" ' +
+        over += '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + GEO.dot + '" fill="var(--gc-fg)" ' +
           'stroke="var(--gc-bg)" stroke-width="2" pointer-events="none" />';
       }
     }
@@ -359,13 +372,14 @@
   /* ---------- main draw -------------------------------------------------- */
 
   function draw() {
+    updateGeo();
     var g = build();
     var r = g.kind === "map" ? renderMap(g) : renderGraph(g);
     var root = S.root;
 
     root.querySelector(".gc-canvas").innerHTML =
       '<svg viewBox="0 0 460 400" width="100%" style="max-width:460px;height:auto;display:block;margin:0 auto" ' +
-      'role="group" aria-label="' + esc(g.name) + ' coloring canvas">' + r.svg + "</svg>";
+      'role="group" aria-label="' + esc(g.name) + ' colouring canvas">' + r.svg + "</svg>";
 
     /* swatch legend */
     var sw = "";
@@ -382,7 +396,7 @@
     } else if (r.colored < r.total) {
       msg = "No conflicts yet &middot; " + r.colored + "/" + r.total + " filled";
     } else {
-      msg = '<strong class="gc-good">Valid coloring using ' + S.budget + " color" +
+      msg = '<strong class="gc-good">Valid colouring using ' + S.budget + " colour" +
         (S.budget === 1 ? "" : "s") + ".</strong>";
     }
     root.querySelector(".gc-status").innerHTML = msg;
@@ -491,35 +505,52 @@
 
   var CSS = [
     ".gc-wrap{--gc-bg:#ffffff;--gc-fg:#222222;--gc-fg-soft:#555555;--gc-edge:#8a8a8a;",
-    "--gc-node-bg:#f2f2f2;--gc-line:#d8d8d8;font-size:15px;line-height:1.5;color:var(--gc-fg);}",
+    "--gc-node-bg:#f2f2f2;font-size:15px;line-height:1.5;color:var(--gc-fg);max-width:100%;}",
     "@media (prefers-color-scheme: dark){.gc-wrap{--gc-bg:#1e1e1e;--gc-fg:#e8e8e8;",
-    "--gc-fg-soft:#bdbdbd;--gc-edge:#9a9a9a;--gc-node-bg:#333333;--gc-line:#454545;}}",
-    ".gc-wrap *{box-sizing:border-box;}",
-    ".gc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;}",
-    ".gc-preset{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--gc-edge);",
-    "border-radius:6px;background:transparent;color:var(--gc-fg);cursor:pointer;}",
+    "--gc-fg-soft:#bdbdbd;--gc-edge:#9a9a9a;--gc-node-bg:#333333;}}",
+    /* min-width:0 lets flex children shrink below their intrinsic width,
+       which is what stops range inputs from forcing the row wider than
+       the screen. Buttons opt out so they wrap instead of clipping. */
+    ".gc-wrap *{box-sizing:border-box;min-width:0;}",
+    ".gc-wrap svg{max-width:100%;height:auto;}",
+    ".gc-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}",
+    ".gc-preset{flex:0 0 auto;font:inherit;font-size:13px;padding:5px 10px;",
+    "border:1px solid var(--gc-edge);border-radius:6px;background:transparent;",
+    "color:var(--gc-fg);cursor:pointer;}",
     ".gc-preset:hover{background:var(--gc-node-bg);}",
-    ".gc-preset.gc-on{border-color:#3B6DB5;color:#3B6DB5;border-width:2px;padding:4px 10px;}",
-    ".gc-slider-row{display:flex;align-items:center;gap:10px;margin:0 0 10px;}",
-    ".gc-slider-row label{font-size:14px;color:var(--gc-fg-soft);min-width:96px;}",
-    ".gc-slider-row input[type=range]{flex:1;max-width:230px;}",
-    ".gc-out{font-size:14px;min-width:22px;}",
-    ".gc-swatches{display:inline-flex;gap:5px;margin-left:4px;}",
-    ".gc-swatch{width:15px;height:15px;border-radius:3px;display:inline-block;}",
+    ".gc-preset.gc-on{border-color:#3B6DB5;color:#3B6DB5;border-width:2px;padding:4px 9px;}",
+    ".gc-slider-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;}",
+    ".gc-slider-row label{flex:0 0 auto;font-size:14px;color:var(--gc-fg-soft);}",
+    ".gc-slider-row input[type=range]{flex:1 1 120px;min-width:0;max-width:240px;}",
+    ".gc-out{flex:0 0 auto;font-size:14px;}",
+    ".gc-swatches{display:inline-flex;gap:4px;flex:0 0 auto;}",
+    ".gc-swatch{width:14px;height:14px;border-radius:3px;display:inline-block;flex:0 0 auto;}",
     ".gc-canvas{margin:6px 0 10px;}",
     ".gc-hit{cursor:pointer;}",
     ".gc-hit:focus{outline:2px solid #3B6DB5;outline-offset:2px;}",
-    ".gc-status{font-size:14px;min-height:1.5em;}",
+    ".gc-status{font-size:14px;flex:1 1 170px;min-height:1.5em;}",
     ".gc-bad{color:#C0392B;font-weight:normal;}",
     ".gc-good{color:#2E7D4F;font-weight:normal;}",
     ".gc-reveal{margin-top:10px;padding:9px 12px;border-left:3px solid #3B6DB5;",
     "background:var(--gc-node-bg);font-size:14px;}",
-    ".gc-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}",
-    ".gc-act{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--gc-edge);",
-    "border-radius:6px;background:transparent;color:var(--gc-fg);cursor:pointer;}",
+    ".gc-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;",
+    "justify-content:space-between;}",
+    ".gc-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}",
+    ".gc-act{flex:0 0 auto;font:inherit;font-size:13px;padding:5px 10px;",
+    "border:1px solid var(--gc-edge);border-radius:6px;background:transparent;",
+    "color:var(--gc-fg);cursor:pointer;}",
     ".gc-act:hover{background:var(--gc-node-bg);}",
-    ".gc-overlay-wrap{align-items:center;gap:6px;font-size:13px;color:var(--gc-fg-soft);}",
-    ".gc-hint{font-size:13px;color:var(--gc-fg-soft);margin:0 0 8px;}"
+    ".gc-overlay-wrap{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;",
+    "font-size:13px;color:var(--gc-fg-soft);}",
+    ".gc-hint{font-size:13px;color:var(--gc-fg-soft);margin:0 0 8px;}",
+    "@media (max-width:430px){",
+    ".gc-wrap{font-size:14px;}",
+    ".gc-preset{font-size:12px;padding:4px 8px;}",
+    ".gc-preset.gc-on{padding:3px 7px;}",
+    ".gc-hint{font-size:12px;}",
+    ".gc-foot{flex-direction:column;align-items:stretch;}",
+    ".gc-slider-row label{font-size:13px;}",
+    "}"
   ].join("");
 
   var HTML = [
@@ -529,21 +560,21 @@
         '" aria-pressed="false">' + esc(p.label) + "</button>";
     }).join(""),
     "</div>",
-    '<p class="gc-hint">Click a vertex or region to cycle it through the available colors. ',
-    "Adjacent pairs sharing a color are joined by a red dashed line.</p>",
+    '<p class="gc-hint">Tap a vertex or region to change its colour. ',
+    "Clashing neighbours are joined by a red dashed line.</p>",
     '<div class="gc-slider-row gc-param-wrap">',
     '<label class="gc-param-label">n</label>',
     '<input type="range" class="gc-param" min="3" max="10" step="1" value="5" />',
     '<span class="gc-out gc-param-out">5</span></div>',
     '<div class="gc-slider-row">',
-    "<label>Colors allowed</label>",
+    "<label>Colours allowed</label>",
     '<input type="range" class="gc-budget" min="2" max="6" step="1" value="3" />',
     '<span class="gc-out gc-budget-out">3</span>',
     '<span class="gc-swatches"></span></div>',
     '<div class="gc-canvas"></div>',
     '<div class="gc-foot">',
     '<div class="gc-status"></div>',
-    "<div>",
+    '<div class="gc-actions">',
     '<label class="gc-overlay-wrap"><input type="checkbox" class="gc-overlay" /> Show dual graph</label> ',
     '<button type="button" class="gc-act gc-reset">Reset</button> ',
     '<button type="button" class="gc-act gc-revealbtn">Chromatic number</button>',
@@ -584,4 +615,14 @@
   } else {
     init();
   }
+
+  /* Re-render when the frame crosses the narrow/wide boundary, so vertex
+     labels stay legible after a rotation or resize. Colours are preserved
+     because draw() reads from state rather than from the DOM. */
+  var rt;
+  window.addEventListener("resize", function () {
+    if (!S.root) return;
+    clearTimeout(rt);
+    rt = setTimeout(function () { draw(); }, 150);
+  });
 })();

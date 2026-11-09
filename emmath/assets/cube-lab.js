@@ -32,7 +32,7 @@
    the rest of the page to finish loading. */
 const HOST_SCRIPT = document.currentScript;
 
-const CUBE_LAB_CSS = '\n  .cube-lab{\n    --ink:#10151b;\n    --ink-soft:#5c6874;\n    --paper:#f2f4f7;\n    --card:#ffffff;\n    --line:#d6dce4;\n    --line-soft:#e7ebf0;\n    --accent:#4b3fbf;\n    --accent-soft:#ece9fb;\n    --plastic:#1b1f26;\n    --good:#0f7a52;\n    --warn:#a5350f;\n    --u:#fbfbfa; --d:#f2ca20; --f:#17a75a; --b:#1060c4; --r:#cf2033; --l:#f07514;\n    --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono",Menlo,Consolas,monospace;\n    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;\n  }\n  @media (prefers-color-scheme: dark){\n    .cube-lab{ --ink:#e9edf2; --ink-soft:#9aa6b4; --paper:#11151a; --card:#181d24;\n           --line:#2d3641; --line-soft:#232a33; --accent:#a99bff; --accent-soft:#262038;\n           --plastic:#0a0c0f; --good:#4ec98f; --warn:#ff9166; }\n  }\n  .cube-lab[data-theme="light"]{ color-scheme:light; }\n  .cube-lab[data-theme="dark"]{ color-scheme:dark;\n    --ink:#e9edf2; --ink-soft:#9aa6b4; --paper:#11151a; --card:#181d24;\n    --line:#2d3641; --line-soft:#232a33; --accent:#a99bff; --accent-soft:#262038;\n    --plastic:#0a0c0f; --good:#4ec98f; --warn:#ff9166; }\n\n  .cube-lab, .cube-lab *{box-sizing:border-box}\n  .cube-lab{\n    all:initial; box-sizing:border-box; display:block;\n    background:var(--paper); color:var(--ink); font-family:var(--sans);\n    font-size:15px; line-height:1.5; padding:14px; border-radius:10px;\n    max-width:900px;\n  }\n  .cube-lab *{ box-sizing:border-box; font-family:inherit; }\n  /* ---------- header ---------- */\n  .cube-lab .cl-head{margin:0 0 12px}\n  .cube-lab .eyebrow{\n    font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); margin:0 0 4px;\n  }\n  .cube-lab .cl-head h1{font-size:19px; margin:0; letter-spacing:-.01em; font-weight:650}\n  .cube-lab .cl-head p.caption{margin:5px 0 0; color:var(--ink-soft); font-size:14px; max-width:62ch}\n\n  /* ---------- layout ---------- */\n  .cube-lab .cl-body{display:grid; grid-template-columns:minmax(0,1fr) 268px; gap:12px; align-items:start}\n  @media (max-width:700px){ .cube-lab .cl-body{grid-template-columns:minmax(0,1fr)} }\n\n  .cube-lab .card{background:var(--card); border:1px solid var(--line); border-radius:10px}\n  .cube-lab .stages{display:grid; gap:10px; grid-template-columns:1fr}\n  .cube-lab .stages.two{grid-template-columns:1fr 1fr}\n  @media (max-width:520px){ .cube-lab .stages.two{grid-template-columns:1fr} }\n\n  .cube-lab .stage{padding:8px 8px 6px; position:relative; overflow:hidden}\n  .cube-lab .stage-bar{\n    display:flex; align-items:baseline; gap:8px; padding:0 4px 6px; min-height:20px;\n    font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);\n  }\n  .cube-lab .stage-bar .flag{margin-left:auto; letter-spacing:.1em; font-weight:700}\n  .cube-lab .flag.on{color:var(--good)}\n  .cube-lab .flag.off{color:var(--ink-soft); opacity:.55}\n  .cube-lab svg.view{display:block; width:100%; height:auto; touch-action:none; cursor:grab; user-select:none}\n  .cube-lab svg.view.dragging{cursor:grabbing}\n  .cube-lab svg.view:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}\n  .cube-lab .sticker{transition:opacity .18s ease}\n  .cube-lab .sticker.dim{opacity:.22}\n  .cube-lab .slotlabel{font-family:var(--mono); font-weight:700; pointer-events:none}\n  .cube-lab .tagtext{font-family:var(--mono); font-weight:700; pointer-events:none}\n\n  /* ---------- ribbon (signature) ---------- */\n  .cube-lab .ribbon{\n    margin-top:10px; padding:9px 10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;\n  }\n  .cube-lab .ribbon-label{\n    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); flex:0 0 auto;\n  }\n  .cube-lab .chips{display:flex; gap:3px; flex-wrap:wrap; flex:1 1 220px; min-height:26px; align-items:center}\n  .cube-lab .chip{\n    font-family:var(--mono); font-size:14px; font-weight:600; line-height:1;\n    padding:6px 7px; border-radius:5px; border:1px solid var(--line);\n    background:var(--card); color:var(--ink); white-space:nowrap;\n  }\n  .cube-lab .chip.done{opacity:.4}\n  .cube-lab .chip.now{background:var(--ink); color:var(--card); border-color:var(--ink)}\n  .cube-lab .chip sub{font-size:9px}\n  .cube-lab .chips .empty{font-family:var(--mono); font-size:12px; color:var(--ink-soft)}\n  .cube-lab .counter{\n    font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums;\n    color:var(--ink-soft); flex:0 0 auto; display:flex; align-items:center; gap:8px;\n  }\n  .cube-lab .stamp{\n    font-family:var(--mono); font-size:11px; letter-spacing:.12em; font-weight:700;\n    padding:3px 6px; border-radius:4px; border:1px solid transparent; text-transform:uppercase;\n  }\n  .cube-lab .stamp.solved{color:var(--good); border-color:currentColor}\n  .cube-lab .stamp.hidden{visibility:hidden}\n\n  /* ---------- controls ---------- */\n  .cube-lab .panel{padding:10px}\n  .cube-lab .panel + .panel{margin-top:10px}\n  .cube-lab .panel h2{\n    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); margin:0 0 8px; font-weight:600;\n  }\n  .cube-lab button{font:inherit; color:inherit}\n  .cube-lab .btn{\n    font-family:var(--mono); font-size:13px; padding:6px 9px; border-radius:6px;\n    border:1px solid var(--line); background:var(--card); cursor:pointer; line-height:1.2;\n  }\n  .cube-lab .btn:hover{border-color:var(--accent); color:var(--accent)}\n  .cube-lab .btn:active{transform:translateY(1px)}\n  .cube-lab .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}\n  .cube-lab .btn.wide{width:100%; text-align:center}\n  .cube-lab .btn.solid{background:var(--ink); color:var(--card); border-color:var(--ink)}\n  .cube-lab .btn.solid:hover{background:var(--accent); border-color:var(--accent); color:#fff}\n  .cube-lab .btn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}\n  .cube-lab .row{display:flex; gap:6px; flex-wrap:wrap}\n  .cube-lab .turns{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}\n  .cube-lab .turns .btn{padding:7px 0; text-align:center}\n  .cube-lab .turns .btn.slice{grid-column:span 2}\n  .cube-lab .algrow{display:flex; gap:6px; margin-bottom:6px}\n  .cube-lab input[type=text]{\n    font-family:var(--mono); font-size:16px; padding:9px 8px; flex:1 1 auto; min-width:0;\n    border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink);\n  }\n  .cube-lab input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; border-color:var(--accent)}\n  .cube-lab select{\n    font-family:var(--mono); font-size:16px; padding:8px 6px; width:100%;\n    border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink);\n  }\n  .cube-lab .err{color:var(--warn); font-size:12.5px; margin:6px 0 0; min-height:0}\n  .cube-lab .hint{color:var(--ink-soft); font-size:12.5px; margin:6px 0 0}\n  .cube-lab .toggles{display:grid; gap:5px}\n\n  /* ---------- analysis ---------- */\n  .cube-lab .analysis{margin-top:10px; padding:10px}\n  .cube-lab .analysis > summary{\n    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px;\n  }\n  .cube-lab .analysis > summary::-webkit-details-marker{display:none}\n  .cube-lab .analysis > summary::before{content:"▸"; font-size:9px; transition:transform .15s}\n  .cube-lab .analysis[open] > summary::before{transform:rotate(90deg)}\n  .cube-lab .analysis dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 12px; margin:10px 0 0}\n  .cube-lab .analysis dt{\n    font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;\n    color:var(--ink-soft); white-space:nowrap;\n  }\n  .cube-lab .analysis dd{margin:0; font-family:var(--mono); font-size:13.5px; word-break:break-word}\n  .cube-lab .cyc{font-weight:600}\n  .cube-lab .muted{color:var(--ink-soft)}\n  .cube-lab .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n  @media (prefers-reduced-motion: reduce){ .cube-lab *{transition:none !important} }\n\n  /* ---------- touch ergonomics ---------- */\n  @media (pointer:coarse){\n    .cube-lab .btn{ padding:10px 9px; min-height:40px; font-size:14px; }\n    .cube-lab .turns .btn{ min-height:44px; }\n    .cube-lab .turns{ gap:7px; }\n    .cube-lab .row{ gap:8px; }\n  }\n  .cube-lab, .cube-lab *{ -webkit-tap-highlight-color:transparent; }\n\n  /* ---------- phone-width layout ---------- */\n  @media (max-width:400px){\n    .cube-lab{ padding:10px; }\n    .cube-lab .turns{ grid-template-columns:repeat(3,1fr); }\n    .cube-lab .turns .btn.slice{ grid-column:1 / -1; }\n    .cube-lab .ribbon{ padding:8px; }\n    .cube-lab .ribbon-label{ flex-basis:100%; }\n    .cube-lab .counter{ flex-basis:100%; justify-content:space-between; }\n  }\n';
+const CUBE_LAB_CSS = '\n  .cube-lab{\n    --ink:#10151b;\n    --ink-soft:#5c6874;\n    --paper:#f2f4f7;\n    --card:#ffffff;\n    --line:#d6dce4;\n    --line-soft:#e7ebf0;\n    --accent:#4b3fbf;\n    --accent-soft:#ece9fb;\n    --plastic:#1b1f26;\n    --good:#0f7a52;\n    --warn:#a5350f;\n    --u:#fbfbfa; --d:#f2ca20; --f:#f07514; --r:#17a75a; --b:#cf2033; --l:#1060c4;\n    --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono",Menlo,Consolas,monospace;\n    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;\n  }\n  @media (prefers-color-scheme: dark){\n    .cube-lab{ --ink:#e9edf2; --ink-soft:#9aa6b4; --paper:#11151a; --card:#181d24;\n           --line:#2d3641; --line-soft:#232a33; --accent:#a99bff; --accent-soft:#262038;\n           --plastic:#0a0c0f; --good:#4ec98f; --warn:#ff9166; }\n  }\n  .cube-lab[data-theme="light"]{ color-scheme:light; }\n  .cube-lab[data-theme="dark"]{ color-scheme:dark;\n    --ink:#e9edf2; --ink-soft:#9aa6b4; --paper:#11151a; --card:#181d24;\n    --line:#2d3641; --line-soft:#232a33; --accent:#a99bff; --accent-soft:#262038;\n    --plastic:#0a0c0f; --good:#4ec98f; --warn:#ff9166; }\n\n  .cube-lab, .cube-lab *{box-sizing:border-box}\n  .cube-lab{\n    all:initial; box-sizing:border-box; display:block;\n    background:var(--paper); color:var(--ink); font-family:var(--sans);\n    font-size:15px; line-height:1.5; padding:14px; border-radius:10px;\n    max-width:900px;\n  }\n  .cube-lab *{ box-sizing:border-box; font-family:inherit; }\n  /* ---------- header ---------- */\n  .cube-lab .cl-head{margin:0 0 12px}\n  .cube-lab .eyebrow{\n    font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); margin:0 0 4px;\n  }\n  .cube-lab .cl-head h1{font-size:19px; margin:0; letter-spacing:-.01em; font-weight:650}\n  .cube-lab .cl-head p.caption{margin:5px 0 0; color:var(--ink-soft); font-size:14px; max-width:62ch}\n\n  /* ---------- layout ---------- */\n  .cube-lab .cl-body{display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,40%,268px); gap:12px; align-items:start}\n  @media (max-width:520px){ .cube-lab .cl-body{grid-template-columns:minmax(0,1fr)} }\n\n  .cube-lab .card{background:var(--card); border:1px solid var(--line); border-radius:10px}\n  .cube-lab .stages{display:grid; gap:10px; grid-template-columns:1fr}\n  .cube-lab .stages.two{grid-template-columns:1fr 1fr}\n  .cube-lab .stages:not(.two){max-width:440px; width:100%; margin:0 auto}\n  @media (max-width:520px){ .cube-lab .stages.two{grid-template-columns:1fr} }\n\n  .cube-lab .stage{padding:8px 8px 6px; position:relative; overflow:hidden}\n  .cube-lab .stage-bar{\n    display:flex; align-items:baseline; gap:8px; padding:0 4px 6px; min-height:20px;\n    font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);\n  }\n  .cube-lab .stage-bar .flag{margin-left:auto; letter-spacing:.1em; font-weight:700}\n  .cube-lab .flag.on{color:var(--good)}\n  .cube-lab .flag.off{color:var(--ink-soft); opacity:.55}\n  .cube-lab svg.view{display:block; width:100%; height:auto; touch-action:none; cursor:grab; user-select:none}\n  .cube-lab svg.view.dragging{cursor:grabbing}\n  .cube-lab svg.view:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}\n  .cube-lab .sticker{transition:opacity .18s ease}\n  .cube-lab .sticker.dim{opacity:.22}\n  .cube-lab .slotlabel{font-family:var(--mono); font-weight:700; pointer-events:none}\n  .cube-lab .tagtext{font-family:var(--mono); font-weight:700; pointer-events:none}\n\n  /* ---------- ribbon (signature) ---------- */\n  .cube-lab .ribbon{\n    margin-top:10px; padding:9px 10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;\n  }\n  .cube-lab .ribbon-label{\n    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); flex:0 0 auto;\n  }\n  .cube-lab .chips{display:flex; gap:3px; flex-wrap:wrap; flex:1 1 220px; min-height:26px; align-items:center}\n  .cube-lab .chip{\n    font-family:var(--mono); font-size:14px; font-weight:600; line-height:1;\n    padding:6px 7px; border-radius:5px; border:1px solid var(--line);\n    background:var(--card); color:var(--ink); white-space:nowrap;\n  }\n  .cube-lab .chip.done{opacity:.4}\n  .cube-lab .chip.now{background:var(--ink); color:var(--card); border-color:var(--ink)}\n  .cube-lab .chip sub{font-size:9px}\n  .cube-lab .chips .empty{font-family:var(--mono); font-size:12px; color:var(--ink-soft)}\n  .cube-lab .counter{\n    font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums;\n    color:var(--ink-soft); flex:0 0 auto; display:flex; align-items:center; gap:8px;\n  }\n  .cube-lab .stamp{\n    font-family:var(--mono); font-size:11px; letter-spacing:.12em; font-weight:700;\n    padding:3px 6px; border-radius:4px; border:1px solid transparent; text-transform:uppercase;\n  }\n  .cube-lab .stamp.solved{color:var(--good); border-color:currentColor}\n  .cube-lab .stamp.hidden{visibility:hidden}\n\n  /* ---------- controls ---------- */\n  .cube-lab .panel{padding:10px}\n  .cube-lab .panel + .panel{margin-top:10px}\n  .cube-lab .panel h2{\n    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); margin:0 0 8px; font-weight:600;\n  }\n  .cube-lab button{font:inherit; color:inherit}\n  .cube-lab .btn{\n    font-family:var(--mono); font-size:13px; padding:6px 9px; border-radius:6px;\n    border:1px solid var(--line); background:var(--card); cursor:pointer; line-height:1.2;\n  }\n  .cube-lab .btn:hover{border-color:var(--accent); color:var(--accent)}\n  .cube-lab .btn:active{transform:translateY(1px)}\n  .cube-lab .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}\n  .cube-lab .btn.wide{width:100%; text-align:center}\n  .cube-lab .btn.solid{background:var(--ink); color:var(--card); border-color:var(--ink)}\n  .cube-lab .btn.solid:hover{background:var(--accent); border-color:var(--accent); color:#fff}\n  .cube-lab .btn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}\n  .cube-lab .row{display:flex; gap:6px; flex-wrap:wrap}\n  .cube-lab .turns{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}\n  .cube-lab .turns .btn{padding:7px 0; text-align:center}\n  .cube-lab .turns .btn.slice{grid-column:span 2}\n  .cube-lab .algrow{display:flex; gap:6px; margin-bottom:6px}\n  .cube-lab input[type=text]{\n    font-family:var(--mono); font-size:16px; padding:9px 8px; flex:1 1 auto; min-width:0;\n    border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink);\n  }\n  .cube-lab input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; border-color:var(--accent)}\n  .cube-lab select{\n    font-family:var(--mono); font-size:16px; padding:8px 6px; width:100%;\n    border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink);\n  }\n  .cube-lab .err{color:var(--warn); font-size:12.5px; margin:6px 0 0; min-height:0}\n  .cube-lab .hint{color:var(--ink-soft); font-size:12.5px; margin:6px 0 0}\n  .cube-lab .toggles{display:grid; gap:5px}\n\n  /* ---------- analysis ---------- */\n  .cube-lab .analysis{margin-top:10px; padding:10px}\n  .cube-lab .analysis > summary{\n    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;\n    color:var(--ink-soft); cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px;\n  }\n  .cube-lab .analysis > summary::-webkit-details-marker{display:none}\n  .cube-lab .analysis > summary::before{content:"▸"; font-size:9px; transition:transform .15s}\n  .cube-lab .analysis[open] > summary::before{transform:rotate(90deg)}\n  .cube-lab .analysis dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 12px; margin:10px 0 0}\n  .cube-lab .analysis dt{\n    font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;\n    color:var(--ink-soft); white-space:nowrap;\n  }\n  .cube-lab .analysis dd{margin:0; font-family:var(--mono); font-size:13.5px; word-break:break-word}\n  .cube-lab .cyc{font-weight:600}\n  .cube-lab .muted{color:var(--ink-soft)}\n  .cube-lab .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n  @media (prefers-reduced-motion: reduce){ .cube-lab *{transition:none !important} }\n\n  /* ---------- touch ergonomics ---------- */\n  @media (pointer:coarse){\n    .cube-lab .btn{ padding:10px 9px; min-height:40px; font-size:14px; }\n    .cube-lab .turns .btn{ min-height:44px; }\n    .cube-lab .turns{ gap:7px; }\n    .cube-lab .row{ gap:8px; }\n  }\n  .cube-lab, .cube-lab *{ -webkit-tap-highlight-color:transparent; }\n\n  /* ---------- phone-width layout ---------- */\n  @media (max-width:400px){\n    .cube-lab{ padding:10px; }\n    .cube-lab .turns{ grid-template-columns:repeat(3,1fr); }\n    .cube-lab .turns .btn.slice{ grid-column:1 / -1; }\n    .cube-lab .ribbon{ padding:8px; }\n    .cube-lab .ribbon-label{ flex-basis:100%; }\n    .cube-lab .counter{ flex-basis:100%; justify-content:space-between; }\n  }\n\n  @media (min-width:521px){ .cube-lab .cl-body > div:first-child{position:sticky; top:0; align-self:start} }\n';
 
 
 "use strict";
@@ -204,7 +204,7 @@ function solvedLayerCount(state){
       const home = c.home;
       const inLayer = home[0]*nv[0] + home[1]*nv[1] + home[2]*nv[2] === 1;
       if(!inLayer) return true;
-      return posOf(c).join() === home.join() && c.m.flat().join() === I3.flat().join();
+      return isHome(c);
     });
     if(ok) n++;
   }
@@ -233,7 +233,11 @@ function slotName(p){
   return s;
 }
 const cubieKind = h => (Math.abs(h[0])+Math.abs(h[1])+Math.abs(h[2])); // 1 centre, 2 edge, 3 corner
-const isHome = c => posOf(c).join()===c.home.join() && c.m.flat().join()===I3.flat().join();
+/* A cubie is "home" if it sits in its own slot with its stickers on the right faces.
+   A centre has only one sticker, so spinning it about its own axis is invisible and must not
+   count: S_R and face turns can leave a centre spun even though nothing has moved. */
+const isHome = c => posOf(c).join()===c.home.join() &&
+  (Math.abs(c.home[0])+Math.abs(c.home[1])+Math.abs(c.home[2]) === 1 || c.m.flat().join()===I3.flat().join());
 
 function twistSense(c){                    // for a corner sitting in its own slot
   const a = c.home;
@@ -495,7 +499,7 @@ class CubeView {
   }
 }
 function cross(a,b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
-const labelInk = col => ('BR'.includes(col) ? '#ffffff' : '#12161c');   // blue & red need light type
+const labelInk = col => ('BL'.includes(col) ? '#ffffff' : '#12161c');   // blue & red need light type (now B=red, L=blue)
 
 /* ------------------------------ 6. presets ------------------------------- */
 const PRESETS = [
@@ -532,8 +536,17 @@ function findMount(){
       const named = document.getElementById(script.dataset.cubeLabMount);
       if(named) return named;
     }
+    /* PreTeXt wraps the slate: <div style="aspect-ratio:..."><div id="X-slate" ...></div></div>
+       <script src=...>. So look at each preceding sibling itself AND inside it, nearest first,
+       skipping slates another copy of this script has already claimed. */
+    const free = el => !el.classList.contains('cube-lab');
     let node = script.previousElementSibling;
-    while(node){ if(looksLikeSlate(node)) return node; node = node.previousElementSibling; }
+    while(node){
+      if(looksLikeSlate(node) && free(node)) return node;
+      const inner = node.querySelectorAll ? node.querySelectorAll('[id*="slate"], .slate') : [];
+      for(let i = inner.length - 1; i >= 0; i--) if(free(inner[i])) return inner[i];
+      node = node.previousElementSibling;
+    }
     if(script.parentElement && looksLikeSlate(script.parentElement)) return script.parentElement;
     if(script.parentElement && script.parentElement !== document.body &&
        script.parentElement !== document.head) return script.parentElement;
@@ -554,6 +567,31 @@ function findMount(){
    document order) > window.CUBE_LAB_CONFIG (a single shared object, fine
    when there's one instance per page) > the URL's query string, for when
    this same script happens to be loaded as a standalone page or iframe. */
+/* ---- per-instance settings, keyed by the xml:id of each <interactive> ---------
+   PreTeXt generates the iframe's page itself, so there is no query string, no
+   data- attribute and no place for a <script> to set options. The one thing every
+   instance does carry is its xml:id: PreTeXt writes it on the iframe
+   (id="cube-lab-1-3-1") and on the slate (id="cube-lab-1-3-1-slate"). So settings
+   live in this table, looked up by that id. Edit it here, or extend it from another
+   file with window.CUBE_LAB_CONFIGS = {"your-id": {...}} loaded before this one. */
+const BUILTIN_CONFIGS = {
+     "cube-lab-1-3-1": { alg: "U'R'D'RUR'DR", title: "Moving Corners", caption: "Moving corners", analysis: "reveal" },
+     "cube-lab-1-3-2": { alg: "S_R2 U' S_R' U2 S_R U' S_R2", title: "Moving Edges" },
+     "cube-lab-1-4-2": { alg: "(S_R U)3 U (S_R' U)3 U", title: "Reorienting Edges"},
+     "cube-lab-1-4-1": { alg: "(R'D2RB'U2B)2", title: "Reorienting Corners" },
+     "exploring-cube": {  title: "Exploring the Cube" },
+     "exploring-cube-order": {  title: "Exploring Order" },
+     "cube-lab-1-2-compare": { compare: 1, alg: "LD", alg2: "DL" },
+   };
+function lookupConfigById(mount){
+  const ids = [];
+  if(mount && mount.id){ ids.push(mount.id); ids.push(mount.id.replace(/-slate$/, '')); }
+  try{ if(window.frameElement && window.frameElement.id) ids.push(window.frameElement.id); }catch(_){}
+  const tables = [window.CUBE_LAB_CONFIGS || {}, BUILTIN_CONFIGS];
+  for(const id of ids) for(const t of tables) if(t[id]) return t[id];
+  return {};
+}
+
 function readConfig(mount){
   let fromData = {};
   if(mount && mount.dataset && mount.dataset.cubeLabConfig){
@@ -565,7 +603,7 @@ function readConfig(mount){
   }
   const fromGlobal = window.CUBE_LAB_CONFIG || {};
   const q = new URLSearchParams(location.search);
-  const inline = Object.assign({}, fromGlobal, fromQueue, fromData);
+  const inline = Object.assign({}, fromGlobal, lookupConfigById(mount), fromQueue, fromData);
   const get = (k, dflt) => {
     if(k in inline) return String(inline[k]);
     if(q.has(k)) return q.get(k);
@@ -624,11 +662,43 @@ function ensureViewportMeta(){
    widget inside its own iframe. If something else is there first, leave it alone so we
    don't crowd whatever PreTeXt put above us. */
 function trimIframeChrome(mount){
+  /* PreTeXt reserves a fixed box for the slate (e.g. width:600px; height:720px; aspect-ratio:...)
+     and wraps it in a second aspect-ratio div. We size to our content instead, so release both.
+     This is what leaves a big blank gap if left alone. */
+  const release = el => {
+    if(!el || el === document.body || el === document.documentElement) return;
+    el.style.setProperty('aspect-ratio', 'auto');
+    el.style.setProperty('height', 'auto');
+    el.removeAttribute('height');
+  };
+  mount.style.setProperty('width', '100%');
+  mount.removeAttribute('width');
+  release(mount);
+  release(mount.parentElement);
+
   let fe; try{ fe = window.frameElement; }catch(_){ fe = null; }
   if(!fe) return;
-  if(mount === document.body.firstElementChild){
-    document.documentElement.style.margin = '0';
-    document.body.style.margin = '0';
+  /* PreTeXt gives the iframe a fixed pixel width (e.g. 600px). Let it shrink on narrow screens. */
+  fe.style.setProperty('max-width', '100%');
+
+  /* Zero the document margin/padding if nothing visible precedes our block in <body>
+     (PreTeXt puts only a hidden macros div before it). If real content precedes us
+     (an instructions paragraph, say), leave it alone. */
+  let top = mount;
+  while(top.parentElement && top.parentElement !== document.body) top = top.parentElement;
+  let visibleBefore = false;
+  for(let n = top.previousElementSibling; n; n = n.previousElementSibling){
+    if(/^(SCRIPT|STYLE|LINK|META)$/.test(n.tagName)) continue;
+    let hidden = false;
+    try{ hidden = window.getComputedStyle(n).display === 'none'; }catch(_){}
+    if(!hidden){ visibleBefore = true; break; }
+  }
+  if(!visibleBefore){
+    for(const el of [document.documentElement, document.body]){
+      el.style.setProperty('margin', '0');
+      el.style.setProperty('padding', '0');
+    }
+    document.body.style.setProperty('max-width', 'none');
   }
 }
 
@@ -963,20 +1033,46 @@ function build(){
     let fe;
     try{ fe = window.frameElement; }catch(_){ fe = null; }
     if(!fe) return;                      // not in an iframe, or cross-origin: nothing we can do
+    const px = v => parseFloat(v) || 0;
+    /* Height of everything in this document: the lowest visible edge of any block in <body>,
+       plus the margins and padding around it, plus whatever the widget itself overflows by.
+       (Measuring only the widget's own box misses those and clips the bottom.) */
+    const contentHeight = () => {
+      const sy = window.pageYOffset || 0;
+      let bottom = 0;
+      for(const el of document.body.children){
+        if(/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName)) continue;
+        const cs = window.getComputedStyle(el);
+        if(cs.display === 'none' || cs.position === 'fixed') continue;
+        bottom = Math.max(bottom, el.getBoundingClientRect().bottom + sy + px(cs.marginBottom));
+      }
+      const labTop = lab.getBoundingClientRect().top + sy;
+      bottom = Math.max(bottom, labTop + lab.scrollHeight);
+      const bs = window.getComputedStyle(document.body);
+      bottom += px(bs.paddingBottom) + px(bs.marginBottom);
+      return Math.ceil(bottom);
+    };
+    let last = 0;
     const apply = () => {
-      const h = Math.ceil(lab.getBoundingClientRect().height) + 6;
-      if(h > 0){
+      const h = contentHeight() + 12;    // small cushion so rounding or a scrollbar never clips
+      if(h > 12 && h !== last){
+        last = h;
         fe.style.setProperty('height', h + 'px', 'important');
         fe.style.setProperty('aspect-ratio', 'auto', 'important');
         fe.removeAttribute('height');
       }
     };
     apply();
-    requestAnimationFrame(apply);        // once more after fonts/layout settle
+    requestAnimationFrame(apply);        // after first layout
+    window.addEventListener('load', apply);
+    window.addEventListener('resize', apply);
+    document.addEventListener('toggle', apply, true);   // the "What this move did" drawer opening
+    document.addEventListener('click', () => setTimeout(apply, 0), true);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
+    [250, 1000, 2500].forEach(ms => setTimeout(apply, ms));   // late layout / slow fonts
     if(window.ResizeObserver){
-      new ResizeObserver(apply).observe(lab);
-    } else {
-      window.addEventListener('resize', apply);
+      const ro = new ResizeObserver(apply);
+      ro.observe(lab); ro.observe(document.body);
     }
   })();
 }

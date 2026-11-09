@@ -24,7 +24,19 @@
 (function () {
   "use strict";
 
-  var VBW = 460, VBH = 420, PAD = 30, NR = 17;
+  var VBW = 460, VBH = 420, PAD = 30;
+
+  /* Vertex and label size in viewBox units; enlarged on narrow screens so
+     they stay legible (and tappable) once the SVG is scaled down. */
+  var GEO = { r: 17, fs: 13, dot: 5.5 };
+  function updateGeo() {
+    var w = S.root ? S.root.clientWidth : 460;
+    var narrow = w > 0 && w < 430;
+    GEO.r = narrow ? 23 : 17;
+    GEO.fs = narrow ? 17 : 13;
+    GEO.dot = narrow ? 7.5 : 5.5;
+  }
+  function baseline(y) { return y + Math.round(GEO.fs * 0.36); }
   var SVGNS = "http://www.w3.org/2000/svg";
 
   /* ---------- geometry helpers ------------------------------------------ */
@@ -41,7 +53,10 @@
     var d4 = orient(p1.x, p1.y, p2.x, p2.y, p4.x, p4.y);
     if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) &&
         ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
-      var t = d3 / (d3 - d4);
+      /* d1 and d2 measure p1 and p2 against the line p3-p4, so d1/(d1-d2)
+         is the parameter along p1->p2. Using d3/(d3-d4) here would be the
+         parameter along p3->p4 and puts the marker in the wrong place. */
+      var t = d1 / (d1 - d2);
       return { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
     }
     return null;
@@ -189,7 +204,7 @@
     { key: "k23",      label: "K2,3",      build: pK23 },
     { key: "prism",    label: "Prism",     build: pPrism },
     { key: "cube",     label: "Cube",      build: pCube },
-    { key: "octa",     label: "Octahedron",build: pOcta },
+    { key: "octa",     label: "Octa",      build: pOcta },
     { key: "k33",      label: "K3,3",      build: pK33 },
     { key: "k5",       label: "K5",        build: pK5 },
     { key: "petersen", label: "Petersen",  build: pPetersen }
@@ -246,8 +261,7 @@
       role: "application",
       "aria-label": "Draggable graph. Move vertices to remove edge crossings."
     });
-    svg.style.cssText = "max-width:" + VBW + "px;height:auto;display:block;" +
-                        "margin:0 auto;touch-action:none;";
+    svg.style.cssText = "max-width:" + VBW + "px;height:auto;display:block;margin:0 auto;";
 
     var edgeLayer = el("g", {});
     S.edgeEls = S.g.edges.map(function (pair) {
@@ -269,9 +283,9 @@
                           "data-id": nd.id,
                           "aria-label": "Vertex " + nd.label +
                             ". Drag, or use arrow keys to move." });
-      var c = el("circle", { cx: nd.x, cy: nd.y, r: NR });
-      var t = el("text", { x: nd.x, y: nd.y + 5, "text-anchor": "middle",
-                           "font-size": 13, "pointer-events": "none" });
+      var c = el("circle", { cx: nd.x, cy: nd.y, r: GEO.r });
+      var t = el("text", { x: nd.x, y: baseline(nd.y), "text-anchor": "middle",
+                           "font-size": GEO.fs, "pointer-events": "none" });
       t.textContent = nd.label;
       grp.appendChild(c); grp.appendChild(t);
       nodeLayer.appendChild(grp);
@@ -290,7 +304,7 @@
     refs.c.setAttribute("cx", nd.x);
     refs.c.setAttribute("cy", nd.y);
     refs.t.setAttribute("x", nd.x);
-    refs.t.setAttribute("y", nd.y + 5);
+    refs.t.setAttribute("y", baseline(nd.y));
     S.g.edges.forEach(function (pair, i) {
       if (pair[0] === nd.id) {
         S.edgeEls[i].setAttribute("x1", nd.x); S.edgeEls[i].setAttribute("y1", nd.y);
@@ -303,6 +317,14 @@
   /* ---------- refresh ----------------------------------------------------- */
 
   function refresh() {
+    updateGeo();
+    S.g.nodes.forEach(function (nd) {
+      var refs = S.nodeEls[nd.id];
+      if (!refs) return;
+      refs.c.setAttribute("r", GEO.r);
+      refs.t.setAttribute("font-size", GEO.fs);
+      refs.t.setAttribute("y", baseline(nd.y));
+    });
     var xs = crossings();
     var n = xs.length;
     if (n < S.best) S.best = n;
@@ -317,7 +339,7 @@
     while (S.crossLayer.firstChild) S.crossLayer.removeChild(S.crossLayer.firstChild);
     xs.forEach(function (c) {
       S.crossLayer.appendChild(el("circle", {
-        cx: c.x, cy: c.y, r: 5.5, fill: "#C0392B",
+        cx: c.x, cy: c.y, r: GEO.dot, fill: "#C0392B",
         stroke: "var(--gp-bg)", "stroke-width": 2
       }));
     });
@@ -426,34 +448,51 @@
 
   var CSS = [
     ".gp-wrap{--gp-bg:#ffffff;--gp-fg:#222222;--gp-fg-soft:#555555;--gp-edge:#6f6f6f;",
-    "--gp-node:#3B6DB5;--gp-panel:#f2f2f2;font-size:15px;line-height:1.5;color:var(--gp-fg);}",
+    "--gp-node:#3B6DB5;--gp-panel:#f2f2f2;font-size:15px;line-height:1.5;",
+    "color:var(--gp-fg);max-width:100%;}",
     "@media (prefers-color-scheme: dark){.gp-wrap{--gp-bg:#1e1e1e;--gp-fg:#e8e8e8;",
     "--gp-fg-soft:#bdbdbd;--gp-edge:#a2a2a2;--gp-node:#6f9ede;--gp-panel:#333333;}}",
-    ".gp-wrap *{box-sizing:border-box;}",
-    ".gp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;}",
-    ".gp-preset{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--gp-edge);",
-    "border-radius:6px;background:transparent;color:var(--gp-fg);cursor:pointer;}",
+    /* min-width:0 lets flex children shrink below intrinsic width; buttons
+       opt back out so they wrap onto a new line rather than clipping. */
+    ".gp-wrap *{box-sizing:border-box;min-width:0;}",
+    ".gp-wrap svg{max-width:100%;height:auto;}",
+    ".gp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}",
+    ".gp-preset{flex:0 0 auto;font:inherit;font-size:13px;padding:5px 10px;",
+    "border:1px solid var(--gp-edge);border-radius:6px;background:transparent;",
+    "color:var(--gp-fg);cursor:pointer;}",
     ".gp-preset:hover{background:var(--gp-panel);}",
-    ".gp-preset.gp-on{border-color:#3B6DB5;color:#3B6DB5;border-width:2px;padding:4px 10px;}",
+    ".gp-preset.gp-on{border-color:#3B6DB5;color:#3B6DB5;border-width:2px;padding:4px 9px;}",
     ".gp-hint{font-size:13px;color:var(--gp-fg-soft);margin:0 0 8px;}",
     ".gp-canvas{margin:4px 0 10px;}",
-    ".gp-node{cursor:grab;}",
+    /* touch-action on the vertices alone: dragging a vertex never scrolls
+       the page, but a finger on blank canvas still can. */
+    ".gp-node{cursor:grab;touch-action:none;}",
     ".gp-node circle{fill:var(--gp-node);stroke:var(--gp-node);stroke-width:1.5;}",
     ".gp-node text{fill:#ffffff;}",
     ".gp-node:focus{outline:none;}",
     ".gp-node:focus circle{stroke:var(--gp-fg);stroke-width:3;}",
     ".gp-node.gp-dragging{cursor:grabbing;}",
     ".gp-node.gp-dragging circle{stroke:var(--gp-fg);stroke-width:3;}",
-    ".gp-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;",
+    ".gp-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;",
     "justify-content:space-between;}",
-    ".gp-status{font-size:14px;min-height:2.6em;}",
+    ".gp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}",
+    ".gp-status{font-size:14px;flex:1 1 170px;min-height:2.6em;}",
     ".gp-good{color:#2E7D4F;font-weight:normal;}",
     ".gp-euler{font-size:13px;color:var(--gp-fg-soft);}",
-    ".gp-act{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--gp-edge);",
-    "border-radius:6px;background:transparent;color:var(--gp-fg);cursor:pointer;}",
+    ".gp-act{flex:0 0 auto;font:inherit;font-size:13px;padding:5px 10px;",
+    "border:1px solid var(--gp-edge);border-radius:6px;background:transparent;",
+    "color:var(--gp-fg);cursor:pointer;}",
     ".gp-act:hover{background:var(--gp-panel);}",
     ".gp-reveal{margin-top:10px;padding:9px 12px;border-left:3px solid #3B6DB5;",
-    "background:var(--gp-panel);font-size:14px;}"
+    "background:var(--gp-panel);font-size:14px;}",
+    "@media (max-width:430px){",
+    ".gp-wrap{font-size:14px;}",
+    ".gp-preset{font-size:12px;padding:4px 8px;}",
+    ".gp-preset.gp-on{padding:3px 7px;}",
+    ".gp-hint{font-size:12px;}",
+    ".gp-foot{flex-direction:column;align-items:stretch;}",
+    ".gp-status{min-height:3.4em;}",
+    "}"
   ].join("");
 
   function esc(s) {
@@ -467,10 +506,11 @@
              '" aria-pressed="false">' + esc(p.label) + "</button>";
     }).join(""),
     "</div>",
-    '<p class="gp-hint">Drag the vertices to try to remove every crossing. ',
-    "Crossings are marked in red. Keyboard: tab to a vertex, then use the arrow keys.</p>",
+    '<p class="gp-hint">Drag the vertices to remove every crossing. ',
+    "Crossings show as red dots. Keyboard: tab to a vertex, then arrow keys.</p>",
     '<div class="gp-canvas"></div>',
-    '<div class="gp-foot"><div class="gp-status"></div><div>',
+    '<div class="gp-foot"><div class="gp-status"></div>',
+    '<div class="gp-actions">',
     '<button type="button" class="gp-act gp-scramble">Scramble</button> ',
     '<button type="button" class="gp-act gp-reset">Reset</button> ',
     '<button type="button" class="gp-act gp-revealbtn">Is it planar?</button>',
@@ -516,6 +556,15 @@
   } else {
     init();
   }
+
+  /* On resize only refresh, never remount: vertex positions are the
+     student's work and must survive a rotation. */
+  var rt;
+  window.addEventListener("resize", function () {
+    if (!S.root || !S.g) return;
+    clearTimeout(rt);
+    rt = setTimeout(function () { refresh(); }, 150);
+  });
 
   /* exposed for automated testing only */
   if (typeof window !== "undefined") {

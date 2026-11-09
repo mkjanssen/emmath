@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sierpinski Triangle Explorer</title>
+<style>
+  :root{
+    --ink:#1f2933;
+    --muted:#5a6572;
+    --line:#d7dce1;
+    --paper:#ffffff;
+    --accent:#1d6fa5;
+    --accent-dark:#144d73;
+    --removed:#e2662d;
+    --bg:#f4f6f8;
+    --focus:#1d6fa5;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 14px 18px;
+  }
+  h1{
+    font-size:1.05rem;
+    margin:0 0 2px;
+    font-weight:700;
+  }
+  p.sub{
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+  }
+  .layout{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .stage{
+    flex:1 1 380px;
+    min-width:280px;
+  }
+  canvas#sierpinski{
+    width:100%;
+    height:auto;
+    aspect-ratio:1/1;
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:block;
+    touch-action:none;
+  }
+  .side{
+    flex:0 0 250px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  fieldset{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px 12px;
+    margin:0;
+  }
+  legend{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    padding:0 4px;
+  }
+  .rule-canvas-box{
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:6px;
+  }
+  canvas#ruleCanvas{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .rule-caption{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin:6px 2px 0;
+    line-height:1.35;
+  }
+  .controls-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+  }
+  .iter-label{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    min-width:74px;
+    font-size:0.9rem;
+  }
+  input[type="range"]{
+    flex:1;
+    accent-color:var(--accent);
+  }
+  .btn-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+  }
+  button{
+    font:inherit;
+    font-size:0.82rem;
+    padding:6px 11px;
+    border-radius:6px;
+    border:1px solid var(--accent);
+    background:var(--paper);
+    color:var(--accent-dark);
+    cursor:pointer;
+    transition:background 0.15s, color 0.15s;
+  }
+  button:hover:not(:disabled){
+    background:var(--accent);
+    color:#fff;
+  }
+  button:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  button.primary{
+    background:var(--accent);
+    color:#fff;
+  }
+  button.primary:hover:not(:disabled){
+    background:var(--accent-dark);
+    border-color:var(--accent-dark);
+  }
+  button:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  table.stats{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.82rem;
+  }
+  table.stats caption{
+    text-align:left;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  table.stats th, table.stats td{
+    text-align:left;
+    padding:3px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  table.stats th{
+    color:var(--muted);
+    font-weight:600;
+    width:58%;
+  }
+  table.stats td{
+    font-variant-numeric:tabular-nums;
+    text-align:right;
+  }
+  .perimeter-note{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:8px;
+    line-height:1.4;
+  }
+  .legend-key{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.76rem;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .swatch{
+    width:14px;
+    height:10px;
+    border-radius:2px;
+    display:inline-block;
+  }
+  @media (prefers-reduced-motion: reduce){
+    * { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sierpinski Triangle Explorer</h1>
+  <p class="sub">Watch what's left after repeatedly removing the middle triangle, and see what happens to the remaining area.</p>
+
+  <div class="panel layout">
+    <div class="stage">
+      <canvas id="sierpinski" width="600" height="600" role="img" aria-label="Sierpinski triangle at the current iteration"></canvas>
+      <div class="controls-row">
+        <button id="prevBtn" aria-label="Previous iteration">&#9664; Prev</button>
+        <span class="iter-label" id="iterLabel">n = 0</span>
+        <button id="nextBtn" aria-label="Next iteration">Next &#9654;</button>
+      </div>
+      <input type="range" id="iterSlider" min="0" max="7" step="1" value="0" aria-label="Iteration level">
+      <div class="btn-row">
+        <button id="animateBtn" class="primary">&#9654; Animate through 0&ndash;6</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+      <div class="legend-key">
+        <span class="swatch" style="background:var(--removed)"></span> triangle removed on the most recent step
+      </div>
+    </div>
+
+    <div class="side">
+      <fieldset>
+        <legend>The removal rule</legend>
+        <div class="rule-canvas-box">
+          <canvas id="ruleCanvas" width="460" height="200" role="img" aria-label="Diagram of a triangle having its middle triangle removed, formed by connecting the midpoints of its sides"></canvas>
+        </div>
+        <p class="rule-caption">Connect the midpoints of the three sides of every solid triangle. That divides it into 4 smaller triangles &mdash; remove the middle (upside-down) one and keep the other 3. Doing this to <em>every</em> solid triangle is one iteration.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>What's happening, iteration by iteration</legend>
+        <table class="stats">
+          <caption>Values shown relative to the starting triangle</caption>
+          <tr><th scope="row">Solid triangles remaining</th><td id="statCount">1</td></tr>
+          <tr><th scope="row">Side length of each</th><td id="statSideLen">1</td></tr>
+          <tr><th scope="row">Total area remaining (&times; original)</th><td id="statArea">1</td></tr>
+        </table>
+        <p class="perimeter-note">
+          Each iteration multiplies the number of solid triangles by 3, while each one shrinks to 1/4 the area of the ones before &mdash; so 3/4 of whatever area remains survives each time. Keep going forever and the remaining area shrinks to zero, even though infinitely many points are still left behind. Compare this to the Koch snowflake, where the perimeter grows forever but the area stays bounded &mdash; here it's the opposite kind of surprise.
+        </p>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MAX_ITER = 7;
+  var ANIMATE_TO = 6;
+
+  var mainCanvas = document.getElementById('sierpinski');
+  var mctx = mainCanvas.getContext('2d');
+  var ruleCanvas = document.getElementById('ruleCanvas');
+  var rctx = ruleCanvas.getContext('2d');
+
+  var iterSlider = document.getElementById('iterSlider');
+  var iterLabel = document.getElementById('iterLabel');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var animateBtn = document.getElementById('animateBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var statCount = document.getElementById('statCount');
+  var statSideLen = document.getElementById('statSideLen');
+  var statArea = document.getElementById('statArea');
+
+  var current = 0;
+  var animating = false;
+  var animTimer = null;
+  var highlightUntil = 0;
+
+  // ---- geometry -----------------------------------------------------
+
+  function mid(p1, p2){
+    return { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+  }
+
+  // Recursively build the list of solid (leaf) triangles, and separately the
+  // list of "just removed" middle triangles from the MOST RECENT step.
+  //
+  // Why depth===1 marks the newest removal: the top-level call (depth = n)
+  // removes the single big middle triangle first; each recursive call removes
+  // the next size down. Calls made with depth===1 are the deepest ones that
+  // still remove anything (their children get depth=0 and are plain leaves),
+  // so a depth===1 call's removal is exactly the n-th (most recent) one for
+  // that region.
+  function sierpinskiBuild(p1, p2, p3, depth, solids, newlyRemoved){
+    if (depth <= 0){
+      solids.push([p1, p2, p3]);
+      return;
+    }
+    var m12 = mid(p1, p2), m23 = mid(p2, p3), m31 = mid(p3, p1);
+    if (depth === 1){
+      newlyRemoved.push([m12, m23, m31]);
+    }
+    sierpinskiBuild(p1, m12, m31, depth - 1, solids, newlyRemoved);
+    sierpinskiBuild(m12, p2, m23, depth - 1, solids, newlyRemoved);
+    sierpinskiBuild(m31, m23, p3, depth - 1, solids, newlyRemoved);
+  }
+
+  function trianglePoints(size, cx, cy){
+    var r = size / Math.sqrt(3);
+    var pts = [];
+    for (var k = 0; k < 3; k++){
+      var ang = -Math.PI / 2 + k * (2 * Math.PI / 3);
+      pts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+    }
+    return pts;
+  }
+
+  // ---- drawing --------------------------------------------------------
+
+  function setupHiDPI(canvas, ctx){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    var w = rect.width || canvas.width;
+    var h = rect.height || canvas.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+
+  function fillTri(ctx, tri, fillStyle, strokeStyle, lineWidth){
+    ctx.beginPath();
+    ctx.moveTo(tri[0].x, tri[0].y);
+    ctx.lineTo(tri[1].x, tri[1].y);
+    ctx.lineTo(tri[2].x, tri[2].y);
+    ctx.closePath();
+    if (fillStyle){
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    if (strokeStyle){
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth || 1;
+      ctx.stroke();
+    }
+  }
+
+  function drawMain(){
+    var dims = setupHiDPI(mainCanvas, mctx);
+    var w = dims.w, h = dims.h;
+    mctx.clearRect(0, 0, w, h);
+
+    var size = Math.min(w, h) * 0.7;
+    var cx = w / 2, cy = h / 2 + Math.min(w, h) * 0.06;
+    var tri = trianglePoints(size, cx, cy);
+
+    var solids = [];
+    var newlyRemoved = [];
+    sierpinskiBuild(tri[0], tri[1], tri[2], current, solids, newlyRemoved);
+
+    var lw = Math.max(0.6, size * 0.002);
+    for (var i = 0; i < solids.length; i++){
+      fillTri(mctx, solids[i], '#1d6fa5', 'rgba(20,77,115,0.35)', lw);
+    }
+
+    var showHighlight = performance.now() < highlightUntil;
+    if (showHighlight){
+      for (var j = 0; j < newlyRemoved.length; j++){
+        fillTri(mctx, newlyRemoved[j], 'rgba(226,102,45,0.55)', null, 0);
+      }
+    }
+  }
+
+  function drawRuleDiagram(){
+    var dims = setupHiDPI(ruleCanvas, rctx);
+    var w = dims.w, h = dims.h;
+    rctx.clearRect(0, 0, w, h);
+
+    var size = Math.min(w, h * 1.3) * 0.78;
+    var cx = w / 2, cy = h * 0.62;
+    var tri = trianglePoints(size, cx, cy);
+    var m12 = mid(tri[0], tri[1]), m23 = mid(tri[1], tri[2]), m31 = mid(tri[2], tri[0]);
+
+    fillTri(rctx, [tri[0], m12, m31], '#1d6fa5', 'rgba(20,77,115,0.5)', 1.5);
+    fillTri(rctx, [m12, tri[1], m23], '#1d6fa5', 'rgba(20,77,115,0.5)', 1.5);
+    fillTri(rctx, [m31, m23, tri[2]], '#1d6fa5', 'rgba(20,77,115,0.5)', 1.5);
+    fillTri(rctx, [m12, m23, m31], 'rgba(226,102,45,0.5)', 'rgba(226,102,45,0.9)', 1.5);
+
+    rctx.fillStyle = '#5a6572';
+    [m12, m23, m31].forEach(function(pt){
+      rctx.beginPath();
+      rctx.arc(pt.x, pt.y, 2.6, 0, Math.PI * 2);
+      rctx.fill();
+    });
+  }
+
+  // ---- stats ------------------------------------------------------
+
+  function fmt(n){
+    if (Math.abs(n) >= 1000) return n.toLocaleString(undefined, {maximumFractionDigits: 0});
+    if (Number.isInteger(n)) return n.toString();
+    return n.toFixed(5).replace(/0+$/,'').replace(/\.$/,'');
+  }
+
+  function sup(n){
+    var map = {0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+    return String(n).split('').map(function(d){ return map[d] || d; }).join('');
+  }
+
+  function updateStats(){
+    var count = Math.pow(3, current);
+    var sideLen = Math.pow(1 / 2, current);
+    var area = Math.pow(3 / 4, current);
+
+    statCount.textContent = current === 0 ? '1' : '3' + sup(current) + ' = ' + fmt(count);
+    statSideLen.textContent = current === 0 ? '1' : '(1/2)' + sup(current) + ' ≈ ' + fmt(sideLen);
+    statArea.textContent = current === 0 ? '1' : '(3/4)' + sup(current) + ' ≈ ' + fmt(area) + (current >= MAX_ITER ? ' (→ 0)' : '');
+  }
+
+  // ---- UI wiring ----------------------------------------------------
+
+  function render(highlightNew){
+    iterSlider.value = current;
+    iterLabel.textContent = 'n = ' + current;
+    prevBtn.disabled = current <= 0 || animating;
+    nextBtn.disabled = current >= MAX_ITER || animating;
+    if (highlightNew && current > 0){
+      highlightUntil = performance.now() + 900;
+      requestAnimationFrame(fadeLoop);
+    } else {
+      highlightUntil = 0;
+    }
+    updateStats();
+    drawMain();
+  }
+
+  function fadeLoop(){
+    drawMain();
+    if (performance.now() < highlightUntil){
+      requestAnimationFrame(fadeLoop);
+    } else {
+      drawMain();
+    }
+  }
+
+  function goTo(n, highlightNew){
+    current = Math.max(0, Math.min(MAX_ITER, n));
+    render(!!highlightNew);
+  }
+
+  function stopAnimation(){
+    animating = false;
+    if (animTimer){ clearTimeout(animTimer); animTimer = null; }
+    animateBtn.textContent = '▶ Animate through 0–6';
+    prevBtn.disabled = current <= 0;
+    nextBtn.disabled = current >= MAX_ITER;
+    iterSlider.disabled = false;
+  }
+
+  function startAnimation(){
+    animating = true;
+    animateBtn.textContent = '⏹ Stop';
+    iterSlider.disabled = true;
+    current = 0;
+    render(false);
+    step();
+
+    function step(){
+      if (!animating) return;
+      animTimer = setTimeout(function(){
+        if (!animating) return;
+        if (current >= ANIMATE_TO){
+          stopAnimation();
+          return;
+        }
+        current++;
+        render(true);
+        step();
+      }, 1100);
+    }
+  }
+
+  prevBtn.addEventListener('click', function(){ if (!animating) goTo(current - 1, false); });
+  nextBtn.addEventListener('click', function(){ if (!animating) goTo(current + 1, true); });
+  iterSlider.addEventListener('input', function(){
+    if (animating) return;
+    goTo(parseInt(iterSlider.value, 10), false);
+  });
+  resetBtn.addEventListener('click', function(){
+    stopAnimation();
+    goTo(0, false);
+  });
+  animateBtn.addEventListener('click', function(){
+    if (animating){
+      stopAnimation();
+    } else {
+      startAnimation();
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    drawMain();
+    drawRuleDiagram();
+  });
+
+  drawRuleDiagram();
+  render(false);
+})();
+</script>
+</body>
+</html>

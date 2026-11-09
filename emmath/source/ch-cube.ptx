@@ -365,7 +365,7 @@
         <xref ref="discussion-verbal-cubie-moves" /> and
         <xref ref="discussion-written-cubie-moves" /> underscore, a lack of terminology or symbols severely impairs our ability to communicate deep technical ideas.
         It is with this background that we introduce the following notation, which has become standard in the Cubing community.
-      <aside>Indeed, it seems no accident of history that Newton and Leibniz's calculus came about <em>after</em> algebraic notation became standardized.</aside>
+      <aside><p>Indeed, it seems no accident of history that Newton and Leibniz's calculus came about <em>after</em> algebraic notation became standardized.</p></aside>
       </p>
 
       <definition xml:id="def-face-names">
@@ -410,6 +410,9 @@
           </p>
         </statement>
       </definition>
+      
+     
+      
 
       <activity xml:id="act-cubie-names">
         <statement>
@@ -431,14 +434,7 @@
           </figure>
           
           
-          <interactive xml:id="cube-lab-1-3-1" platform="javascript"
-                       source="cube-lab.js" aspect="4:3" width="95%">
-            <slate xml:id="cube-lab-1-3-1-slate" surface="div"/>
-            <instructions>
-              <p>Run the move a few times. Mark a corner cubie by tapping it, then watch where it
-              travels.</p>
-            </instructions>
-          </interactive>
+          
           
         </statement>
       </activity>
@@ -483,8 +479,10 @@
             <li>Suppose <m>X</m> and <m>Y</m> are two cube moves. When, if ever, is <m>XY = YX</m>?</li>
           </ol>
           <figure xml:id="fig-solved-cube">
-            <image xml:id="img-solved-cube" source="./images/solved_cube_sf.svg" width="50%" />
-            <caption>A solved cube.</caption>
+            <interactive xml:id="cube-lab-1-2-3" platform="javascript"
+                         source="cube-lab.js" aspect="4:3" width="600px">
+              <slate xml:id="exploring-cube" surface="div"/>
+            </interactive>
           </figure>
         </statement>
       </exploration>
@@ -522,12 +520,23 @@
 
       <exploration>
         <statement>
+        <p>
+          Answer the following questions. You may check your work using the widget below.
+        </p>
           <ol>
             <li>What is <m>|U^2|</m>?</li>
             <li>Calculate <m>|R^3|</m>. Why does this make sense?</li>
             <li>Calculate <m>|RUR' U '|</m>.</li>
           </ol>
+          
+          <interactive xml:id="cube-lab-order" platform="javascript"
+                       source="cube-lab.js" aspect="4:3" width="600px">
+            <slate xml:id="exploring-cube-order" surface="div"/>
+          </interactive>
+        
         </statement>
+       
+        
       </exploration>
 
     </subsection>
@@ -634,8 +643,12 @@
           The Cube move described in
           <xref ref="cube-move-cr" /> moves some of the corners on the front face of the Cube.
         </p>
+        <interactive xml:id="cube-lab-1-3-1" platform="javascript"
+                     source="cube-lab.js" aspect="4:3" width="600px">
+          <slate xml:id="cube-lab-1-3-1-slate" surface="div"/>
+        </interactive>
         <ol>
-          <li>By performing this move several times, identify on the blank Cube below what is happening to the front face of the Cube.</li>
+          <li>By performing this move several times, identify what is happening to the <em>front</em> face of the Cube. Confirm your suspicion with the widget.</li>
           <li>Using the cubie notation described in
             <xref ref="def-cubie-names" />, describe what happens to the front face of the Cube after performing this move.
           </li>
@@ -643,10 +656,10 @@
           <li>What is the order of the move?</li>
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
-        <figure xml:id="fig-cube-move-cr">
+        <!-- <figure xml:id="fig-cube-move-cr">
           <image xml:id="img-cube-move-cr" source="./images/grey_cube.svg" width="50%" />
           <caption>A blank cube.</caption>
-        </figure>
+        </figure> -->
       </statement>
     </exploration>
 
@@ -709,8 +722,12 @@
           The Cube move described in
           <xref ref="cube-move-er" /> moves some of the edges on the up face of the Cube.
         </p>
+        <interactive xml:id="cube-lab-1-3-2" platform="javascript"
+                     source="cube-lab.js" aspect="4:3" width="600px">
+          <slate xml:id="cube-lab-1-3-2-slate" surface="div"/>
+        </interactive>
         <ol>
-          <li>By performing this move several times, identify on the blank Cube below what is happening to the up face of the Cube.</li>
+          <li>By performing this move several times, identify what is happening to the <em>up</em> face of the Cube. Use the widget to confirm your suspicion.</li>
           <li>Using the cubie notation described in
             <xref ref="def-cubie-names" />, describe what is happens to the up face of the Cube after performing this move.
           </li>
@@ -718,10 +735,10 @@
           <li>What is the order of the move?</li>
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
-        <figure xml:id="fig-cube-move-er">
+        <!-- <figure xml:id="fig-cube-move-er">
           <image xml:id="img-cube-move-er" source="./images/grey_cube.svg" width="50%" />
           <caption>A blank cube.</caption>
-        </figure>
+        </figure> -->
       </statement>
     </exploration>
 
@@ -866,8 +883,12 @@
           The Cube move described in
           <xref ref="cube-move-co" /> reorients two corners: one on the Up face, and one on the Down face.
         </p>
+        <interactive xml:id="cube-lab-1-4-1" platform="javascript"
+                     source="cube-lab.js" aspect="4:3" width="100%">
+          <slate xml:id="cube-lab-1-4-1-slate" surface="div"/>
+        </interactive>
         <ol>
-          <li>By performing this move several times, identify on the blank Cube below what is happening to the Up face of the Cube. Describe what is happening to the Down face as well.</li>
+          <li>By performing this move several times, identify what is happening to the <em>up</em> face of the Cube. Describe what is happening to the <em>down</em> face as well. Use the widget to confirm your suspicion.</li>
           <li>Using the cubie notation described in
             <xref ref="def-cubie-names" />, describe what is happens to the Up and Down faces of the Cube after performing this move.
           </li>
@@ -875,10 +896,10 @@
           <li>What is the order of the move?</li>
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
-        <figure xml:id="fig-cube-move-co">
+        <!-- <figure xml:id="fig-cube-move-co">
           <image xml:id="img-cube-move-co" source="./images/grey_cube.svg" width="50%" />
           <caption>A blank cube.</caption>
-        </figure>
+        </figure> -->
       </statement>
     </exploration>
 
@@ -911,8 +932,12 @@
           The Cube move described in
           <xref ref="cube-move-co" /> reorients two edges on the Up face.
         </p>
+        <interactive xml:id="cube-lab-1-4-2" platform="javascript"
+                     source="cube-lab.js" aspect="4:3" width="100%" height="100%">
+          <slate xml:id="cube-lab-1-4-2-slate" surface="div"/>
+        </interactive>
         <ol>
-          <li>By performing this move several times, identify on the blank Cube below what is happening to the Up face of the Cube.</li>
+          <li>By performing this move several times, identify on the blank Cube below what is happening to the <em>up</em> face of the Cube. Use the widget to confirm your suspicion.</li>
           <li>Using the cubie notation described in
             <xref ref="def-cubie-names" />, describe what is happens to the Up face of the Cube after performing this move.
           </li>
@@ -920,10 +945,10 @@
           <li>What is the order of the move?</li>
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
-        <figure xml:id="fig-cube-move-eo">
+        <!-- <figure xml:id="fig-cube-move-eo">
           <image xml:id="img-cube-move-eo" source="./images/grey_cube.svg" width="50%" />
           <caption>A blank cube.</caption>
-        </figure>
+        </figure> -->
       </statement>
     </exploration>
 

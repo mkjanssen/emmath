@@ -90,7 +90,10 @@
           <li>Repeat this process with each of the <em>four</em> line segments you drew in the previous part.</li>
           <li>Do it again.</li>
           <li>The typical Koch snowflake begins with an equilateral triangle, and then carries out the process above on each side. Try this, and take the process as far as you can.</li>
+          <li>Check your work using <url href="./external/koch-snowflake-widget.html">this widget</url>.</li>
         </ol>
+        
+        <!-- <interactive platform="javascript" width="100%" aspect="4:3"><iframe src="./external/koch-snowflake-widget.html"/></interactive> -->
 
       </statement>
       <solution>

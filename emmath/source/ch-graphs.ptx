@@ -473,9 +473,10 @@
             <interactive xml:id="int-graph-coloring"
                         platform="javascript"
                         width="100%"
-                        aspect="10:16"
-                        source="graph-coloring.js">
-              <slate xml:id="gc-slate" surface="div" aspect="10:15"/>
+                        aspect="10:18"
+                        source="graph-coloring.js"
+                        resize-behavior="responsive">
+              <slate xml:id="gc-slate" surface="div" aspect="10:17"/>
             </interactive>
           </figure>
         </statement>

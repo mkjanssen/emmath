@@ -429,7 +429,12 @@
         </p>
 
 
-
+<interactive xml:id="int-votelab-florida" platform="javascript" width="100%" aspect="1:1.2" source="vote-lab.js">
+          <slate xml:id="votelab-florida" surface="div"/>
+          <instructions>
+            <p>Check your work on such and such. Enter your counts and winner, then select <q>Check my answers.</q> You can also tap two cells in a column to swap them, change the number of voters, or make a random election to practice on.</p>
+          </instructions>
+        </interactive>
 
 
         <activity>

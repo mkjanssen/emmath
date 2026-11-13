@@ -96,9 +96,9 @@
         <!-- <interactive platform="javascript" width="100%" aspect="4:3"><iframe src="./external/koch-snowflake-widget.html"/></interactive> -->
 
       </statement>
-      <solution>
+      <!-- <solution>
         View an animation of the first seven iterations of the Koch snowflake <url href="https://upload.wikimedia.org/wikipedia/commons/f/fd/Von_Koch_curve.gif">here</url>.
-      </solution>
+      </solution> -->
 
     </activity>
 
@@ -122,9 +122,10 @@
           <li>Find the midpoints of each side, and connect these points to form a new triangle. How many new, smaller triangles do you have now?</li>
           <li>Remove the central triangle.</li>
           <li>Repeat steps 2 and 3 with each of the new triangles you identified in the previous part. Then repeat it again, infinitely.</li>
+          <li>Check your work using <url href="./external/sierpinski-widget.html">this widget</url>.</li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <p>
           View the first few iterations below.
         </p>
@@ -134,7 +135,7 @@
             <url href="https://commons.wikimedia.org/wiki/File:Sierpinski_triangle_evolution.svg">Source</url>
           </caption>
         </figure>
-      </solution>
+      </solution> -->
     </activity>
 
     <p>
@@ -155,21 +156,22 @@
           <li>
             Now, take the fractal you made and fold it back together as before, and fold once more (a fifth fold). Unfold and draw what you see below. How does this compare to the previous 4-fold iteration?
           </li>
+          <li>Check your work using <url href="./external/dragon-curve-widget.html">this widget</url>.</li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <figure>
           <image source="./images/Dragon_curve_iterations_(2).svg" />
           <caption>
             <url href="https://commons.wikimedia.org/wiki/File:Dragon_curve_iterations_(2).svg">Source</url>
           </caption>
         </figure>
-      </solution>
+      </solution> -->
     </activity>
 
 
     <p>
-      There are many other examples of fractals which are relatively easy to create, such as the <url href="https://en.wikipedia.org/wiki/Fractal_canopy">fractal canopy</url>.
+      There are many other examples of fractals which are relatively easy to create, such as the <url href="https://en.wikipedia.org/wiki/Fractal_canopy">fractal canopy</url>, or the <url href="./external/fractal-fern-widget.html">fractal fern</url>.
       Moreover, plants like the <url href="https://en.wikipedia.org/wiki/Romanesco_broccoli">Romanesco broccoli</url> naturally exhibit a fractal form.
       You will explore these and others in the exercises.
     </p>
@@ -265,6 +267,20 @@
           <m>b</m> is the expression of the form <m>a+bi</m>, where <m>i^2 = -1</m>.
         </p>
       </definition>
+      
+      <p>
+        Since complex numbers are defined using two real numbers <m>a</m> and <m>b</m>, there is a natural correspondence with the point <m>(a,b)</m> in the plane.
+        We typically describe the horizontal axis as the <term>real axis</term> and the vertical axis as the <term>imaginary axis</term>.
+        See
+        <xref ref="fig-cx-plot" /> for some examples.
+      </p>
+      
+      <figure xml:id="fig-cx-plot">
+        <caption>Plotting complex numbers.</caption>
+        <interactive platform="javascript" xml:id="cx-plot" source="cx-lab.js" width="100%" aspect="5:8">
+          <slate xml:id="cx-plot-slate" surface="div"/>
+        </interactive>
+      </figure>
 
       <p>
         <idx>
@@ -285,11 +301,13 @@
         <mrow> (a+bi) \pm (c+di) \amp = (a+c) \pm (b+d)i</mrow>
         <mrow> (a+bi) \cdot (c+di) \amp = (ac-bd) + (ad+bc)i</mrow>
       </md>
+      
+      
 
       <activity>
         <statement>
           <p>
-            Perform the following operations.
+            Perform the following operations. Check your work using the widget in <xref ref="fig-cx-arith" />.
           </p>
           <ol>
             <li>
@@ -308,19 +326,16 @@
               <m>(2 + 3i)\cdot (4 + i)</m>
             </li>
           </ol>
+          <figure xml:id="fig-cx-arith">
+            <caption>Adding, subtracting, and multiplying complex numbers.</caption>
+            <interactive platform="javascript" xml:id="cx-arith" source="cx-lab.js" width="100%" aspect="5:8">
+              <slate xml:id="cx-arith-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </activity>
 
-      <p>
-        Since complex numbers are defined using two real numbers <m>a</m> and <m>b</m>, there is a natural correspondence with the point <m>(a,b)</m> in the plane.
-        We typically describe the horizontal axis as the <term>real axis</term> and the vertical axis as the <term>imaginary axis</term>.
-        See
-        <xref ref="fig-cx-num-plane" /> for some examples.
-      </p>
-
-      <figure xml:id="fig-cx-num-plane">
-        <image xml:id="img-cx-plane" source="./cx-plane.svg" width="75%" /> 
-      </figure>
+      
 
       <activity xml:id="act-cx-modulus">
         <statement>
@@ -329,9 +344,16 @@
           </p>
           <p>
             Consider the complex numbers shown in
-            <xref ref="fig-cx-num-plane" />.
+            <xref ref="fig-cx-plot" />.
             How might we calculate their distance from 0 (that is, the origin in the plane)? Give a formula for a general complex number <m>a+bi</m>.
+            Then check your answer using the widget in <xref ref="fig-cx-size" />.
           </p>
+          <figure xml:id="fig-cx-size">
+            <caption>How far is <m>a+bi</m> from <m>0</m>?</caption>
+            <interactive platform="javascript" xml:id="cx-size" source="cx-lab.js" width="100%" aspect="5:7">
+              <slate xml:id="cx-size-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </activity>
 
@@ -392,20 +414,14 @@
           <p>
             Begin with the complex number <m>a +bi = -1 + 0i</m>. Carry out the <xref ref="assemb-julia-set" text="custom">above process</xref> using the numbers from
             <xref ref="act-powers-of-cx-num" /> to at least the fifth iteration.
-            Check your work using the Sage cell below.
+            Check your work using the widget in <xref ref="fig-cx-orbit" /> below.
           </p>
-          <sage>
-            <input>
-            c = -1
-            z_0 = 2 + 3*I
-            z_1 = z_0^2 + c
-            z_2 = z_1^2 + c
-            z_3 = z_2^2 + c
-            z_4 = z_3^2 + c
-            z_5 = z_4^2 + c
-            z_5, z_5.abs()
-            </input>
-          </sage>
+          <figure xml:id="fig-cx-orbit">
+            <caption>Iterating <m>z^2+c</m> one step at a time.</caption>
+            <interactive platform="javascript" xml:id="cx-orbit" source="cx-lab.js" width="100%" aspect="5:9">
+              <slate xml:id="cx-orbit-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </activity>
 
@@ -429,7 +445,7 @@
       <exploration xml:id="expl-julia-sets">
         <statement>
           <p>
-            Use the Sage cell below to generate Julia sets for the following complex numbers. Then pick a few of your own to try. What do you notice?
+            Use the widget in <xref ref="fig-cx-julia" /> to generate Julia sets for the following complex numbers. Then pick a few of your own to try. What do you notice?
           </p>
           <ol>
             <li>
@@ -448,14 +464,12 @@
               <m>c=0.4 + 0.4i</m>
             </li>
           </ol>
-          <sage>
-            <input>
-            var('z',domain='complex')
-            c = -1 + 0*I # change this value only, and use I for the imaginary part
-            f = z^2 + c
-            julia_plot(f,mandelbrot=False)
-            </input>
-          </sage>
+          <figure xml:id="fig-cx-julia">
+            <caption>Julia sets.</caption>
+            <interactive platform="javascript" xml:id="cx-julia" source="cx-lab.js" width="100%" aspect="5:9">
+              <slate xml:id="cx-julia-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </exploration>
 
@@ -476,10 +490,15 @@
       <title>Exploring the Mandelbrot set</title>
       <statement>
       <p>
-        Use the Sage interact in <xref ref="sage-mandelbrot" /> to explore the Julia sets of various complex numbers and their corresponding membership (or lack thereof) in the Mandelbrot set.
+        Use the widget in <xref ref="fig-cx-mandelbrot" /> to explore the Julia sets of various complex numbers and their corresponding membership (or lack thereof) in the Mandelbrot set.
       </p>
-      
-      <figure xml:id="sage-mandelbrot">
+      <figure xml:id="fig-cx-mandelbrot">
+        <caption>The Mandelbrot set and the Julia set of the chosen <m>c</m>.</caption>
+        <interactive platform="javascript" xml:id="cx-mandelbrot" source="cx-lab.js" width="100%" aspect="4:5">
+          <slate xml:id="cx-mandelbrot-slate" surface="div"/>
+        </interactive>
+      </figure>
+      <!-- <figure xml:id="sage-mandelbrot">
       <sage>
         <input>
         var('z',domain='complex')
@@ -491,7 +510,7 @@
           julia_plot(f,interact=True)
         </input>
       </sage>
-      </figure>
+      </figure> -->
       </statement>
       </exploration>
 
@@ -601,7 +620,12 @@
           Examine the example below.
           Try to guess what the next generation will look like before you play it!
         </p>
-        <video source="./blinker.mp4" />
+        <figure xml:id="fig-life-blinker">
+          <caption>Predict the next generation.</caption>
+          <interactive platform="javascript" xml:id="life-blinker" source="life-lab.js" width="100%" aspect="1:2">
+            <slate xml:id="life-blinker-slate" surface="div"/>
+          </interactive>
+        </figure>
       </statement>
     </activity>
     
@@ -611,7 +635,13 @@
           Examine the example below.
           Try to guess what the next generation will look like before you play it!
         </p>
-        <video source="./beacon_6.mp4" />
+        <figure xml:id="fig-life-beacon">
+          <caption>Predict the next generation.</caption>
+          <interactive platform="javascript" xml:id="life-beacon" source="life-lab.js" width="100%" aspect="1:2">
+            <slate xml:id="life-beacon-slate" surface="div"/>
+          </interactive>
+        </figure>
+        <!-- <video source="./beacon_6.mp4" /> -->
       </statement>
     </activity>
     
@@ -622,7 +652,13 @@
           Examine the example below.
           Try to guess what the next generation will look like before you play it!
         </p>
-        <video source="./glider_10.mp4" />
+        <figure xml:id="fig-life-glider">
+          <caption>Predict the next generation.</caption>
+          <interactive platform="javascript" xml:id="life-glider" source="life-lab.js" width="100%" aspect="1:2">
+            <slate xml:id="life-glider-slate" surface="div"/>
+          </interactive>
+        </figure>
+        <!-- <video source="./glider_10.mp4" /> -->
       </statement>
     </activity>
     
@@ -635,7 +671,13 @@
           Instead, see what broader dynamics you observe.
           Do populations always persist? Do they eventually reach a steady state?
         </p>
-        <figure xml:id="fig-bracketpulsar">
+        <figure xml:id="fig-life-complex">
+          <caption>The patterns from Figures 8.3.1–8.3.3, and a few more.</caption>
+          <interactive platform="javascript" xml:id="life-complex" source="life-lab.js" width="100%" aspect="3:5">
+            <slate xml:id="life-complex-slate" surface="div"/>
+          </interactive>
+        </figure>
+        <!-- <figure xml:id="fig-bracketpulsar">
           <video source="./bracketpulsar.mp4" />
         </figure>
         <figure xml:id="fig-diehard78">
@@ -643,7 +685,7 @@
         </figure>
         <figure xml:id="fig-lwss">
           <video source="./lwss.mp4" />
-        </figure>
+        </figure> -->
       </statement>
     </activity>
     
@@ -656,24 +698,42 @@
             According to <url href="https://conwaylife.com/wiki/R-pentomino">LifeWiki</url>, it is the most active polyomino with fewer than six cells; it stabilizes in generation 1103, while all others stabilize in at most 10 generations.
           </p>
           <p>
-            Play with the <url href="https://playgameoflife.com/lexicon/R-pentomino">R-pentomino</url>. What do you notice? What do you wonder?
+            Play with the R-pentomino below. What do you notice? What do you wonder?
           </p>
+          <figure xml:id="fig-life-rpentomino">
+            <caption>The R-pentomino.</caption>
+            <interactive platform="javascript" xml:id="life-rpentomino" source="life-lab.js" width="100%" aspect="3:5">
+              <slate xml:id="life-rpentomino-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </exercise>
       
       <exercise>
         <statement>
           <p>
-            Use <url href="https://playgameoflife.com">PlayGameOfLife.com</url> to make a starting configuration with at least four living cells that dies after the third generation.
+            Use the widget in <xref ref="fig-life-dies" /> to make a starting configuration with at least four living cells that dies after the third generation.
           </p>
+          <figure xml:id="fig-life-dies">
+            <caption>A pattern that dies after the third generation.</caption>
+            <interactive platform="javascript" xml:id="life-dies" source="life-lab.js" width="100%" aspect="4:7">
+              <slate xml:id="life-dies-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </exercise>
       
       <exercise>
         <statement>
           <p>
-            Use <url href="https://playgameoflife.com">PlayGameOfLife.com</url> to make a starting configuration with no more than 10 living cells that produces a popluation explosion.
+            Use the widget in <xref ref="fig-life-explosion" /> to make a starting configuration with no more than 10 living cells that produces a popluation explosion.
           </p>
+          <figure xml:id="fig-life-explosion">
+            <caption>A population explosion from at most <m>10</m> cells.</caption>
+            <interactive platform="javascript" xml:id="life-explosion" source="life-lab.js" width="100%" aspect="4:7">
+              <slate xml:id="life-explosion-slate" surface="div"/>
+            </interactive>
+          </figure>
         </statement>
       </exercise>
     </exercises>

@@ -93,9 +93,9 @@
         </ol>
 
       </statement>
-      <solution>
+      <!-- <solution>
         View an animation of the first seven iterations of the Koch snowflake <url href="https://upload.wikimedia.org/wikipedia/commons/f/fd/Von_Koch_curve.gif">here</url>.
-      </solution>
+      </solution> -->
 
     </activity>
 
@@ -121,7 +121,7 @@
           <li>Repeat steps 2 and 3 with each of the new triangles you identified in the previous part. Then repeat it again, infinitely.</li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <p>
           View the first few iterations below.
         </p>
@@ -131,7 +131,7 @@
             <url href="https://commons.wikimedia.org/wiki/File:Sierpinski_triangle_evolution.svg">Source</url>
           </caption>
         </figure>
-      </solution>
+      </solution> -->
     </activity>
 
     <p>
@@ -154,14 +154,14 @@
           </li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <figure>
           <image source="./images/Dragon_curve_iterations_(2).svg" />
           <caption>
             <url href="https://commons.wikimedia.org/wiki/File:Dragon_curve_iterations_(2).svg">Source</url>
           </caption>
         </figure>
-      </solution>
+      </solution> -->
     </activity>
 
 

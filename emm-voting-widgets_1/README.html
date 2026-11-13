@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="emm-voting-widgets-chapter-7">EMM voting widgets (Chapter
+7)</h1>
+<p>Two self-contained JavaScript widgets for <em>Explorations in Modern
+Mathematics</em>, Chapter 7. No dependencies, no build step, and every
+style is scoped, so nothing leaks into the PreTeXt page.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Section</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>two-cand-lab.js</code></td>
+<td>7.1</td>
+<td>Two-candidate systems. Students set votes, pick a system, predict
+whether it is anonymous, neutral, monotone, and never ties, then check.
+The lab tries every possible profile (up to 512) and shows a
+counterexample they can load with one tap. Includes Toby’s table as a
+build-your-own system.</td>
+</tr>
+<tr>
+<td><code>vote-lab.js</code></td>
+<td>7.2, 7.3</td>
+<td>Preference-schedule lab. Majority rule, plurality, Borda, pairwise
+comparisons, instant runoff, Condorcet winner and loser, and a summary
+that flags criteria failures. Check-your-answers mode or explore mode.
+Tools: edit the schedule, withdraw candidates (IIA), the monotonicity
+experiment, random practice elections.</td>
+</tr>
+<tr>
+<td><code>voting-widgets.ptx</code></td>
+<td>7.1 to 7.3</td>
+<td>Ready-to-paste <code>&lt;interactive&gt;</code> snippets (with
+placement notes) and 12 companion exercises.</td>
+</tr>
+<tr>
+<td><code>vote-lab.html</code>, <code>two-cand-lab.html</code></td>
+<td></td>
+<td>Standalone preview pages.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td></td>
+<td>Engine tests (book tables + every real-election figure) and browser
+tests.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="embedding-in-pretext">Embedding in PreTeXt</h2>
+<ol type="1">
+<li>Copy <code>vote-lab.js</code> and <code>two-cand-lab.js</code> into
+the external directory (the snippets assume
+<code>external/js/</code>).</li>
+<li>Paste a snippet from <code>voting-widgets.ptx</code>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">interactive</span> <span class="ot">xml:id=</span><span class="st">&quot;int-votelab-irv&quot;</span> <span class="ot">platform=</span><span class="st">&quot;javascript&quot;</span> <span class="ot">width=</span><span class="st">&quot;100%&quot;</span> <span class="ot">aspect=</span><span class="st">&quot;1:1.3&quot;</span> <span class="ot">source=</span><span class="st">&quot;js/vote-lab.js&quot;</span>&gt;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">slate</span> <span class="ot">xml:id=</span><span class="st">&quot;votelab-irv&quot;</span> <span class="ot">surface=</span><span class="st">&quot;div&quot;</span>/&gt;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">interactive</span>&gt;</span></code></pre></div>
+<p>The slate’s id chooses the configuration:
+<code>votelab-&lt;name&gt;</code> or <code>twocand-&lt;name&gt;</code>.
+Ids must be unique in the book, so to reuse a configuration add a suffix
+after an underscore, e.g. <code>votelab-irv_review</code>. The widgets
+resize their own iframe through <code>window.frameElement</code>, so
+<code>@aspect</code> only sets the first paint. They follow PreTeXt’s
+dark mode.</p>
+<p>Other ways to place an instance (standalone pages, Runestone,
+etc.):</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> data-vote-lab</span><span class="op">=</span><span class="st">&quot;irv&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> data-vote-lab</span><span class="op">=</span><span class="st">&#39;{&quot;preset&quot;:&quot;burlington-2009&quot;,&quot;methods&quot;:[&quot;irv&quot;,&quot;pairwise&quot;],&quot;mode&quot;:&quot;explore&quot;}&#39;</span><span class="dt">&gt;&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="dt">&gt;</span>(<span class="bu">window</span><span class="op">.</span><span class="at">VOTE_LAB_QUEUE</span> <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">VOTE_LAB_QUEUE</span> <span class="op">||</span> [])<span class="op">.</span><span class="fu">push</span>({ <span class="dt">target</span><span class="op">:</span> <span class="st">&#39;myDiv&#39;</span><span class="op">,</span> <span class="dt">config</span><span class="op">:</span> <span class="st">&#39;irv&#39;</span><span class="op">,</span> <span class="dt">tools</span><span class="op">:</span> [<span class="st">&#39;raise&#39;</span><span class="op">,</span> <span class="st">&#39;withdraw&#39;</span>] })<span class="op">;</span><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
+<h2 id="built-in-configurations">Built-in configurations</h2>
+<p><strong><code>votelab-…</code></strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Opens on</th>
+<th>Tabs</th>
+<th>Tools</th>
+<th>Put it after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plurality-borda</code></td>
+<td>Table 7.2.10</td>
+<td>majority, plurality, Borda, summary</td>
+<td>edit, random</td>
+<td>Activity 7.2.12</td>
+</tr>
+<tr>
+<td><code>lakes</code></td>
+<td>Table 7.3.2</td>
+<td>all</td>
+<td>edit</td>
+<td>Activity 7.3.1</td>
+</tr>
+<tr>
+<td><code>pairwise</code></td>
+<td>Table 7.2.10</td>
+<td>pairwise, summary</td>
+<td>withdraw</td>
+<td>Exploration 7.3.7</td>
+</tr>
+<tr>
+<td><code>iia</code></td>
+<td>Table 7.3.10</td>
+<td>pairwise, plurality, Borda, IRV, summary</td>
+<td>withdraw</td>
+<td>Investigation 7.3.9</td>
+</tr>
+<tr>
+<td><code>irv</code></td>
+<td>Table 7.3.18</td>
+<td>IRV, pairwise, summary</td>
+<td>raise</td>
+<td>Activity 7.3.21</td>
+</tr>
+<tr>
+<td><code>alaska</code></td>
+<td>Alaska 2022 special (explore mode)</td>
+<td>all</td>
+<td>withdraw, raise</td>
+<td>Investigation 7.3.25</td>
+</tr>
+<tr>
+<td><code>practice</code></td>
+<td>a random election</td>
+<td>all</td>
+<td>random</td>
+<td>7.3 exercises</td>
+</tr>
+<tr>
+<td><code>sandbox</code></td>
+<td>Table 7.2.10, every preset</td>
+<td>all</td>
+<td>all</td>
+<td>anywhere</td>
+</tr>
+</tbody>
+</table>
+<p>Any preset name also works as a configuration
+(<code>votelab-burlington-2009</code>).</p>
+<p><strong><code>twocand-…</code></strong>: <code>systems</code>
+(majority, minority, dictatorship, imposed), <code>toby</code> (Table
+7.1.8, plus the four systems for comparison), <code>real</code>
+(weighted votes, districts, supermajority, majority),
+<code>all</code>.</p>
+<p><strong>Config keys (vote lab):</strong> <code>preset</code>,
+<code>presets</code> (array, <code>"all"</code>, <code>"book"</code>,
+<code>"real"</code>), <code>methods</code> (<code>majority</code>,
+<code>plurality</code>, <code>borda</code>, <code>pairwise</code>,
+<code>irv</code>, <code>summary</code>), <code>mode</code>
+(<code>"check"</code> or <code>"explore"</code>), <code>tools</code>
+(<code>edit</code>, <code>random</code>, <code>withdraw</code>,
+<code>raise</code>), <code>title</code>, <code>tab</code>,
+<code>random</code> (start on a random election), <code>seed</code>,
+<code>borda</code> (<code>"split"</code> or <code>"zero"</code>),
+<code>theme</code> (<code>"light"</code> or <code>"dark"</code> to
+override).</p>
+<p><strong>Config keys (two-candidate lab):</strong>
+<code>systems</code>, <code>system</code>, <code>cands</code>
+(e.g. <code>[["A","Andy"],["M","Michael"]]</code>), <code>voters</code>
+(a number or a list of names), <code>table</code>
+(e.g. <code>{"AMM":"A"}</code>), <code>profile</code>
+(e.g. <code>"AMM"</code>), <code>title</code>, <code>theme</code>.</p>
+<h2 id="presets">Presets</h2>
+<p>Book: Tables 7.2.10, 7.2.14, 7.2.19, 7.3.2, 7.3.5, 7.3.10, 7.3.18,
+the Activity 7.3.21 switch, 7.3.24, 7.3.26.</p>
+<p>Real: Alaska 2022 special and general (Clelland 2024, Tables 4 and
+8), Burlington 2009 and Minneapolis Ward 2 2021 (McCune and McCune 2021,
+Tables 1 and 2), Florida 2000 (certified first-choice totals). Sources
+are linked inside the widget.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li><strong>Ties.</strong> IRV eliminates every candidate tied for
+fewest first-place votes at once (Definition 7.3.16). One consequence
+the tests document: with that rule, IRV <em>can</em> elect a Condorcet
+loser (two tied candidates leave together). Random practice elections
+avoid such ties.</li>
+<li><strong>IRV order.</strong> After a winner has a majority, the lab
+keeps eliminating (shown faded) only to finish the societal order.</li>
+<li><strong>Partial ballots</strong> (real elections only). Head to
+head, a ranked candidate beats an unranked one, and two unranked
+candidates are no preference. In IRV a ballot with no remaining choice
+is exhausted, and a majority means a majority of active ballots. In
+Borda, unranked candidates split the leftover points (set
+<code>borda: "zero"</code> to give them 0); every winner in the presets
+is the same either way.</li>
+<li><strong>Monotonicity experiment.</strong> Moves one candidate up one
+place (or to the top) on some ballots of one column, splitting the
+column if needed, and compares winners before and after. It flags an
+upward failure (the helped winner loses) and a downward one (a candidate
+who drops one place goes from losing to winning).</li>
+<li><strong>Answer checking.</strong> Numbers accept commas, decimals,
+and fractions such as <code>5/2</code>. The IRV order accepts any order
+within a group that was eliminated together.</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<pre><code>node tests/engine.test.js        # 438 checks: book tables, real-election figures, invariants
+node tests/two-cand.test.js      # 32 checks, including May&#39;s theorem by brute force for 3 voters
+python3 -m http.server 8765 &amp;    # needed for the iframe-resize checks
+node tests/vote-lab.ui.test.js   # 33 browser checks (Playwright)
+node tests/two-cand.ui.test.js   # 22 browser checks</code></pre>
+</body>
+</html>

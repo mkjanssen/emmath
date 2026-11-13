@@ -62,12 +62,12 @@
           Of the 76,328 citizens of Scranton, suppose 76,327 vote for Stanley, and Dwight votes for Angela. Who wins the election?
         </p>
       </statement>
-      <solution>
+      <!-- <solution>
         <p>
           Angela wins!
         </p>
 
-      </solution>
+      </solution> -->
     </investigation>
 
     <p>
@@ -82,12 +82,12 @@
           Does a dictatorship treat all voters equally? That is, does every vote count <q>the same</q>? Does a dictatorship treat the candidates equally? Explain.
         </p>
       </statement>
-      <solution>
+      <!-- <solution>
         <p>
           It does not. George's special status means the system treats him differently than the other voters.
         </p>
 
-      </solution>
+      </solution> -->
     </exploration>
 
 
@@ -101,13 +101,13 @@
           Does this method treat all of the voters equally? That is, do all votes count the same? Does it treat the candidates equally? That is, could each candidate win, depending on the how the votes come in? Explain.
         </p>
       </statement>
-      <solution>
+      <!-- <solution>
         <p>
           Yes, all voters are treated equally. Each voter has the same amount of influence on the outcome.
           On the other hand, the candidates are not treated equally. One candidate is chosen ahead of time, and the other one has no chance, regardless how the votes come in.
         </p>
 
-      </solution>
+      </solution> -->
     </investigation>
 
     <p>
@@ -252,13 +252,13 @@
           <li>Is Toby's sytem equivalent to any of the other three systems we've investigated thus far? Why or why not?</li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <ol>
           <li>None of the three properties are satisfied. Rows 1 and 3 demonstrate that Barry's system isn't anonymous; rows 1 and 2 demonstrate that it's not monotone; and rows 2 and 3 demonstrate that it's not neutral.</li>
           <li>No. If it were imposed rule, the winner would always be the same. If anyone were a dictator, they would vote for the winner each time. And it's not minority rule, as Michael wins in row 3 despite Buster getting a minority of the vote.</li>
         </ol>
 
-      </solution>
+      </solution> -->
 
     </investigation>
 
@@ -274,7 +274,7 @@
           <li>Which of the three fairness criteria are satisfied by minority rule? Explain clearly for each of your answers.</li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         Here is what we came up with.
         <table xml:id="table-twocandidatefairness">
           <title>
@@ -339,7 +339,7 @@
             </row>
           </tabular>
         </table>
-      </solution>
+      </solution> -->
 
     </investigation>
 
@@ -349,8 +349,10 @@
       Perhaps it is something like:
     </p>
     <blockquote>
-      Each voter should vote for the candidate they want to win the election.
-      Whichever candidate gets the most votes wins the election.
+      <p>
+        Each voter should vote for the candidate they want to win the election.
+        Whichever candidate gets the most votes wins the election.
+      </p>
     </blockquote>
     <p>
       This is known as <term>majority rule</term>.
@@ -363,12 +365,12 @@
           Which of the three fairness criteria does majority rule satisfy? Explain.
         </p>
       </statement>
-      <solution>
+      <!-- <solution>
         <p>
           All of them! It behaves much the same way as minority rule, except now it's helpful to get more votes.
         </p>
 
-      </solution>
+      </solution> -->
 
     </investigation>
 
@@ -429,12 +431,12 @@
         </p>
 
 
-<interactive xml:id="int-votelab-florida" platform="javascript" width="100%" aspect="1:1.2" source="vote-lab.js">
+<!-- <interactive xml:id="int-votelab-florida" platform="javascript" width="100%" aspect="1:1.2" source="vote-lab.js">
           <slate xml:id="votelab-florida" surface="div"/>
           <instructions>
             <p>Check your work on such and such. Enter your counts and winner, then select <q>Check my answers.</q> You can also tap two cells in a column to swap them, change the number of voters, or make a random election to practice on.</p>
           </instructions>
-        </interactive>
+        </interactive> -->
 
 
         <activity>
@@ -1613,7 +1615,9 @@
         </p>
 
         <blockquote>
+        <p>
           After finishing dinner, Sidney Morgenbesser decides to order dessert. The waitress tells him he has two choices: apple pie and blueberry pie. Sidney orders the apple pie. After a few minutes the waitress returns and says that they also have cherry pie at which point Morgenbesser says <q>In that case I'll have the blueberry pie.</q>
+        </p>
         </blockquote>
 
         <p>
@@ -1949,7 +1953,7 @@
 
         <p>
           In this section, we'll examine one last (new) voting system, called <term>instant runoff voting</term> (IRV) or <term>ranked choice voting</term> (RCV).
-        <aside>The nonpartisan election advocacy group, FairVote, refers to this system as RCV. I prefer calling the system <em>instant runoff</em>; the non-plurality systems we've looked at for three or more candidates all involve ranking candidates, so I find the term too general.</aside>
+        <aside><p>The nonpartisan election advocacy group, FairVote, refers to this system as RCV. I prefer calling the system <em>instant runoff</em>; the non-plurality systems we've looked at for three or more candidates all involve ranking candidates, so I find the term too general.</p></aside>
         This system was proposed in the mid-1800s by Thomas Hare, and has slowly grown in popularity.
         Other than plurality, it is likely the most widely used system for choosing elected officials in the U.S.
         For example, the <url href="http://vote.minneapolismn.gov/rcv/index.htm">City of Minneapolis</url> uses IRV for its city-wide elections, and <url href="http://www.rcvmaine.com">Maine uses it for all state-wide elections</url>, including, for the first time in 2020, for the <url href="https://www.huffpost.com/entry/maine-ranked-choice-voting-2020_n_5d72ca74e4b06451356df0f3">general election for president</url>.
@@ -2223,7 +2227,7 @@
 
           <p>
             In an election with more than two candidates, it is impossible for a voting system to satisfy monotonicity, neutrality, anonymity, IIA, the majority criterion, and the CWC.
-          <aside>Technically, we also need to assume that the votes matter (not imposed rule), and that there is no dictator.</aside>
+          <aside><p>Technically, we also need to assume that the votes matter (not imposed rule), and that there is no dictator.</p></aside>
           </p>
         </assemblage>
 

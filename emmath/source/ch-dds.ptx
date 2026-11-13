@@ -112,7 +112,7 @@
           </li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <ol>
           <li>Just using the recursive formula provided in
             <xerf ref="eq-recursive-games" />, we could find the number of years it would take Joris to accumulate 500 board games by generating the terms of the sequence and seeing when it passes 500. We would do this by first finding <m>G_1</m>, then <m>G_1</m> to find <m>G_2</m>, then using <m>G_2</m> to find <m>G_3</m>, etc.
@@ -121,7 +121,7 @@
           <li>An explicit formula is given by <m>G_t = 37 + 8t</m>. Observe that <m>G_1 = 37 + 8\cdot 1 = 45</m>, <m>G_2 = 37 + 8\cdot 2 = 37 + 16 = 53</m>, and <m>G_3 = 38 + 8\cdot 3 = 61</m>.</li>
         </ol>
 
-      </solution>
+      </solution> -->
 
     </activity>
 
@@ -148,7 +148,7 @@
           <li>In 2-3 sentences, clearly articulate at least one shortcoming of extrapolating using linear models.</li>
         </ol>
       </statement>
-      <solution>
+      <!-- <solution>
         <ol>
           <li>Since she is 39 inches tall when she is 4, she should be 41.25 inches tall when she is 5, and 43.5 inches tall when she is 6.</li>
           <li>We can recursively describe her height <m>t</m> years from now by <m>H_t = H_{t-1} + 2.25</m> for <m>t\ge 1</m>.</li>
@@ -157,7 +157,7 @@
           <li>Almost nothing changes linearly over a long enough time scale. So while linear models are helpful on short time scales, they eventually become unreliable.</li>
         </ol>
 
-      </solution>
+      </solution> -->
 
     </activity>
 
@@ -305,7 +305,7 @@
             </input>
           </sage>
         </statement>
-        <solution>
+        <!-- <solution>
           <ol>
             <li>We have <m>P_2 = P_1 + 0.1\cdot P_1 = 1.1\cdot P_1.</m> Similarly, <m>P_3 = P_2 + 0.1\cdot P_2 = 1.1\cdot P_2</m>.</li>
             <li>We may reasonably extrapolate that <m>P_t = 1.1\cdot P_{t-1}</m>.</li>
@@ -314,7 +314,7 @@
             <li>You should notice that the curve grows more slowly if <m>r \lt 0.1</m>, and more quickly if <m>r \gt 0.1</m>.</li>
           </ol>
 
-        </solution>
+        </solution> -->
 
       </exploration>
 
@@ -357,7 +357,7 @@
           </sage>
         </statement>
 
-        <solution>
+        <!-- <solution>
           <ol>
             <li>As <m>P_t</m> gets closer and closer to <m>K</m>, the ratio <m>P_t/K</m> approaches 1.</li>
             <li>Since <m>P_t/K</m> is approaching 1, <m>1-P_t/K</m> approaches <m>1-1=0</m>.</li>
@@ -366,7 +366,7 @@
             <li>Suspicion confirmed!</li>
           </ol>
 
-        </solution>
+        </solution> -->
 
 
       </exploration>
@@ -453,10 +453,11 @@
             Let's start by assuming that <m>H_0 = 20</m> and <m>L_0 = 35</m>. That is, we begin with 20 hares and 35 lynxes.
             Let's further assume that <m>a = c = 0.001167</m>, <m>b = 0.05</m>, and <m>d = 0.0583</m> (parameters scaled by 12 months).
           </p>
+          
           <ol>
-            <li>Compute <m>H_1, H_2, L_1,</m> and <m>L_2</m>. What seems to be happening to the two populations? Confirm using the Sage cell below, which will display the first ten months' worth of predictions, or explore <url href="https://docs.google.com/spreadsheets/d/1sFOHJ-LNA39Ydj_GDg69XhtNwWVtpWNweBT5IBzjJGo/edit?usp=sharing">this spreadsheet</url>. Note that the hare population is given by the blue dots and the lynx population by the red.
+            <li>Compute <m>H_1, H_2, L_1,</m> and <m>L_2</m>. What seems to be happening to the two populations? Confirm using the widget below, which will display the first ten months' worth of predictions. Note that the hare population is given by the blue dots and the lynx population by the red.
 
-              <sage>
+              <!-- <sage>
                 <input>
                 H_0 = 10 # This is the initial hare population
                 L_0 = 10 # This is the initial lynx population
@@ -488,49 +489,29 @@
                 p
                 </input>
               </sage>
+             -->
+             
+             <interactive xml:id="dds-predprey-activity" platform="javascript"
+                          source="dds-lab.js" width="100%" aspect="4:5">
+               <slate xml:id="dds-predprey-activity-slate" surface="div"/>
+             </interactive>
 
             </li>
             <li>The interaction coefficients translate to a decrease in the lynx population and an increase in the hare population. What do you expect to happen if we increase it from 0.014 to 0.05?</li>
             <li>
-              Test your suspicion using the Sage cell below, or <url href="https://docs.google.com/spreadsheets/d/1sFOHJ-LNA39Ydj_GDg69XhtNwWVtpWNweBT5IBzjJGo/edit?usp=sharing">this spreadsheet</url>.
-              <sage>
-                <input>
-                H_0 = 10 # This is the initial hare population
-                L_0 = 10 # This is the initial lynx population
-                a = 0.05 # This represents the predation rate
-                b=0.6 # Growth rate of hares
-                c=a # This represents the predation rate
-                d=0.7 # death rate of lynx
-                nperiod=12
-                def H(n):
-                if n==0:
-                return H_0
-                else:
-                return H(n-1) + (b*H(n-1)-a*L(n-1)*H(n-1))/nperiod
-
-                def L(n):
-                if n==0:
-                return L_0
-                else:
-                return L(n-1) + (c*L(n-1)*H(n-1)-d*L(n-1))/nperiod
-                time=10
-                nn=range(time)
-                HH = [H(n) for n in nn]
-                LL = [L(n) for n in nn]
-                nH = list(zip(nn, HH))
-                nL = list(zip(nn, LL))
-                H_dots = points(nH, color='blue')
-                L_dots = points(nL, color='red')
-                p = H_dots + L_dots
-                p
-                </input>
-              </sage>
+              Test your suspicion using the widget below.
+              <interactive xml:id="dds-predprey-part2" platform="javascript"
+                           source="dds-lab.js" width="100%" aspect="4:5">
+                <slate xml:id="dds-predprey-part2-slate" surface="div"/>
+              </interactive>
             </li>
             <li>
-              Qualitatively describe the dynamics displayed in the Sage output in the previous question.
+              Qualitatively describe the dynamics displayed in the widget output in the previous question.
             </li>
 
           </ol>
+          
+
 
 
 
@@ -650,12 +631,16 @@
             <li>What is <m>S_0</m>?</li>
             <li>Let's assume that <m>a = 0.1</m> and <m>b = 0.0001</m>. Compute <m>S_1, I_1</m>, and <m>R_1</m>.</li>
             <li>Use your answer to the previous part to compute <m>S_2, I_2</m>, and <m>R_2</m>.</li>
-            <li>Now check your work using <url href="https://docs.google.com/spreadsheets/d/153LO2O21_TwEYyODq2Km90oRrilLEpfYmgb8w3AJSQo/edit?usp=sharing">this spreadsheet</url> (download a copy to your device and edit it there).</li>
+            <li>Now check your work using the widget below.</li>
           </ol>
+          <interactive xml:id="dds-sir-activity" platform="javascript"
+                       source="dds-lab.js" width="100%" aspect="4:5">
+            <slate xml:id="dds-sir-activity-slate" surface="div"/>
+          </interactive>
         </statement>
       </activity>
 
-      <investigation>
+      <!-- <investigation>
         <statement>
           <p>
             In this and the following activity, we'll use the spreadsheet <url href="https://docs.google.com/spreadsheets/d/153LO2O21_TwEYyODq2Km90oRrilLEpfYmgb8w3AJSQo/edit?usp=sharing">found here</url>.
@@ -663,11 +648,11 @@
             What do you notice? What do you wonder? Give at least 2-3 observations or questions.
           </p>
         </statement>
-      </investigation>
+      </investigation> -->
 
       <p>
         The COVID-19 pandemic introduced many people to a quantity called <m>r_0</m>.
-      <aside>Read <q>R-naught</q> or <q>R-zero</q>.</aside>
+      <aside><p>Read <q>R-naught</q> or <q>R-zero</q>.</p></aside>
       This is known as the <term>basic reproduction number</term>, and is the expected number of new infections <em>directly generated</em> by a single case.
       So, if Sam were to get COVID-19, <m>r_0</m> would be the expected number of people Sam would <em>directly</em> infect.
       We would then expect each of <em>them</em> to infect another <m>r_0</m> people, and so on.
@@ -707,12 +692,10 @@
             <li>The Delta variant of COVID-19 has <m>r_0 \approx 5.1</m>. If I am infected with the Delta variant, approximately how many new cases will I cause within a month?</li>
             <li>The Omicron variant of COVID-19 has an estimated <m>r_0 \approx 10</m> (note that this is being written in February 2022, just as the first major Omicron wave is subsiding; it should therefore be treated as preliminary). If Sam is infected with the Omicron variant, approximately how many new cases will he cause within a month?</li>
           </ol>
-          <sage>
-            <input>
-            r_0 = ?
-            r_0 + r_0^2 + r_0^3 + r_0^4 + r_0^5 + r_0^6
-            </input>
-          </sage>
+          <interactive xml:id="dds-sir-r0" platform="javascript"
+                       source="dds-lab.js" width="100%" aspect="4:5">
+            <slate xml:id="dds-sir-r0-slate" surface="div"/>
+          </interactive>
         </statement>
       </activity>
 
@@ -727,7 +710,7 @@
         <statement>
           <p>
             One last time, consider the values for the variables we used in
-            <xref ref="act-sirnumbers" />; for reference, this was <m>S_0 = 10000</m>, <m>I_0 = 50</m>, <m>R_0 = 0</m>, <m>a = 0.1</m>, and <m>b = 0.0001</m>. We'll again use the <url href="https://drive.google.com/file/d/1xSJ6KM8x9HVdo9-P4QoUOoSmmfpKmmIQ/view?usp=sharing">Google sheet</url> to answer these questions.
+            <xref ref="act-sirnumbers" />; for reference, this was <m>S_0 = 10000</m>, <m>I_0 = 50</m>, <m>R_0 = 0</m>, <m>a = 0.1</m>, and <m>b = 0.0001</m>. 
           </p>
           <ol>
             <li>What is <m>r_0</m>? (Recall
@@ -738,11 +721,21 @@
               <p>This value is pretty high (though it is approximately the <m>r_0</m> of diseases like measles and chicken pox!), but is convenient for our purposes. Nonetheless, we can still explore the ways in which changes in <m>r_0</m> affect the shape of the curves; our qualitative observations will still apply to real-world situations like the current coronavirus pandemic.</p>
 
 
-              <p>Recall that <m>r_0 \approx \frac{bN}{a}</m> and assume our population size <m>N = 10000</m> and recovery rate <m>a = 0.1</m> are constant. Compute the three values of <m>r_0</m> that result from infection rates of <m>b = 0.00005, 0.0001</m>, and <m>0.0002</m>. In turn, plug these values into the <url href="https://drive.google.com/file/d/1xSJ6KM8x9HVdo9-P4QoUOoSmmfpKmmIQ/view?usp=sharing">Google sheet</url> and comment on the shape of the infection curve: how tall is the spike of infected individuals, and at what time <m>t</m> is it at its highest point?</p>
+              <p>Recall that <m>r_0 \approx \frac{bN}{a}</m> and assume our population size <m>N = 10000</m> and recovery rate <m>a = 0.1</m> are constant. Compute the three values of <m>r_0</m> that result from infection rates of <m>b = 0.00005, 0.0001</m>, and <m>0.0002</m>. In turn, plug these values into the widget and comment on the shape of the infection curve: how tall is the spike of infected individuals, and at what time <m>t</m> is it at its highest point?</p>
+              <interactive xml:id="dds-sir-vary-b" platform="javascript"
+                           source="dds-lab.js" width="100%" aspect="4:5">
+                <slate xml:id="dds-sir-vary-b-slate" surface="div"/>
+              </interactive>
             </li>
 
 
-            <li>Similarly, assuming <m>N = 10000</m> and <m>b = 0.0001</m> are constant, compute the values of <m>r_0</m> that result from <m>a = 0.05, 0.1</m>, and <m>0.2</m>. In turn, plug these values into the <url href="https://drive.google.com/file/d/1xSJ6KM8x9HVdo9-P4QoUOoSmmfpKmmIQ/view?usp=sharing">Google sheet</url> and comment on the shape of the (green) infection curve: how tall is the spike of infected individuals, and at what time <m>t</m> is it at its highest point?</li>
+            <li>Similarly, assuming <m>N = 10000</m> and <m>b = 0.0001</m> are constant, compute the values of <m>r_0</m> that result from <m>a = 0.05, 0.1</m>, and <m>0.2</m>. In turn, plug these values into the widget below and comment on the shape of the (green) infection curve: how tall is the spike of infected individuals, and at what time <m>t</m> is it at its highest point?
+          <interactive xml:id="dds-sir-vary-a" platform="javascript"
+                       source="dds-lab.js" width="100%" aspect="4:5">
+            <slate xml:id="dds-sir-vary-a-slate" surface="div"/>
+          </interactive>
+          </li>
+            
           </ol>
         </statement>
       </exploration>
@@ -791,6 +784,61 @@
         </statement>
       </exercise>
 
+
+<exercise xml:id="ex-dds-pp-check">
+        <statement>
+          <p>Use the Predator<ndash/>Prey Lab with the Activity 4.2.4 values. Before pressing <c>+1</c>, compute <m>H_1</m> and <m>L_1</m> by hand. Then press <c>+1</c> and compare. In the <q>This step</q> box, which number is the hares born in that month, and which is the hares eaten? Which term of Definition 4.2.2 produced each?</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-pp-threshold">
+        <statement>
+          <p>Show that <m>H_{t+1} - H_t = H_t\,(b - aL_t)</m>. Use this to explain why the hare population grows exactly when <m>L_t \lt b/a</m>. Find the matching statement for the lynx. Turn on <q>equilibrium lines</q> and check your answers against the plot: where are the hares when the lynx population turns around?</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-pp-equilibrium">
+        <statement>
+          <p>Choose <q>Start at equilibrium</q> in the Setup menu. What happens, and why? Now change <m>H_0</m> by just 1. Describe what happens over 40 years.</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-pp-phase">
+        <statement>
+          <p>Switch to the phase plane with the Sage-cell start (<m>H_0 = L_0 = 10</m>). In which direction does the point <m>(H_t, L_t)</m> travel? Does the path close up into a loop, or does it spiral? What does that predict for the hare and lynx peaks over many decades, and does Figure 4.2.4 agree?</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-pp-part2">
+        <statement>
+          <p>(Activity 4.2.4, Parts 2<ndash/>4.) With rates shown <q>per year</q>, the baseline run is pinned. Predict what happens when the interaction coefficients <m>a = c</m> increase from <m>0.014</m> to <m>0.05</m> per year. Then make the change and compare with the pinned run: the size of the swings, the time between hare peaks, and the equilibrium values <m>b/a</m> and <m>d/c</m>.</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-sir-conserve">
+        <statement>
+          <p>In the SIR Lab, step through Activity 4.2.6 and watch the <q>check</q> line. Explain using the three equations why <m>S_t + I_t + R_t</m> never changes. Which assumption in Exploration 4.2.5 does this reflect?</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-sir-threshold">
+        <statement>
+          <p>Show that <m>I_{t+1} - I_t = I_t\,(bS_t - a)</m>, so the number infected grows exactly when <m>S_t \gt a/b</m>. Turn on the threshold line and check that the infection curve peaks where <m>S</m> drops below <m>a/b</m>. Explain why <m>a/b = N/r_0</m>, and use it to decide what fraction of a population must be immune before an outbreak with <m>r_0 = 5</m> can no longer grow.</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-sir-pins">
+        <statement>
+          <p>(Exploration 4.2.9.) Pin the infection curve for each of <m>b = 0.00005, 0.0001, 0.0002</m>, and record the height and time of each peak. Repeat for <m>a = 0.05, 0.1, 0.2</m>. Which change moves the peak earlier, and which only changes its height?</p>
+        </statement>
+      </exercise>
+      
+      <exercise xml:id="ex-dds-sir-breakdown">
+        <statement>
+          <p>With <m>b = 0.0002</m>, the lab reports that <m>S</m> becomes negative at <m>t = 6</m>. Use the equation for <m>S_{t+1}</m> to explain what goes wrong when <m>bI_t \gt 1</m>. Why might a model that takes smaller time steps (with rates scaled down to match) avoid this problem?</p>
+        </statement>
+      </exercise>
+      
 
     </exercises>
 

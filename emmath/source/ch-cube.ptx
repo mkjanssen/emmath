@@ -132,9 +132,9 @@
           </p>
           <image xml:id="moving-corner-cubies" width="50%" source="./images/moving_cubies.svg" />
         </statement>
-        <solution>
+        <!-- <solution>
           There are 8 corners, with three stickers each. Since all corners have three stickers, and other cubies have fewer stickers, we can't move a corner cubie to any location other than another corner. But we <em>can</em> move a given corner to any other corner.
-        </solution>
+        <solution> -->
 
 
       </investigation>
@@ -153,9 +153,9 @@
           </p>
           <image xml:id="moving-edge-cubies" width="50%" source="./images/moving_cubies.svg" />
         </statement>
-        <solution>
+        <!-- <solution>
           There are twelve edge cubies, with two stickers each. As was the case with corners, we can only put edge cubies in other edge locations, but we can move a given edge cubie to any other edge.
-        </solution>
+        <solution> -->
 
       </investigation>
 
@@ -174,9 +174,9 @@
           </p>
           <image xml:id="moving-center-cubies" width="50%" source="./images/moving_cubies.svg" />
         </statement>
-        <solution>
+        <!-- <solution>
           Finally, we saw that the six center cubies (each with one sticker) cannot move relative to the others.
-        </solution>
+        <solution> -->
 
       </investigation>
 
@@ -189,9 +189,9 @@
           </statement>
 
         </p>
-        <solution>
+        <!-- <solution>
           Since the centers don't move relative to one another, we can use the centers to tell us where a given cubie goes. For instance, the corner cubie at the corner of the white, red, and blue faces must have a white, red and blue sticker. It is properly oriented when the correct sticker is in each face.
-        </solution>
+        <solution> -->
 
       </assemblage>
 
@@ -480,7 +480,7 @@
           </ol>
           <figure xml:id="fig-solved-cube">
             <interactive xml:id="cube-lab-1-2-3" platform="javascript"
-                         source="cube-lab.js" aspect="4:3" width="600px">
+                         source="cube-lab.js" aspect="4:3" width="100%">
               <slate xml:id="exploring-cube" surface="div"/>
             </interactive>
           </figure>
@@ -530,7 +530,7 @@
           </ol>
           
           <interactive xml:id="cube-lab-order" platform="javascript"
-                       source="cube-lab.js" aspect="4:3" width="600px">
+                       source="cube-lab.js" aspect="4:3" width="100%">
             <slate xml:id="exploring-cube-order" surface="div"/>
           </interactive>
         
@@ -644,7 +644,7 @@
           <xref ref="cube-move-cr" /> moves some of the corners on the front face of the Cube.
         </p>
         <interactive xml:id="cube-lab-1-3-1" platform="javascript"
-                     source="cube-lab.js" aspect="4:3" width="600px">
+                     source="cube-lab.js" aspect="4:3" width="100%">
           <slate xml:id="cube-lab-1-3-1-slate" surface="div"/>
         </interactive>
         <ol>
@@ -723,7 +723,7 @@
           <xref ref="cube-move-er" /> moves some of the edges on the up face of the Cube.
         </p>
         <interactive xml:id="cube-lab-1-3-2" platform="javascript"
-                     source="cube-lab.js" aspect="4:3" width="600px">
+                     source="cube-lab.js" aspect="4:3" width="100%">
           <slate xml:id="cube-lab-1-3-2-slate" surface="div"/>
         </interactive>
         <ol>

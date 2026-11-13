@@ -467,7 +467,7 @@
       
           <figure xml:id="fig-graph-coloring-sandbox">
             <caption>
-              Click a vertex or region to cycle it through the available colours;
+              Click a vertex or region to cycle it through the available colors;
               adjacent pairs that share a colour are joined by a red dashed line.
             </caption>
             <interactive xml:id="int-graph-coloring"
@@ -819,10 +819,10 @@
           </p>
           <p>
             <ol>
-              <li>For which of these is a valid colouring possible with two colours?</li>
+              <li>For which of these is a valid colouring possible with two colors?</li>
               <li>
-                Make a conjecture about which cycles <m>C_n</m> can be coloured with
-                two colours, and explain why your conjecture should hold for
+                Make a conjecture about which cycles <m>C_n</m> can be colored with
+                two colors, and explain why your conjecture should hold for
                 <em>every</em> such <m>n</m>, not just the ones you tried.
               </li>
             </ol>
@@ -840,7 +840,7 @@
           <p>
             <ol>
               <li>
-                Find the fewest colours needed for <m>W_4</m>, <m>W_5</m>,
+                Find the fewest colors needed for <m>W_4</m>, <m>W_5</m>,
                 <m>W_6</m>, and <m>W_7</m>.
               </li>
               <li>
@@ -862,14 +862,14 @@
           <p>
             <ol>
               <li>
-                Convince yourself that three colours are not enough. Which states are
+                Convince yourself that three colors are not enough. Which states are
                 forcing the trouble?
               </li>
               <li>
-                Turn on <q>Show dual graph</q>. Nevada's five neighbours form a cycle.
+                Turn on <q>Show dual graph</q>. Nevada's five neighbors form a cycle.
                 Is that cycle even or odd? Combine this with
                 <xref ref="ex-gc-wheels" /> to explain, without any further
-                trial and error, why this region needs four colours.
+                trial and error, why this region needs four colors.
               </li>
               <li>
                 Since this region is part of the map of the United States, what does
@@ -884,11 +884,11 @@
         <statement>
           <p>
             Now select <q>Upper Midwest</q>. Iowa, like Nevada, is completely
-            surrounded by its neighbours.
+            surrounded by its neighbors.
           </p>
           <p>
             <ol>
-              <li>How many colours does this region need?</li>
+              <li>How many colors does this region need?</li>
               <li>
                 Why does this region behave differently from the western one, even
                 though both are built around a single fully-enclosed state?
@@ -1008,7 +1008,7 @@
       There are several such algorithms, and they are relatively efficient.
       A related question is: given a graph <m>G</m>, is there an efficient algorithm which can produce a cycle that visits each vertex exactly once?
       The answer to this question is currently unknown (as of April 2020), but an active area of research.
-    <aside>This is known as a <term>Hamiltonian cycle</term>.</aside>
+    <aside><p>This is known as a <term>Hamiltonian cycle</term>.</p></aside>
     </p>
 
     <p>
@@ -1019,7 +1019,7 @@
       <idx>tree</idx>
       <p>
         A connected graph <m>T(V,E)</m> that does not contain any cycles is known as a <term>tree</term>.
-      <aside>A graph <m>F(V,E)</m> that does not contain any cycles is known as a <term>forest</term>. Yes, a forest is a collection of trees.</aside>
+      <aside><p>A graph <m>F(V,E)</m> that does not contain any cycles is known as a <term>forest</term>. So yes, a forest is a collection of trees.</p></aside>
       </p>
     </definition>
 
@@ -1160,10 +1160,20 @@
         <li>Continue until all the vertices of the graph are in the tree.</li>
       </ol>
       <p>
-        The algorithm is demonstrated in the video below.
+        The algorithm is demonstrated in the videos below.
       </p>
 
-      <video youtube="QoF1b9t4DGQ" />
+      <figure xml:id="fig-prim-conveyor-video">
+        <caption>Prim<rsq/>s algorithm on the conveyor belts of <xref ref="fig-weightedbelt"/>, including the tie at step 2.</caption>
+        <video xml:id="vid-prim-conveyor" source="./videos/PrimConveyor.mp4"
+               preview="./videos/prim-conveyor-preview.jpg" width="100%" aspect="16:9"/>
+      </figure>
+      
+      <figure xml:id="fig-prim-practice-video">
+        <caption>Prim<rsq/>s algorithm on a graph with 7 vertices. The cheapest edge, <m>EF</m>, joins the tree only at step 4.</caption>
+        <video xml:id="vid-prim-practice" source="./videos/PrimPractice.mp4"
+               preview="./videos/prim-practice-preview.jpg" width="100%" aspect="16:9"/>
+      </figure>
 
     </algorithm>
 

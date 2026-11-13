@@ -73,7 +73,7 @@
 
       </statement>
 
-      <solution>
+      <!-- <solution>
         <ol>
           <li>This is a true proposition.</li>
           <li>This is a false proposition. As an example, <m>\sqrt{21}</m> is not a whole number.</li>
@@ -84,7 +84,7 @@
           <li>This is a false proposition.</li>
         </ol>
 
-      </solution>
+      </solution> -->
 
 
     </activity>
@@ -322,7 +322,7 @@
           <li>Iowa is the tenth largest state in the U.S.A. (by population).</li>
           <li>17 is a prime number.</li>
         </ol>
-        <!-- <solution>
+        <!--  <solution>
               <ol>
                 <li><m>e</m> is a nonnegative real number.</li>
                 <li>Iowa is not the tenth largest state.</li>
@@ -354,7 +354,7 @@
 
       </statement>
 
-      <solution>
+      <!-- <solution>
         <p>We want to emphasize that the truth of the conjunction or disjunction depends <em>only on the truth of the constituent statements</em>. It doesn't matter whether it makes sense semantically to combine the constituents this way.</p>
 
         <ol>
@@ -364,7 +364,7 @@
         </ol>
 
 
-      </solution>
+      </solution> -->
     </exploration>
 
 
@@ -466,15 +466,15 @@
         </ol>
 
       </statement>
-      <!-- 
-    <solution>
+
+    <!-- <solution>
               <p>As with conjunction and disjunction, there need be no causal relationship (or any relationship at all) between the constituents in an implication. To actually deduce the implication, however, usually does require a causal link to be established.</p>
               <ol>
                 <li>This is true.</li>
               </ol>
     
-            </solution>
-     -->
+            </solution> -->
+
 
 
     </exploration>
@@ -787,14 +787,14 @@
           In a certain town lives a barber who only cuts the hair of <em>all</em> people who do not cut their own hair.
           Who cuts the barber's hair?
         </p>
-        <!-- 						<solution>
+						<!-- <solution>
               <p>
                 This is a paradox: if the barber cuts his own hair, we reach a contradiction, as he only cuts the hair of those who do not cut their own hair. On the other hand, if the barber does not cut his own hair, he does by definition.
               </p>
               <p>
                 This sort of self-referential paradox is exactly the sort that we'll study later in this section that led to the foundational crisis referred to in the section title.
               </p>
-            </solution> -->
+            </solution> --> 
       </exploration>
 
       <p>

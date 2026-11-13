@@ -16,7 +16,7 @@
   <today />
 </date>
 
-<edition>Spring 2025 Edition</edition>
+<edition>Spring 2027 Edition</edition>
 <website>
   <name>https://emmath.org</name>
   <address>https://emmath.org</address>
@@ -66,6 +66,14 @@
     </p>
 
 
+  </preface>
+  
+  <preface xml:id="pref-intro-27ed">
+    <title>Note on the Spring 2027 edition</title>
+    <p>
+      The spring 2027 edition contains numerous updates from the previous edition. In addition to fixing some typos and adding some exercises in certain sections, I used Claude Opus 5.5 to help create numerous widgets to enable students to explore the topics in a hands-on way (and, in the case of the Cube, enable instructors to easily show the effects of the algorithms).
+    </p>
+  
   </preface>
 
   <preface xml:id="sec-NoteToStudents">

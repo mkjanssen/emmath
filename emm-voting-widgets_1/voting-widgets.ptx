@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Voting widgets for Chapter 7 of Explorations in Modern Mathematics.
+
+  Setup (once):
+    Copy vote-lab.js and two-cand-lab.js into your external directory, next to
+    cube-lab.js (the snippets below assume  external/js/ ; adjust @source to match).
+
+  How each snippet works:
+    The <slate> xml:id picks the widget configuration: "votelab-irv" loads the
+    built-in "irv" configuration, "twocand-toby" loads "toby", and so on (see the
+    README for the list). Every id must be unique in the book; to reuse a
+    configuration, add a suffix after an underscore, e.g. votelab-irv_review.
+    The widgets resize their own iframe, so @aspect only sets the first-paint size.
+
+  These are fragments: paste each one where its comment says.
+-->
+<pretext-fragments>
+
+<!-- =====================================================================
+     SECTION 7.1  Elections with Two Candidates
+     ===================================================================== -->
+
+<!-- Place inside or right after Investigation 7.1.7 (Toby's system). -->
+<interactive xml:id="int-twocand-toby" platform="javascript" width="100%" aspect="1:1.3" source="js/two-cand-lab.js">
+  <slate xml:id="twocand-toby" surface="div"/>
+  <instructions>
+    <p>The three rows of <xref ref="table-officevote"/> are already filled in. Tap a ballot to change a vote, and tap a cell in the <q>Winner</q> column to fill in the rest of Toby's table. Predict which fairness criteria hold, then check.</p>
+  </instructions>
+</interactive>
+
+<!-- Place right after Investigation 7.1.9. -->
+<interactive xml:id="int-twocand-systems" platform="javascript" width="100%" aspect="1:1.1" source="js/two-cand-lab.js">
+  <slate xml:id="twocand-systems" surface="div"/>
+  <instructions>
+    <p>Use this lab to test your answers to the previous investigation. Choose a system, predict whether it is anonymous, neutral, and monotone, and then check. When a criterion fails, the lab shows a counterexample you can load with one tap.</p>
+  </instructions>
+</interactive>
+
+<!-- Place after Theorem 7.1.12 (May's theorem), or in a short exercises block. -->
+<interactive xml:id="int-twocand-real" platform="javascript" width="100%" aspect="1:1.4" source="js/two-cand-lab.js">
+  <slate xml:id="twocand-real" surface="div"/>
+  <instructions>
+    <p>Three rules for two options that are used in real decisions: weighted votes (shares of stock), districts (the Electoral College), and a supermajority (some constitutional amendments). May's theorem says each must fail at least one criterion. Which?</p>
+  </instructions>
+</interactive>
+
+<exercise xml:id="ex-twocand-toby-monotone">
+  <statement>
+    <p>In the Toby lab, try to fill in the five missing rows so that Toby's system becomes monotone. Explain why no choice of the missing rows can work, using only the three rows Toby gave.</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-twocand-districts">
+  <statement>
+    <p>In the real-world lab, choose <q>Districts.</q> Find a way the nine votes could fall in which a candidate wins with only four of the nine votes. Which fairness criterion does your example show is violated? In the 2000 U.S. presidential election, Al Gore won the national popular vote by 543,895 votes but lost the Electoral College. Explain the connection.</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-twocand-weighted">
+  <statement>
+    <p>Choose <q>Weighted votes.</q> With the starting weights, the lab reports that the system is the same as a dictatorship. Why? Change the weights so that no single voter can decide the election by themselves. Which criteria does your system still fail? (At Meta Platforms, one shareholder controls about 61% of the votes.)</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-twocand-supermajority">
+  <statement>
+    <p>Choose <q>Supermajority.</q> Florida's 2024 Amendment 3 received 55.9% of the vote and failed because amendments need 60%. Which fairness criterion does a 60% rule violate? Now reduce the number of voters to 5. The lab says the rule is neutral. Explain why, and decide whether this contradicts your first answer.</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-twocand-may">
+  <statement>
+    <p>In the Toby lab, clear the table and try to build a three-voter system that is anonymous, neutral, monotone, and never ties, but is <em>not</em> majority rule. What happens? Which theorem explains this?</p>
+  </statement>
+</exercise>
+
+<!-- =====================================================================
+     SECTION 7.2  Plurality and the Borda Count
+     ===================================================================== -->
+
+<!-- Place right after Activity 7.2.12 (Borda count for Dunder Mifflin). -->
+<interactive xml:id="int-votelab-plurality-borda" platform="javascript" width="100%" aspect="1:1.2" source="js/vote-lab.js">
+  <slate xml:id="votelab-plurality-borda" surface="div"/>
+  <instructions>
+    <p>Check your work on <xref ref="expl-dmprez"/>, <xref ref="act-dmprez2"/>, and the first exercise in this section. Enter your counts and winner, then select <q>Check my answers.</q> You can also tap two cells in a column to swap them, change the number of voters, or make a random election to practice on.</p>
+  </instructions>
+</interactive>
+
+<exercise xml:id="ex-votelab-burlington-borda">
+  <statement>
+    <p>In the plurality and Borda lab, choose <q>Burlington, VT, 2009 mayor.</q> These are real ballots, and some voters ranked only one candidate. Find the plurality winner and the Borda winner. Nearly half of the ballots ranked the plurality winner last or not at all. How does that fact explain the Borda result?</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-votelab-florida">
+  <statement>
+    <p>Choose <q>Florida, 2000 presidential vote.</q> Use the lab to check your answers about <xref ref="table-FLvote2000"/>. (The lab uses the certified total for Gore, 2,912,253.) Why does the lab offer only majority rule and plurality for this election?</p>
+  </statement>
+</exercise>
+
+<!-- =====================================================================
+     SECTION 7.3  Pairwise Comparisons and Instant Runoff Voting
+     ===================================================================== -->
+
+<!-- Place right after Activity 7.3.1 (10,000 Lakes Club). -->
+<interactive xml:id="int-votelab-lakes" platform="javascript" width="100%" aspect="1:1.2" source="js/vote-lab.js">
+  <slate xml:id="votelab-lakes" surface="div"/>
+  <instructions>
+    <p>Check each part of <xref ref="act-10klakes"/>. The 10,000 Lakes Club is modeled on Minnesota's 1998 race for governor. The menu also has three real elections with published ranked ballots.</p>
+  </instructions>
+</interactive>
+
+<!-- Place right after Exploration 7.3.7 (pairwise comparisons for Dunder Mifflin). -->
+<interactive xml:id="int-votelab-pairwise" platform="javascript" width="100%" aspect="1:1.2" source="js/vote-lab.js">
+  <slate xml:id="votelab-pairwise" surface="div"/>
+  <instructions>
+    <p>Fill in the winner of each head-to-head matchup, the points, and any Condorcet winner or loser, then check.</p>
+  </instructions>
+</interactive>
+
+<!-- Place right after Investigation 7.3.9. -->
+<interactive xml:id="int-votelab-iia" platform="javascript" width="100%" aspect="1:1.3" source="js/vote-lab.js">
+  <slate xml:id="votelab-iia" surface="div"/>
+  <instructions>
+    <p>Tap a candidate's name to withdraw them and recount. The Summary tab compares the winners with everyone running and after the withdrawal.</p>
+  </instructions>
+</interactive>
+
+<!-- Place right after Activity 7.3.21. -->
+<interactive xml:id="int-votelab-irv" platform="javascript" width="100%" aspect="1:1.3" source="js/vote-lab.js">
+  <slate xml:id="votelab-irv" surface="div"/>
+  <instructions>
+    <p>Use the monotonicity experiment to make the switch described in <xref ref="act-monotonicity-crit"/>: move C up one place for the 3 voters in column 4. The lab compares the winners before and after.</p>
+  </instructions>
+</interactive>
+
+<!-- Place inside Investigation 7.3.25, before part 2. -->
+<interactive xml:id="int-votelab-alaska" platform="javascript" width="100%" aspect="1:1.3" source="js/vote-lab.js">
+  <slate xml:id="votelab-alaska" surface="div"/>
+  <instructions>
+    <p>In August 2022, Alaska used instant runoff voting to fill its seat in the U.S. House. Every tab here shows its full solution. Compare what each method does with the same 188,582 ballots.</p>
+  </instructions>
+</interactive>
+
+<!-- Place in the 7.3 Exercises. -->
+<interactive xml:id="int-votelab-practice" platform="javascript" width="100%" aspect="1:1.2" source="js/vote-lab.js">
+  <slate xml:id="votelab-practice" surface="div"/>
+  <instructions>
+    <p>Each random election is chosen so that at least two methods disagree. Work each method by hand, check, and then make a new one.</p>
+  </instructions>
+</interactive>
+
+<exercise xml:id="ex-votelab-alaska-condorcet">
+  <statement>
+    <p>In the Alaska lab, find the winner under plurality, the Borda count, pairwise comparisons, and instant runoff. Which candidate is the Condorcet winner? Which is the Condorcet loser? Which methods elect the Condorcet winner here?</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-votelab-alaska-monotone">
+  <statement>
+    <p>In the Alaska lab, use the monotonicity experiment to move Mary Peltola to the top of 5,164 ballots in column 4 (voters who ranked only Sarah Palin). Who wins under instant runoff now? Explain, round by round, how gaining support could cost Peltola the election. Then try 5,163 ballots. What changes, and why?</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-votelab-alaska-general">
+  <statement>
+    <p>Choose <q>Alaska, Nov. 2022 general election.</q> The same three candidates ran again three months later. Do the methods still disagree? What changed in the ballots?</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-votelab-minneapolis">
+  <statement>
+    <p>In the head-to-head lab, choose <q>Minneapolis Ward 2, 2021 city council.</q> Find all three head-to-head results. Compare them with <xref ref="table-cwcl"/>. What is unusual about this election, and what does it mean for the method of pairwise comparisons?</p>
+  </statement>
+</exercise>
+
+<exercise xml:id="ex-votelab-burlington-irv">
+  <statement>
+    <p>In the instant runoff lab, choose <q>Burlington, VT, 2009 mayor.</q> Who wins under instant runoff? Who is the Condorcet winner? Use the monotonicity experiment to move Bob Kiss up one place for 300 of the voters in column 7 (Wright, Kiss, Montroll), and then to the top for 450 of the voters who ranked only Wright. What happens to Kiss? After this election, Burlington voters repealed instant runoff voting in 2010.</p>
+  </statement>
+</exercise>
+
+</pretext-fragments>

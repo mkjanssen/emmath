@@ -586,7 +586,7 @@
     </assemblage>
     
     <p>
-      In <xref ref="sec-cx-fractals" />, we noticed that changing our initial complex number <m>z_0</m> could result in markedly different Julia sets.
+      In <xref ref="sec-cx-fractals" />, we noticed that changing our initial complex number <m>c</m> could result in markedly different Julia sets.
       That is, the long-term behavior of the iterates of the function <m>f(z) = z^2+c</m> depended a great deal on the number <m>c</m>.
       This is an example of the pheonomenon known as <em>sensitive dependence on initial conditions</em>.      
     </p>

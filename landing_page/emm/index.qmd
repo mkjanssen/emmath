@@ -7,7 +7,7 @@ Welcome to the home of _Explorations in Modern Mathematics_, an OER written by [
 
 Version 1 of the text, dated July 2025, is  [here](emm/).
 
-Version 2 of the text, dated November 2026, is [here](v2/). Version 2 contains several updates including:
+Version 2 of the text, dated November 2026, is [here](emm27/). Version 2 contains several updates including:
 
 - clarifications/typos fixed;
 - additional exercises in certain sections;

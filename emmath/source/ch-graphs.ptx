@@ -17,14 +17,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a graph? What are some of the basic ideas and terminology used to describe graphs?</li>
-            <li>What features of the world can graphs help us study?</li>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a graph? What are some of the basic ideas and terminology used to describe graphs?</li>
+          <li>What features of the world can graphs help us study?</li>
 
-          </ol>
-        </statement>
+        </ol>
       </p>
     </assemblage>
 
@@ -60,7 +58,7 @@
         <sidebyside width="80%">
 
           <figure xml:id="fig-bridges">
-            <image xml:id="gt-bridges-art" source="./images/gt-bridges-art.svg" />
+            <image xml:id="gt-bridges-art" source="./images/gt-bridges-art" />
             <caption>The seven bridges (credit: Oscar Levin)</caption>
           </figure>
 
@@ -123,7 +121,7 @@
 
           <caption>One drawing of <m>G</m>.</caption>
 
-          <image xml:id="img-graphexample1" width="35%" source="images/graph01.svg" />
+          <image xml:id="img-graphexample1" width="35%" source="images/graph01" />
         </figure>
 
         As stated above, the most important feature of a graph is the connections it describes.
@@ -135,7 +133,7 @@
 
           <caption>Another drawing of <m>G</m>.</caption>
 
-          <image xml:id="img-graphexample2" width="35%" source="images/graph02.svg" />
+          <image xml:id="img-graphexample2" width="35%" source="images/graph02" />
         </figure>
 
         </p>
@@ -204,7 +202,7 @@
 
             <caption>A graph <m>G</m>.</caption>
 
-            <image xml:id="img-graphexample3" width="50%" source="images/graph03.svg" />
+            <image xml:id="img-graphexample3" width="50%" source="images/graph03" />
           </figure>
           <ol>
             <li>Is <m>G</m> connected? How many components does it have?</li>
@@ -273,14 +271,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What does it mean for a graph to be planar? Are all graphs planar?</li>
-            <li>What does it mean to color a graph's vertices? How can vertex coloring be used to solve applied problems?</li>
-            <li>What does the four color theorem say?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What does it mean for a graph to be planar? Are all graphs planar?</li>
+          <li>What does it mean to color a graph's vertices? How can vertex coloring be used to solve applied problems?</li>
+          <li>What does the four color theorem say?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -385,7 +381,7 @@
             To see what we mean by <q>subdivision</q>, is the following graph planar?
           </p>
           <figure xml:id="fig-subdivision">
-            <image source="./images/subdivision.svg" width="35%" />
+            <image source="./images/subdivision" width="35%" />
           </figure>
         </statement>
       </exploration>
@@ -935,14 +931,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What are paths and cycles?</li>
-            <li>What is a tree?</li>
-            <li>How are trees useful?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What are paths and cycles?</li>
+          <li>What is a tree?</li>
+          <li>How are trees useful?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -970,7 +964,7 @@
 
           <caption>A graph.</caption>
 
-          <image xml:id="img-graphdistance" width="50%" source="images/graph04.svg" />
+          <image xml:id="img-graphdistance" width="50%" source="images/graph04" />
         </figure>
 
         <ol>
@@ -1006,9 +1000,8 @@
     <p>
       One of the major questions in theoretical graph theory is: given a graph <m>G</m>, is there an algorithm that determines whether <m>G</m> contains any cycles?
       There are several such algorithms, and they are relatively efficient.
-      A related question is: given a graph <m>G</m>, is there an efficient algorithm which can produce a cycle that visits each vertex exactly once?
+      A related question is: given a graph <m>G</m>, is there an efficient algorithm which can produce a cycle that visits each vertex exactly once?<fn>This is known as a <term>Hamiltonian cycle</term>.</fn>
       The answer to this question is currently unknown (as of April 2020), but an active area of research.
-    <aside><p>This is known as a <term>Hamiltonian cycle</term>.</p></aside>
     </p>
 
     <p>
@@ -1018,8 +1011,7 @@
     <definition xml:id="def-tree">
       <idx>tree</idx>
       <p>
-        A connected graph <m>T(V,E)</m> that does not contain any cycles is known as a <term>tree</term>.
-      <aside><p>A graph <m>F(V,E)</m> that does not contain any cycles is known as a <term>forest</term>. So yes, a forest is a collection of trees.</p></aside>
+        A connected graph <m>T(V,E)</m> that does not contain any cycles is known as a <term>tree</term>.<fn>A graph <m>F(V,E)</m> that does not contain any cycles is known as a <term>forest</term>. So yes, a forest is a collection of trees.</fn>
       </p>
     </definition>
 
@@ -1047,7 +1039,7 @@
 
               <caption>The graph for Question 1. Is it a tree, or no?</caption>
 
-              <image xml:id="img-tree01" width="50%" source="images/tree01.svg" />
+              <image xml:id="img-tree01" width="50%" source="images/tree01" />
             </figure>
           </li>
 
@@ -1056,7 +1048,7 @@
 
               <caption>The graph for Question 2. Is it a tree, or no?</caption>
 
-              <image xml:id="img-tree02" width="50%" source="images/tree02.svg" />
+              <image xml:id="img-tree02" width="50%" source="images/tree02" />
             </figure>
           </li>
 
@@ -1065,7 +1057,7 @@
 
               <caption>The graph for Question 3. Is it a tree, or no?</caption>
 
-              <image xml:id="img-tree03" width="50%" source="images/tree03.svg" />
+              <image xml:id="img-tree03" width="50%" source="images/tree03" />
             </figure>
           </li>
         </ol>
@@ -1195,7 +1187,7 @@
           <p>
             Is the following graph a tree? Explain.
           </p>
-          <image source="./images/tree-exer01.svg" width="40%" />
+          <image source="./images/tree-exer01" width="40%" />
         </statement>
       </exercise>
 
@@ -1205,7 +1197,7 @@
           <p>
             Is the following graph a tree? Explain.
           </p>
-          <image source="./images/tree-exer02.svg" width="40%" />
+          <image source="./images/tree-exer02" width="40%" />
         </statement>
       </exercise>
 
@@ -1215,7 +1207,7 @@
           <p>
             Is the following graph a tree? Explain.
           </p>
-          <image source="./images/tree-exer03.svg" width="40%" />
+          <image source="./images/tree-exer03" width="40%" />
         </statement>
       </exercise>
 

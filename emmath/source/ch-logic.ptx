@@ -22,14 +22,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a proposition?</li>
-            <li>What are logical connectives? How can they be used to build new propositions?</li>
-            <li>What does it mean for two propositions to be logically equivalent?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a proposition?</li>
+          <li>What are logical connectives? How can they be used to build new propositions?</li>
+          <li>What does it mean for two propositions to be logically equivalent?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -754,14 +752,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What are formal systems?</li>
-            <li>What was Hilbert's goal? How was it resolved?</li>
-            <li>How did Cantor describe infinite sets?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What are formal systems?</li>
+          <li>What was Hilbert's goal? How was it resolved?</li>
+          <li>How did Cantor describe infinite sets?</li>
+        </ol>
       </p>
     </assemblage>
 

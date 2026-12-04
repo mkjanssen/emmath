@@ -18,14 +18,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is congruence modulo <m>m</m>?</li>
-            <li>How can we do arithemtic modulo <m>m</m>?</li>
-            <li>What are some real-world examples of congruence?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is congruence modulo <m>m</m>?</li>
+          <li>How can we do arithemtic modulo <m>m</m>?</li>
+          <li>What are some real-world examples of congruence?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -59,21 +57,19 @@
     </hypothesis>
 
     <assemblage xml:id="thm-divalg">
+      <title>The Division Algorithm</title>
       <idx>division algorithm</idx>
       <idx>dividend</idx>
       <idx>divisor</idx>
       <idx>quotient</idx>
       <idx>remainder</idx>
-      <title>The Division Algorithm</title>
       <p>
-        <statement>
-          Let <m>a</m> and <m>m</m> be integers, with <m>m\gt 0</m>.
-          Then there exist unique integers <m>q,r</m>, <m>0\le r \lt m</m>, such that
-          <me>
-            a = m\cdot q + r.
-          </me>
-          We call <m>a</m> the <term>dividend</term>, <m>m</m> the <term>divisor</term>, <m>q</m> the <term>quotient</term>, and <m>r</m> the <term>remainder</term>.
-        </statement>
+        Let <m>a</m> and <m>m</m> be integers, with <m>m\gt 0</m>.
+        Then there exist unique integers <m>q,r</m>, <m>0\le r \lt m</m>, such that
+        <me>
+          a = m\cdot q + r.
+        </me>
+        We call <m>a</m> the <term>dividend</term>, <m>m</m> the <term>divisor</term>, <m>q</m> the <term>quotient</term>, and <m>r</m> the <term>remainder</term>.
       </p>
     </assemblage>
 
@@ -232,15 +228,13 @@
     <assemblage>
       <title>Questions</title>
       <p>
-        <statement>
-          Consider the following questions, and what they have to do with modular arithmetic.
+        Consider the following questions, and what they have to do with modular arithmetic.
 
-          <ol>
-            <li>What day of the week will it be 62 days from now?</li>
-            <li>What month will it be 40 months from now?</li>
-            <li>What time will it be 27 hours from now?</li>
-          </ol>
-        </statement>
+        <ol>
+          <li>What day of the week will it be 62 days from now?</li>
+          <li>What month will it be 40 months from now?</li>
+          <li>What time will it be 27 hours from now?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -311,13 +305,11 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>How can modular arithmetic be applied to the transmission of information?</li>
-            <li>How does the UPC check digit scheme work? What errors can it detect? What errors can it correct?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>How can modular arithmetic be applied to the transmission of information?</li>
+          <li>How does the UPC check digit scheme work? What errors can it detect? What errors can it correct?</li>
+        </ol>
       </p>
     </assemblage>
 

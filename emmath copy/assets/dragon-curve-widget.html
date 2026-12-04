@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dragon Curve Explorer</title>
+<style>
+  :root{
+    --ink:#1f2933;
+    --muted:#5a6572;
+    --line:#d7dce1;
+    --paper:#ffffff;
+    --accent:#1d6fa5;
+    --accent-dark:#144d73;
+    --newhalf:#e2662d;
+    --bg:#f4f6f8;
+    --focus:#1d6fa5;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 14px 18px;
+  }
+  h1{
+    font-size:1.05rem;
+    margin:0 0 2px;
+    font-weight:700;
+  }
+  p.sub{
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+  }
+  .layout{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .stage{
+    flex:1 1 380px;
+    min-width:280px;
+  }
+  canvas#dragon{
+    width:100%;
+    height:auto;
+    aspect-ratio:1/1;
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:block;
+    touch-action:none;
+  }
+  .side{
+    flex:0 0 250px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  fieldset{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px 12px;
+    margin:0;
+  }
+  legend{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    padding:0 4px;
+  }
+  .fold-canvas-box{
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:6px;
+  }
+  canvas#foldCanvas{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .rule-caption{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin:6px 2px 0;
+    line-height:1.35;
+  }
+  .controls-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+  }
+  .iter-label{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    min-width:90px;
+    font-size:0.9rem;
+  }
+  input[type="range"]{
+    flex:1;
+    accent-color:var(--accent);
+  }
+  .btn-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+  }
+  button{
+    font:inherit;
+    font-size:0.82rem;
+    padding:6px 11px;
+    border-radius:6px;
+    border:1px solid var(--accent);
+    background:var(--paper);
+    color:var(--accent-dark);
+    cursor:pointer;
+    transition:background 0.15s, color 0.15s;
+  }
+  button:hover:not(:disabled){
+    background:var(--accent);
+    color:#fff;
+  }
+  button:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  button.primary{
+    background:var(--accent);
+    color:#fff;
+  }
+  button.primary:hover:not(:disabled){
+    background:var(--accent-dark);
+    border-color:var(--accent-dark);
+  }
+  button:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  table.stats{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.82rem;
+  }
+  table.stats caption{
+    text-align:left;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  table.stats th, table.stats td{
+    text-align:left;
+    padding:3px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  table.stats th{
+    color:var(--muted);
+    font-weight:600;
+    width:58%;
+  }
+  table.stats td{
+    font-variant-numeric:tabular-nums;
+    text-align:right;
+  }
+  .perimeter-note{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:8px;
+    line-height:1.4;
+  }
+  .legend-key{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.76rem;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .swatch{
+    width:14px;
+    height:4px;
+    border-radius:2px;
+    display:inline-block;
+  }
+  @media (prefers-reduced-motion: reduce){
+    * { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dragon Curve Explorer</h1>
+  <p class="sub">Fold a strip of paper in half, over and over, always the same way &mdash; then unfold every crease to a right angle.</p>
+
+  <div class="panel layout">
+    <div class="stage">
+      <canvas id="dragon" width="600" height="600" role="img" aria-label="Dragon curve at the current number of folds"></canvas>
+      <div class="controls-row">
+        <button id="prevBtn" aria-label="One fewer fold">&#9664; Prev</button>
+        <span class="iter-label" id="iterLabel">0 folds</span>
+        <button id="nextBtn" aria-label="One more fold">Next &#9654;</button>
+      </div>
+      <input type="range" id="iterSlider" min="0" max="16" step="1" value="0" aria-label="Number of folds">
+      <div class="btn-row">
+        <button id="animateBtn" class="primary">&#9654; Animate through 0&ndash;13</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+      <div class="legend-key">
+        <span class="swatch" style="background:var(--newhalf)"></span> the newly-folded half added on the most recent step
+      </div>
+    </div>
+
+    <div class="side">
+      <fieldset>
+        <legend>The folding rule</legend>
+        <div class="fold-canvas-box">
+          <canvas id="foldCanvas" width="460" height="170" role="img" aria-label="Diagram of a strip folded in half once, then unfolded to a right angle"></canvas>
+        </div>
+        <p class="rule-caption">Fold the whole strip in half &mdash; always folding the same end over &mdash; then unfold every crease so it opens to exactly 90&deg;. One fold turns a straight strip into one right-angle bend; folding again (before unfolding) doubles the number of creases.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>What's happening, fold by fold</legend>
+        <table class="stats">
+          <caption>Values shown relative to the unfolded strip</caption>
+          <tr><th scope="row">Segments</th><td id="statSegs">1</td></tr>
+          <tr><th scope="row">Segment length</th><td id="statSegLen">1</td></tr>
+          <tr><th scope="row">Total curve length</th><td id="statLen">1</td></tr>
+        </table>
+        <p class="perimeter-note">
+          Every fold doubles the number of segments and halves their length &mdash; so, unlike the Koch snowflake, the <em>total</em> length of the curve never changes. It's the exact same strip of paper the whole time; folding it more just makes its path more tangled. After enough folds the curve starts to fill up a region of the plane without ever crossing itself.
+        </p>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MAX_FOLDS = 16;
+  var ANIMATE_TO = 13;
+
+  var mainCanvas = document.getElementById('dragon');
+  var mctx = mainCanvas.getContext('2d');
+  var foldCanvas = document.getElementById('foldCanvas');
+  var fctx = foldCanvas.getContext('2d');
+
+  var iterSlider = document.getElementById('iterSlider');
+  var iterLabel = document.getElementById('iterLabel');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var animateBtn = document.getElementById('animateBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var statSegs = document.getElementById('statSegs');
+  var statSegLen = document.getElementById('statSegLen');
+  var statLen = document.getElementById('statLen');
+
+  var current = 0;
+  var animating = false;
+  var animTimer = null;
+  var highlightUntil = 0;
+
+  // ---- turn sequence (the "regular paperfolding sequence") -----------
+  //
+  // S(0) = []  (a single straight segment, no turns yet)
+  // S(n) = S(n-1) . [+1] . reverse(negate(S(n-1)))
+  //
+  // This is the standard recursive construction for the sequence of turns
+  // produced by physically folding a strip in half n times and unfolding
+  // every crease to a right angle. +1 = turn one way, -1 = turn the other.
+  function buildTurns(n){
+    var turns = [];
+    for (var k = 0; k < n; k++){
+      var mirrored = turns.slice().reverse().map(function(t){ return -t; });
+      turns = turns.concat([1], mirrored);
+    }
+    return turns;
+  }
+
+  function buildPoints(n){
+    var turns = buildTurns(n);
+    var numSegs = Math.pow(2, n);
+    var pts = [{ x: 0, y: 0 }];
+    var heading = 0; // radians
+    var x = 0, y = 0;
+    for (var i = 0; i < numSegs; i++){
+      x += Math.cos(heading);
+      y += Math.sin(heading);
+      pts.push({ x: x, y: y });
+      if (i < turns.length){
+        heading += turns[i] * (Math.PI / 2);
+      }
+    }
+    return pts;
+  }
+
+  function fitPoints(pts, w, h, margin){
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (var i = 0; i < pts.length; i++){
+      if (pts[i].x < minX) minX = pts[i].x;
+      if (pts[i].x > maxX) maxX = pts[i].x;
+      if (pts[i].y < minY) minY = pts[i].y;
+      if (pts[i].y > maxY) maxY = pts[i].y;
+    }
+    var spanX = Math.max(maxX - minX, 1e-6);
+    var spanY = Math.max(maxY - minY, 1e-6);
+    var scale = Math.min((w - 2 * margin) / spanX, (h - 2 * margin) / spanY);
+    var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    return pts.map(function(p){
+      return {
+        x: w / 2 + (p.x - cx) * scale,
+        y: h / 2 + (p.y - cy) * scale
+      };
+    });
+  }
+
+  // ---- drawing --------------------------------------------------------
+
+  function setupHiDPI(canvas, ctx){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    var w = rect.width || canvas.width;
+    var h = rect.height || canvas.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+
+  function drawMain(){
+    var dims = setupHiDPI(mainCanvas, mctx);
+    var w = dims.w, h = dims.h;
+    mctx.clearRect(0, 0, w, h);
+
+    var rawPts = buildPoints(current);
+    var pts = fitPoints(rawPts, w, h, Math.min(w, h) * 0.08);
+
+    mctx.lineJoin = 'round';
+    mctx.lineCap = 'round';
+    var lw = Math.max(1, Math.min(w, h) * 0.0032);
+
+    var showHighlight = performance.now() < highlightUntil && current > 0;
+    // The newest fold appends [+1, mirrored-copy] after the first half of the
+    // segment list (see buildTurns) -- so the second half of the segments is
+    // exactly what this fold contributed.
+    var splitSeg = showHighlight ? Math.pow(2, current - 1) : -1;
+
+    mctx.beginPath();
+    mctx.strokeStyle = '#144d73';
+    mctx.lineWidth = lw;
+    var started = false;
+    for (var i = 0; i < pts.length - 1; i++){
+      if (splitSeg >= 0 && i >= splitSeg) break;
+      if (!started){ mctx.moveTo(pts[i].x, pts[i].y); started = true; }
+      mctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+    }
+    mctx.stroke();
+
+    if (splitSeg >= 0){
+      mctx.beginPath();
+      mctx.strokeStyle = '#e2662d';
+      mctx.lineWidth = lw * 1.15;
+      started = false;
+      for (i = splitSeg; i < pts.length - 1; i++){
+        if (!started){ mctx.moveTo(pts[i].x, pts[i].y); started = true; }
+        mctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+      }
+      mctx.stroke();
+    }
+  }
+
+  function drawFoldDiagram(){
+    var dims = setupHiDPI(foldCanvas, fctx);
+    var w = dims.w, h = dims.h;
+    fctx.clearRect(0, 0, w, h);
+
+    var margin = w * 0.1;
+
+    // "before": straight strip
+    var y0 = h * 0.24;
+    fctx.strokeStyle = '#c3cad1';
+    fctx.lineWidth = 2;
+    fctx.beginPath();
+    fctx.moveTo(margin, y0);
+    fctx.lineTo(w - margin, y0);
+    fctx.stroke();
+    fctx.fillStyle = '#5a6572';
+    fctx.font = '10px Arial, sans-serif';
+    fctx.textAlign = 'left';
+    fctx.fillText('unfolded strip', margin, y0 - 8);
+
+    // "after": one fold unfolded to a right angle (an L shape, two equal
+    // legs meeting at 90 degrees), positioned with clear space below it
+    // for the caption text
+    var ax = margin, ay = h * 0.64;
+    var bx = margin, by = h * 0.32;
+    var cx2 = w - margin, cy2 = by;
+
+    fctx.strokeStyle = '#144d73';
+    fctx.lineWidth = 3;
+    fctx.lineJoin = 'round';
+    fctx.lineCap = 'round';
+    fctx.beginPath();
+    fctx.moveTo(ax, ay);
+    fctx.lineTo(bx, by);
+    fctx.lineTo(cx2, cy2);
+    fctx.stroke();
+
+    fctx.fillStyle = '#1d6fa5';
+    [{x:ax,y:ay},{x:bx,y:by},{x:cx2,y:cy2}].forEach(function(pt){
+      fctx.beginPath();
+      fctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
+      fctx.fill();
+    });
+
+    // right-angle marker at the crease
+    fctx.strokeStyle = '#5a6572';
+    fctx.lineWidth = 1.2;
+    var mkr = 10;
+    fctx.strokeRect(bx, by, mkr, mkr);
+
+    fctx.fillStyle = '#5a6572';
+    fctx.font = '10px Arial, sans-serif';
+    fctx.textAlign = 'left';
+    fctx.fillText('folded once, then unfolded to 90°', margin, h - 8);
+  }
+
+  // ---- stats ------------------------------------------------------
+
+  function fmt(n){
+    if (Number.isInteger(n)) return n.toLocaleString();
+    return n.toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
+  }
+
+  function sup(n){
+    var map = {0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+    return String(n).split('').map(function(d){ return map[d] || d; }).join('');
+  }
+
+  function updateStats(){
+    var segs = Math.pow(2, current);
+    var segLen = Math.pow(1 / 2, current);
+    statSegs.textContent = current === 0 ? '1' : '2' + sup(current) + ' = ' + fmt(segs);
+    statSegLen.textContent = current === 0 ? '1' : '(1/2)' + sup(current) + ' ≈ ' + fmt(segLen);
+    statLen.textContent = '1 (always)';
+  }
+
+  // ---- UI wiring ----------------------------------------------------
+
+  function render(highlightNew){
+    iterSlider.value = current;
+    iterLabel.textContent = current + (current === 1 ? ' fold' : ' folds');
+    prevBtn.disabled = current <= 0 || animating;
+    nextBtn.disabled = current >= MAX_FOLDS || animating;
+    if (highlightNew && current > 0){
+      highlightUntil = performance.now() + 900;
+      requestAnimationFrame(fadeLoop);
+    } else {
+      highlightUntil = 0;
+    }
+    updateStats();
+    drawMain();
+  }
+
+  function fadeLoop(){
+    drawMain();
+    if (performance.now() < highlightUntil){
+      requestAnimationFrame(fadeLoop);
+    } else {
+      drawMain();
+    }
+  }
+
+  function goTo(n, highlightNew){
+    current = Math.max(0, Math.min(MAX_FOLDS, n));
+    render(!!highlightNew);
+  }
+
+  function stopAnimation(){
+    animating = false;
+    if (animTimer){ clearTimeout(animTimer); animTimer = null; }
+    animateBtn.textContent = '▶ Animate through 0–13';
+    prevBtn.disabled = current <= 0;
+    nextBtn.disabled = current >= MAX_FOLDS;
+    iterSlider.disabled = false;
+  }
+
+  function startAnimation(){
+    animating = true;
+    animateBtn.textContent = '⏹ Stop';
+    iterSlider.disabled = true;
+    current = 0;
+    render(false);
+    step();
+
+    function step(){
+      if (!animating) return;
+      animTimer = setTimeout(function(){
+        if (!animating) return;
+        if (current >= ANIMATE_TO){
+          stopAnimation();
+          return;
+        }
+        current++;
+        render(true);
+        step();
+      }, 750);
+    }
+  }
+
+  prevBtn.addEventListener('click', function(){ if (!animating) goTo(current - 1, false); });
+  nextBtn.addEventListener('click', function(){ if (!animating) goTo(current + 1, true); });
+  iterSlider.addEventListener('input', function(){
+    if (animating) return;
+    goTo(parseInt(iterSlider.value, 10), false);
+  });
+  resetBtn.addEventListener('click', function(){
+    stopAnimation();
+    goTo(0, false);
+  });
+  animateBtn.addEventListener('click', function(){
+    if (animating){
+      stopAnimation();
+    } else {
+      startAnimation();
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    drawMain();
+    drawFoldDiagram();
+  });
+
+  drawFoldDiagram();
+  render(false);
+})();
+</script>
+</body>
+</html>

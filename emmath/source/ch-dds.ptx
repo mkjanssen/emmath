@@ -21,14 +21,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a sequence?</li>
-            <li>How can we use discrete sequences to describe real-world phenomena?</li>
-            <li>What is the difference between a recursive definition and an explicit formula for a discrete sequence?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a sequence?</li>
+          <li>How can we use discrete sequences to describe real-world phenomena?</li>
+          <li>What is the difference between a recursive definition and an explicit formula for a discrete sequence?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -210,7 +208,7 @@
             If possible, determine an explicit formula for the sequence.
           </p>
           <figure xml:id="fig-x-seq">
-            <image xml:id="img-x-seq" source="./images/x.svg" size="15%" />
+            <image xml:id="img-x-seq" source="./images/x" size="15%" />
           </figure>
         </statement>
       </exercise>
@@ -223,7 +221,7 @@
             If possible, determine an explicit formula for the sequence.
           </p>
           <figure xml:id="fig-triangular-seq">
-            <image xml:id="img-triangular-seq" source="./images/triangular.svg" size="45%" />
+            <image xml:id="img-triangular-seq" source="./images/triangular" size="45%" />
           </figure>
         </statement>
       </exercise>
@@ -237,13 +235,11 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a discrete dynamical system? How do they relate to sequences?</li>
-            <li>How can we use discrete dynamical systems to describe real-world phenomena like predator-prey interactions, or the spread of a disease in a population?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a discrete dynamical system? How do they relate to sequences?</li>
+          <li>How can we use discrete dynamical systems to describe real-world phenomena like predator-prey interactions, or the spread of a disease in a population?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -401,8 +397,7 @@
 
       <p>
         We begin with a classic predator-prey model adapted from the <url href="https://www.cds.caltech.edu/~murray/amwiki/index.php/Predator_prey">Feedback Systems Wiki</url> at Caltech.
-        For historical reasons, we let <m>L_t</m> be the size of a population of Canadian lynxes in year <m>t</m> and <m>H_t</m> be the size of a population of snowshoe hares, the lynx's primary prey.
-      <aside>Of course, we can carry out the following analysis using any predator/prey pair.</aside>
+        For historical reasons, we let <m>L_t</m> be the size of a population of Canadian lynxes in year <m>t</m> and <m>H_t</m> be the size of a population of snowshoe hares, the lynx's primary prey.<fn>Of course, we can carry out the following analysis using any predator/prey pair.</fn>
       </p>
 
       <definition xml:id="def-lotkavolterra">
@@ -651,8 +646,7 @@
       </investigation> -->
 
       <p>
-        The COVID-19 pandemic introduced many people to a quantity called <m>r_0</m>.
-      <aside><p>Read <q>R-naught</q> or <q>R-zero</q>.</p></aside>
+        The COVID-19 pandemic introduced many people to a quantity called <m>r_0</m>.<fn>Read <q>R-naught</q> or <q>R-zero</q>.</fn>
       This is known as the <term>basic reproduction number</term>, and is the expected number of new infections <em>directly generated</em> by a single case.
       So, if Sam were to get COVID-19, <m>r_0</m> would be the expected number of people Sam would <em>directly</em> infect.
       We would then expect each of <em>them</em> to infect another <m>r_0</m> people, and so on.

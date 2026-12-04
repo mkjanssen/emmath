@@ -18,13 +18,11 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a fractal?</li>
-            <li>What are some examples of fractals? How can we generate fractals?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a fractal?</li>
+          <li>What are some examples of fractals? How can we generate fractals?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -130,7 +128,7 @@
           View the first few iterations below.
         </p>
         <figure>
-          <image source="./images/Sierpinski_triangle_evolution.svg" />
+          <image source="./images/Sierpinski_triangle_evolution" />
           <caption>
             <url href="https://commons.wikimedia.org/wiki/File:Sierpinski_triangle_evolution.svg">Source</url>
           </caption>
@@ -161,7 +159,7 @@
       </statement>
       <!-- <solution>
         <figure>
-          <image source="./images/Dragon_curve_iterations_(2).svg" />
+          <image source="./images/Dragon_curve_iterations_(2)" />
           <caption>
             <url href="https://commons.wikimedia.org/wiki/File:Dragon_curve_iterations_(2).svg">Source</url>
           </caption>
@@ -222,15 +220,13 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a complex number, and how do we represent them, both geometrically and arithmetically?</li>
-            <li>What is a complex fractal? What are some examples of complex fractals?</li>
-            
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a complex number, and how do we represent them, both geometrically and arithmetically?</li>
+          <li>What is a complex fractal? What are some examples of complex fractals?</li>
+          
 
-          </ol>
-        </statement>
+        </ol>
       </p>
     </assemblage>
 <introduction>
@@ -396,16 +392,14 @@
         <title>Building the <m>a+bi</m> Julia Set</title>
         <idx>Julia Set</idx>
         <p>
-          <statement>
-            We now consider the following process.
-            <ol>
-              <li>Fix a number <m>c=a+bi</m>.</li>
-              <li>Choose any complex number <m>z_0</m>, square it, and add <m>c</m>.</li>
-              <li>Call the new number <m>z_1</m>. That is, <m>z_1 = z_0^2 + c</m>.</li>
-              <li>Produce a new number, <m>z_2 = z_1^2 + c</m>.</li>
-              <li>Repeat.</li>
-            </ol>
-          </statement>
+          We now consider the following process.
+          <ol>
+            <li>Fix a number <m>c=a+bi</m>.</li>
+            <li>Choose any complex number <m>z_0</m>, square it, and add <m>c</m>.</li>
+            <li>Call the new number <m>z_1</m>. That is, <m>z_1 = z_0^2 + c</m>.</li>
+            <li>Produce a new number, <m>z_2 = z_1^2 + c</m>.</li>
+            <li>Repeat.</li>
+          </ol>
         </p>
       </assemblage>
 
@@ -573,15 +567,13 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is Conway's Game of Life?</li>
-            
-            <li>What is <q>sensitive dependence on initial conditions</q>?</li>
-    
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is Conway's Game of Life?</li>
+          
+          <li>What is <q>sensitive dependence on initial conditions</q>?</li>
+  
+        </ol>
       </p>
     </assemblage>
     
@@ -599,18 +591,16 @@
     <assemblage>
       <title>Rules of the Game of Life</title>
       <p>
-        <statement>
-          The Game of Life is played on an infinite, two-dimensional orthogonal grid of square cells.
-          A cell has two possible states: <term>alive</term> and <term>dead</term>.
-          Every cell interacts with its eight <term>neighbors</term>.
-          The population of cells evolves according to the following rules.
-          <ol>
-            <li>A live cell with fewer than two live neighbors dies in the next generation, as though by underpopulation.</li>
-            <li>A live cell with two or three live neighbors lives to the next generation.</li>
-            <li>A live cell with more than three live neighbors dies in the next generation, as though by overpopulation.</li>
-            <li>A dead cell with exactly three live neighbors becomes a live cell in the next generation, as if by reproduction.</li>    
-          </ol>
-        </statement>
+        The Game of Life is played on an infinite, two-dimensional orthogonal grid of square cells.
+        A cell has two possible states: <term>alive</term> and <term>dead</term>.
+        Every cell interacts with its eight <term>neighbors</term>.
+        The population of cells evolves according to the following rules.
+        <ol>
+          <li>A live cell with fewer than two live neighbors dies in the next generation, as though by underpopulation.</li>
+          <li>A live cell with two or three live neighbors lives to the next generation.</li>
+          <li>A live cell with more than three live neighbors dies in the next generation, as though by overpopulation.</li>
+          <li>A dead cell with exactly three live neighbors becomes a live cell in the next generation, as if by reproduction.</li>    
+        </ol>
       </p>
     </assemblage>
     

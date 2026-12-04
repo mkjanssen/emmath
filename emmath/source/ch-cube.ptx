@@ -37,15 +37,13 @@
       <assemblage>
         <title>Motivating Questions</title>
         <p>
-          <statement>
-            In this section, we will explore the following questions.
-            <ol>
-              <li>What does it mean to play?</li>
-              <li>What are the components of the Cube?</li>
-              <li>What are some of the elementary mathematical properties of the Cube?</li>
-            </ol>
+          In this section, we will explore the following questions.
+          <ol>
+            <li>What does it mean to play?</li>
+            <li>What are the components of the Cube?</li>
+            <li>What are some of the elementary mathematical properties of the Cube?</li>
+          </ol>
 
-          </statement>
         </p>
 
       </assemblage>
@@ -130,7 +128,7 @@
           </ol>
           As always, make sure you can explain your answers.
           </p>
-          <image xml:id="moving-corner-cubies" width="50%" source="./images/moving_cubies.svg" />
+          <image xml:id="moving-corner-cubies" width="50%" source="./images/moving_cubies" />
         </statement>
         <!-- <solution>
           There are 8 corners, with three stickers each. Since all corners have three stickers, and other cubies have fewer stickers, we can't move a corner cubie to any location other than another corner. But we <em>can</em> move a given corner to any other corner.
@@ -151,7 +149,7 @@
           </ol>
           As always, make sure you can explain your answers.
           </p>
-          <image xml:id="moving-edge-cubies" width="50%" source="./images/moving_cubies.svg" />
+          <image xml:id="moving-edge-cubies" width="50%" source="./images/moving_cubies" />
         </statement>
         <!-- <solution>
           There are twelve edge cubies, with two stickers each. As was the case with corners, we can only put edge cubies in other edge locations, but we can move a given edge cubie to any other edge.
@@ -172,7 +170,7 @@
           </ol>
           As always, make sure you can explain your answers.
           </p>
-          <image xml:id="moving-center-cubies" width="50%" source="./images/moving_cubies.svg" />
+          <image xml:id="moving-center-cubies" width="50%" source="./images/moving_cubies" />
         </statement>
         <!-- <solution>
           Finally, we saw that the six center cubies (each with one sticker) cannot move relative to the others.
@@ -184,9 +182,7 @@
       <assemblage>
         <title>Question</title>
         <p>
-          <statement>
-            How can you tell when a cubie is in the correct <em>location</em>? How can you tell when it is <em>oriented</em> correctly? Is there a difference?<fn>Does it depend on the cubie?</fn>
-          </statement>
+          How can you tell when a cubie is in the correct <em>location</em>? How can you tell when it is <em>oriented</em> correctly? Is there a difference?<fn>Does it depend on the cubie?</fn>
 
         </p>
         <!-- <solution>
@@ -229,14 +225,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What are faces and layers, and what methods exist for solving them?</li>
-            <li>How can we describe a complex series of Cube moves?</li>
-            <li>What is the order of a Cube move?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What are faces and layers, and what methods exist for solving them?</li>
+          <li>How can we describe a complex series of Cube moves?</li>
+          <li>What is the order of a Cube move?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -280,11 +274,9 @@
       <assemblage>
         <title>Challenge</title>
         <p>
-          <statement>
-            Scramble your Cube. Then solve the white face. If you have not done this before (or even if you have), this may take hours or days, not minutes! <emph>Avoid relying on any outside resources</emph> (including websites, friends, etc.).
+          Scramble your Cube. Then solve the white face. If you have not done this before (or even if you have), this may take hours or days, not minutes! <em>Avoid relying on any outside resources</em> (including websites, friends, etc.).
 
-            When you solve it, congratulations! Then scramble the face and solve it again. Repeat this process until you can reliably do it in just a few minutes. Once you can reliably solve the white face, describe, <emph>in writing</emph>, your methods as clearly and precisely as you can. What challenges did you have to overcome? How did you overcome them?
-          </statement>
+          When you solve it, congratulations! Then scramble the face and solve it again. Repeat this process until you can reliably do it in just a few minutes. Once you can reliably solve the white face, describe, <em>in writing</em>, your methods as clearly and precisely as you can. What challenges did you have to overcome? How did you overcome them?
         </p>
       </assemblage>
 
@@ -320,11 +312,9 @@
       <assemblage>
         <title>Challenge</title>
         <p>
-          <statement>
-            Scramble your Cube and then solve the white layer. As before, this may take hours or days. When you solve it, congratulations! Scramble it and do it again.
+          Scramble your Cube and then solve the white layer. As before, this may take hours or days. When you solve it, congratulations! Scramble it and do it again.
 
-            Once you can reliably solve the white layer, describe, in writing, your methods as clearly and precisely as you can.
-          </statement>
+          Once you can reliably solve the white layer, describe, in writing, your methods as clearly and precisely as you can.
         </p>
       </assemblage>
 
@@ -340,7 +330,7 @@
       <principle xml:id="discussion-verbal-cubie-moves">
         <statement>
           <p>
-            Find a partner. Take turns describing verbally <emph>and without pointing to your Cube</emph> your method for moving a corner cubie to its proper position.
+            Find a partner. Take turns describing verbally <em>and without pointing to your Cube</em> your method for moving a corner cubie to its proper position.
             Similarly, verbally describe your method for moving an edge cubie to its proper position.
           </p>
         </statement>
@@ -364,8 +354,7 @@
         However, as I hope
         <xref ref="discussion-verbal-cubie-moves" /> and
         <xref ref="discussion-written-cubie-moves" /> underscore, a lack of terminology or symbols severely impairs our ability to communicate deep technical ideas.
-        It is with this background that we introduce the following notation, which has become standard in the Cubing community.
-      <aside><p>Indeed, it seems no accident of history that Newton and Leibniz's calculus came about <em>after</em> algebraic notation became standardized.</p></aside>
+        It is with this background that we introduce the following notation, which has become standard in the Cubing community.<fn>Indeed, it seems no accident of history that Newton and Leibniz's calculus came about <em>after</em> algebraic notation became standardized.</fn>
       </p>
 
       <definition xml:id="def-face-names">
@@ -383,7 +372,7 @@
         <xref ref="fig-cube-faces" />.
         </p>
         <figure xml:id="fig-cube-faces">
-          <image xml:id="img-cube-faces" source="./images/faces.svg" width="50%" />
+          <image xml:id="img-cube-faces" source="./images/faces" width="50%" />
         </figure>
       </definition>
 
@@ -429,7 +418,7 @@
             <li>Where is the edge cubie that is blue and orange?</li>
           </ol>
           <figure xml:id="fig-cubie-names">
-            <image xml:id="img-cubie-names" source="./images/cubie_names.svg" width="50%" />
+            <image xml:id="img-cubie-names" source="./images/cubie_names" width="50%" />
             <caption>A scrambled cube.</caption>
           </figure>
           
@@ -572,7 +561,7 @@
         <p>
           Consider the Cube pictured below. What are the colors of the cubie is in the <m>r bd</m> position?
         </p>
-        <image source="./images/scrambled_corners.svg" width="50%" />
+        <image source="./images/scrambled_corners" width="50%" />
       </exercise>
 
       <exercise>
@@ -596,14 +585,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>How can we move the corner cubies so they are in the correct location?</li>
-            <li>How can we describe the movement of the middle <q>slice</q> of our Cube?</li>
-            <li>How can we move the edge cubies so they are in the correct location?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>How can we move the corner cubies so they are in the correct location?</li>
+          <li>How can we describe the movement of the middle <q>slice</q> of our Cube?</li>
+          <li>How can we move the edge cubies so they are in the correct location?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -657,7 +644,7 @@
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
         <!-- <figure xml:id="fig-cube-move-cr">
-          <image xml:id="img-cube-move-cr" source="./images/grey_cube.svg" width="50%" />
+          <image xml:id="img-cube-move-cr" source="./images/grey_cube" width="50%" />
           <caption>A blank cube.</caption>
         </figure> -->
       </statement>
@@ -688,13 +675,13 @@
         </p>
 
         <sidebyside widths="30% 15% 30%" valign="middle">
-          <image source="./images/solved_cube.svg" width="30%" />
+          <image source="./images/solved_cube" width="30%" />
 
           <p>
             <me>\underrightarrow{\quad S_R\quad}</me>
           </p>
 
-          <image source="./images/middle_slice.svg" width="30%" />
+          <image source="./images/middle_slice" width="30%" />
         </sidebyside>
       </statement>
     </definition>
@@ -736,7 +723,7 @@
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
         <!-- <figure xml:id="fig-cube-move-er">
-          <image xml:id="img-cube-move-er" source="./images/grey_cube.svg" width="50%" />
+          <image xml:id="img-cube-move-er" source="./images/grey_cube" width="50%" />
           <caption>A blank cube.</caption>
         </figure> -->
       </statement>
@@ -777,7 +764,7 @@
           <xref ref="fig-scrambled-edges" />. She is so close to solving it! Can you help her finish?
         </p>
         <figure xml:id="fig-scrambled-edges">
-          <image source="./images/scrambled_edges.svg" width="50%" />
+          <image source="./images/scrambled_edges" width="50%" />
         </figure>
       </exercise>
       <exercise>
@@ -787,7 +774,7 @@
           Can you help him finish?
         </p>
         <figure xml:id="fig-edges-corners">
-          <image source="./images/edges-corners.svg" width="50%" />
+          <image source="./images/edges-corners" width="50%" />
         </figure>
       </exercise>
       <exercise>
@@ -797,7 +784,7 @@
           <xref ref="fig-edge-on-bottom" />?
         </p>
         <figure xml:id="fig-edge-on-bottom">
-          <image source="./images/edge_on_bottom.svg" width="50%" />
+          <image source="./images/edge_on_bottom" width="50%" />
         </figure>
       </exercise>
       <exercise>
@@ -809,7 +796,7 @@
           Devise a strategy for putting the corners in the correct locations.
         </p>
         <figure xml:id="fig-scrambled-corners">
-          <image source="./images/scrambled_corners.svg" width="50%" />
+          <image source="./images/scrambled_corners" width="50%" />
         </figure>
       </exercise>
 
@@ -824,14 +811,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>How can we change the orientation of the corner cubies?</li>
-            <li>How can we change the orientation of the edge cubies?</li>
-            <li>How can we apply our four Cube moves to solve the Cube?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>How can we change the orientation of the corner cubies?</li>
+          <li>How can we change the orientation of the edge cubies?</li>
+          <li>How can we apply our four Cube moves to solve the Cube?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -897,7 +882,7 @@
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
         <!-- <figure xml:id="fig-cube-move-co">
-          <image xml:id="img-cube-move-co" source="./images/grey_cube.svg" width="50%" />
+          <image xml:id="img-cube-move-co" source="./images/grey_cube" width="50%" />
           <caption>A blank cube.</caption>
         </figure> -->
       </statement>
@@ -946,7 +931,7 @@
           <li>Practice the move until you can reliably execute it.</li>
         </ol>
         <!-- <figure xml:id="fig-cube-move-eo">
-          <image xml:id="img-cube-move-eo" source="./images/grey_cube.svg" width="50%" />
+          <image xml:id="img-cube-move-eo" source="./images/grey_cube" width="50%" />
           <caption>A blank cube.</caption>
         </figure> -->
       </statement>
@@ -1000,7 +985,7 @@
           Sam is nearly done with his Cube! Which of the Cube moves from this section does he need? How many times will he have to perform it?
         </p>
         <figure xml:id="fig-exercise-co">
-          <image source="./images/co.svg" width="50%" />
+          <image source="./images/co" width="50%" />
         </figure>
       </exercise>
 
@@ -1009,7 +994,7 @@
           Lila is nearly done with her Cube! Which move from this section will be helpful? How should she use it?
         </p>
         <figure xml:id="fig-exercise-eo">
-          <image source="./images/eo-exer.svg" width="50%" />
+          <image source="./images/eo-exer" width="50%" />
         </figure>
       </exercise>
 
@@ -1018,7 +1003,7 @@
           Sam has gotten himself into a bit of a pickle. How can he apply our moves to solve his Cube?
         </p>
         <figure xml:id="fig-exercise-co-move">
-          <image source="./images/co02.svg" width="50%" />
+          <image source="./images/co02" width="50%" />
         </figure>
       </exercise>
 
@@ -1029,7 +1014,7 @@
           Can you achieve this on your Cube?
         </p>
         <figure xml:id="fig-exer-superflip">
-          <image source="./images/superflip.svg" width="50%" />
+          <image source="./images/superflip" width="50%" />
         </figure>
       </exercise>
     </exercises>

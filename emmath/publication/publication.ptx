@@ -60,7 +60,7 @@
   <!-- for printing; set @sides="two" if the printing woudl be two- -->
   <!-- sided.  @pageref="yes/no" controls whether page number are   -->
   <!-- included in cross-references                                 -->
-  <latex print="no" sides="one" font-size="10" draft="no">
+  <latex print="yes" sides="one" font-size="10" draft="no">
     <!-- Control text justification and bottom page behavior: -->
     <page right-alignment="flush" bottom-alignment="ragged" />
     <!-- Add content to \geometry{}: -->
@@ -103,7 +103,7 @@
   <!-- StatCounter requires both values to be set            -->
   <!-- <analytics google-gst="UA-0123456-1" statcounter-project="0123456"
     statcounter-security="0123456"/> -->
-
+<baseurl href="https://emmath.org/emm27/"/>
   </html>
 
   <!-- To use WeBWorK, you need a server.  -->

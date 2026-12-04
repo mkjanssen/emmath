@@ -19,26 +19,24 @@
   <!-- macros for defining latex math shortcuts. It is good practice -->
   <!-- to define these semantically, so that the macro relates to what-->
   <!-- it defines. -->
+  <!-- Removed from macros on 2026-12-02 because they stop the LaTeX/PDF build:    -->
+  <!--   \renewcommand{\labelitemi}{$\diamond$}  (was missing its \renewcommand)     -->
+  <!--   \newcommand{\contentsfinish}{}           (PreTeXt already defines it)       -->
+  <!--   \renewcommand{\cftsecfont}{} and \renewcommand{\cftsecpagefont}{}           -->
+  <!--                                            (tocloft package is not loaded)   -->
+  <!--   \renewcommand{\qedsymbol}{$\checkmark$}   (amsthm package is not loaded)     -->
+  <!--   \renewcommand{\descriptionlabel}, \sectionmark and \subsectionmark        -->
+  <!--   redefinitions (they call \smallcaps, which is undefined, and they would     -->
+  <!--   override PreTeXt's own running heads)                                       -->
   <macros>
-    {\labelitemi}{$\diamond$}
     \def\arraystretch{1.5}
-    \newcommand{\contentsfinish}{}
     \newcommand{\separator}{\begin{center}\rule{\columnwidth}{\arrayrulewidth}\end{center}}
     \newcommand{\tosay}[1]{\begin{center}\text{\fbox{\scriptsize{#1}}}\end{center}}
-    \renewcommand{\cftsecfont}{}
-    \renewcommand{\cftsecpagefont}{}
-    \renewcommand{\descriptionlabel}[1]{\hspace{\labelsep}\smallcaps{#1}}
     \def\oldequation{\equation}
     \def\endoldequation{\endequation}
     \newcommand{\nl}{
     }
     \newcommand{\runin}[1]{\textls[50]{\otherscshape #1}}
-    \renewcommand{\sectionmark}[1]{}
-    \renewcommand{\subsectionmark}[1]{}
-    \renewcommand{\sectionmark}[1]{\markboth{{\thesection}.\ \smallcaps{#1}}{\thesection.\ \smallcaps{#1}}}
-    \renewcommand{\subsectionmark}[1]{}
-    \renewcommand{\sectionmark}[1]{\markboth{{\scriptsize\thesection}.\ \smallcaps{#1}}{}}
-    \renewcommand{\subsectionmark}[1]{}
     %\renewcommand{\headrulewidth}{0pt}
     %\renewcommand{\headrulewidth}{0.5pt}
     \newcommand{\makedefaultsection}[2][true]{
@@ -55,7 +53,6 @@
     \def\Gal{\text{Gal}}
     \def\im{\text{im}}
     \def\normal{\vartriangleleft}
-    \renewcommand{\qedsymbol}{$\checkmark$}
     \def\lcm{{\text{lcm}\,}}
     \newcommand{\q}[1]{{\color{red} {#1}}}
     \newcommand{\startimportant}[1]{\end{[{Hint:} #1]\end}}
@@ -79,7 +76,7 @@
     \usepackage{tikz}
     \usepackage{url}
     \usepackage{tkz-graph}
-    \usepackage{tkz-euclide}
+    <!-- \usepackage{tkz-euclide} -->
     \usetikzlibrary{patterns}
     \usetikzlibrary{positioning}
     \usetikzlibrary{matrix,arrows}

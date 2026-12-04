@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koch Snowflake Explorer</title>
+<style>
+  :root{
+    --ink:#1f2933;
+    --muted:#5a6572;
+    --line:#d7dce1;
+    --paper:#ffffff;
+    --accent:#1d6fa5;
+    --accent-dark:#144d73;
+    --new-seg:#e2662d;
+    --bg:#f4f6f8;
+    --focus:#1d6fa5;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 14px 18px;
+  }
+  h1{
+    font-size:1.05rem;
+    margin:0 0 2px;
+    font-weight:700;
+  }
+  p.sub{
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+  }
+  .layout{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .stage{
+    flex:1 1 380px;
+    min-width:280px;
+  }
+  canvas#snowflake{
+    width:100%;
+    height:auto;
+    aspect-ratio:1/1;
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:block;
+    touch-action:none;
+  }
+  .side{
+    flex:0 0 250px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  fieldset{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px 12px;
+    margin:0;
+  }
+  legend{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    padding:0 4px;
+  }
+  .rule-canvas-box{
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:6px;
+  }
+  canvas#ruleCanvas{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .rule-caption{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin:6px 2px 0;
+    line-height:1.35;
+  }
+  .controls-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+  }
+  .iter-label{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    min-width:74px;
+    font-size:0.9rem;
+  }
+  input[type="range"]{
+    flex:1;
+    accent-color:var(--accent);
+  }
+  .btn-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+  }
+  button{
+    font:inherit;
+    font-size:0.82rem;
+    padding:6px 11px;
+    border-radius:6px;
+    border:1px solid var(--accent);
+    background:var(--paper);
+    color:var(--accent-dark);
+    cursor:pointer;
+    transition:background 0.15s, color 0.15s;
+  }
+  button:hover:not(:disabled){
+    background:var(--accent);
+    color:#fff;
+  }
+  button:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  button.primary{
+    background:var(--accent);
+    color:#fff;
+  }
+  button.primary:hover:not(:disabled){
+    background:var(--accent-dark);
+    border-color:var(--accent-dark);
+  }
+  button:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  table.stats{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.82rem;
+  }
+  table.stats caption{
+    text-align:left;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  table.stats th, table.stats td{
+    text-align:left;
+    padding:3px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  table.stats th{
+    color:var(--muted);
+    font-weight:600;
+    width:58%;
+  }
+  table.stats td{
+    font-variant-numeric:tabular-nums;
+    text-align:right;
+  }
+  .perimeter-note{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:8px;
+    line-height:1.4;
+  }
+  .legend-key{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.76rem;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .swatch{
+    width:14px;
+    height:4px;
+    border-radius:2px;
+    display:inline-block;
+  }
+  .sr-only{
+    position:absolute;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+  @media (prefers-reduced-motion: reduce){
+    * { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Koch Snowflake Explorer</h1>
+  <p class="sub">Watch the replacement rule get applied over and over, and see what happens to the perimeter and area as the iteration grows.</p>
+
+  <div class="panel layout">
+    <div class="stage">
+      <canvas id="snowflake" width="600" height="600" role="img" aria-label="Koch snowflake at the current iteration"></canvas>
+      <div class="controls-row">
+        <button id="prevBtn" aria-label="Previous iteration">&#9664; Prev</button>
+        <span class="iter-label" id="iterLabel">n = 0</span>
+        <button id="nextBtn" aria-label="Next iteration">Next &#9654;</button>
+      </div>
+      <input type="range" id="iterSlider" min="0" max="6" step="1" value="0" aria-label="Iteration level">
+      <div class="btn-row">
+        <button id="animateBtn" class="primary">&#9654; Animate through 0&ndash;5</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+      <div class="legend-key">
+        <span class="swatch" style="background:var(--new-seg)"></span> segments added on the most recent step
+      </div>
+    </div>
+
+    <div class="side">
+      <fieldset>
+        <legend>The replacement rule</legend>
+        <div class="rule-canvas-box">
+          <canvas id="ruleCanvas" width="460" height="160" role="img" aria-label="Diagram of one segment being replaced by four shorter segments with an outward bump"></canvas>
+        </div>
+        <p class="rule-caption">Every straight segment is divided into thirds, and the middle third is replaced by the other two sides of an outward-pointing equilateral triangle. Applying this to <em>every</em> segment is one iteration.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>What's happening, iteration by iteration</legend>
+        <table class="stats">
+          <caption>Values shown relative to the starting triangle</caption>
+          <tr><th scope="row">Number of sides</th><td id="statSides">3</td></tr>
+          <tr><th scope="row">Length of each side</th><td id="statSideLen">1</td></tr>
+          <tr><th scope="row">Perimeter (&times; original)</th><td id="statPerim">1</td></tr>
+          <tr><th scope="row">Area (&times; original)</th><td id="statArea">1</td></tr>
+        </table>
+        <p class="perimeter-note">
+          Each iteration multiplies the number of sides by 4 and the length of each side by 1/3&nbsp;&mdash;&nbsp;so the perimeter is multiplied by 4/3 every time. Keep going forever and the perimeter grows without bound, even though the whole curve stays inside a bounded region and the area converges to a finite number.
+        </p>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MAX_ITER = 6;
+  var ANIMATE_TO = 5;
+
+  var snowCanvas = document.getElementById('snowflake');
+  var sctx = snowCanvas.getContext('2d');
+  var ruleCanvas = document.getElementById('ruleCanvas');
+  var rctx = ruleCanvas.getContext('2d');
+
+  var iterSlider = document.getElementById('iterSlider');
+  var iterLabel = document.getElementById('iterLabel');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var animateBtn = document.getElementById('animateBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var statSides = document.getElementById('statSides');
+  var statSideLen = document.getElementById('statSideLen');
+  var statPerim = document.getElementById('statPerim');
+  var statArea = document.getElementById('statArea');
+
+  var current = 0;
+  var animating = false;
+  var animTimer = null;
+  var highlightUntil = 0; // timestamp; while now < highlightUntil, newly-added segments are drawn in accent color
+  var prevSegCount = 0;
+
+  // ---- geometry -----------------------------------------------------
+
+  // Rotate point p around origin by angle (radians)
+  function rotate(x, y, angle){
+    var c = Math.cos(angle), s = Math.sin(angle);
+    return { x: x * c - y * s, y: x * s + y * c };
+  }
+
+  // Given segment p1->p2, return the 5 points of the Koch replacement:
+  // p1, a, peak, b, p2  (peak bulges to the LEFT of the direction p1->p2,
+  // which is "outward" for a clockwise-wound polygon on a y-down canvas)
+  function kochReplace(p1, p2){
+    var dx = p2.x - p1.x, dy = p2.y - p1.y;
+    var a = { x: p1.x + dx / 3, y: p1.y + dy / 3 };
+    var b = { x: p1.x + 2 * dx / 3, y: p1.y + 2 * dy / 3 };
+    var seg = rotate(dx / 3, dy / 3, -Math.PI / 3);
+    var peak = { x: a.x + seg.x, y: a.y + seg.y };
+    return [p1, a, peak, b, p2];
+  }
+
+  // Build the full point list (and, in parallel, a flag per segment marking
+  // whether that segment was introduced by the MOST RECENT replacement --
+  // i.e. it's one of the two new "peak" sides added going from depth-1 to
+  // depth) for one side of the snowflake at a given depth.
+  //
+  // Why depth===1 marks the newest split: the top-level call (depth = n)
+  // performs the *first* replacement of the raw edge; each recursive call
+  // performs the next one. The calls made with depth===1 are therefore the
+  // deepest ones that still replace anything -- their children get depth=0
+  // and just return two bare points. So a depth===1 call's replacement is
+  // exactly the n-th (final, "most recent") one applied to that stretch of
+  // the curve, and its two middle output segments are the genuinely new bump.
+  function kochBuild(p1, p2, depth){
+    if (depth <= 0) return { points: [p1, p2], flags: [false] };
+    var pts = kochReplace(p1, p2);
+    if (depth === 1){
+      return { points: pts, flags: [false, true, true, false] };
+    }
+    var points = [pts[0]];
+    var flags = [];
+    for (var i = 0; i < 4; i++){
+      var sub = kochBuild(pts[i], pts[i + 1], depth - 1);
+      for (var j = 1; j < sub.points.length; j++) points.push(sub.points[j]);
+      flags = flags.concat(sub.flags);
+    }
+    return { points: points, flags: flags };
+  }
+
+  function trianglePoints(size, cx, cy){
+    // clockwise-wound equilateral triangle (screen coords, y-down) so that
+    // the -60 degree rotation in kochReplace bulges outward
+    var r = size / Math.sqrt(3);
+    var pts = [];
+    for (var k = 0; k < 3; k++){
+      var ang = -Math.PI / 2 + k * (2 * Math.PI / 3); // start pointing up
+      pts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+    }
+    return pts;
+  }
+
+  // Returns { points: [...closed loop, first point NOT repeated...],
+  //           flags: [...one per segment, true = added on the most recent step] }
+  function snowflakeBuild(depth, size, cx, cy){
+    var tri = trianglePoints(size, cx, cy);
+    var points = [];
+    var flags = [];
+    for (var i = 0; i < 3; i++){
+      var p1 = tri[i], p2 = tri[(i + 1) % 3];
+      var side = kochBuild(p1, p2, depth);
+      var sidePts = side.points;
+      if (i > 0) sidePts = sidePts.slice(1);
+      for (var j = 0; j < sidePts.length; j++) points.push(sidePts[j]);
+      flags = flags.concat(side.flags);
+    }
+    points.pop(); // last point duplicates the very first
+    return { points: points, flags: flags };
+  }
+
+  // ---- drawing --------------------------------------------------------
+
+  function setupHiDPI(canvas, ctx){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    var w = rect.width || canvas.width;
+    var h = rect.height || canvas.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+
+  function drawSnowflake(){
+    var dims = setupHiDPI(snowCanvas, sctx);
+    var w = dims.w, h = dims.h;
+    sctx.clearRect(0, 0, w, h);
+
+    var size = Math.min(w, h) * 0.66;
+    var cx = w / 2, cy = h / 2 + Math.min(w, h) * 0.06;
+
+    var built = snowflakeBuild(current, size, cx, cy);
+    var pts = built.points;
+    var flags = built.flags;
+    var showHighlight = performance.now() < highlightUntil;
+
+    // fill
+    sctx.beginPath();
+    sctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) sctx.lineTo(pts[i].x, pts[i].y);
+    sctx.closePath();
+    sctx.fillStyle = 'rgba(29,111,165,0.08)';
+    sctx.fill();
+
+    sctx.lineJoin = 'round';
+    sctx.lineCap = 'round';
+
+    if (showHighlight && flags.length === pts.length){
+      sctx.strokeStyle = '#144d73';
+      sctx.lineWidth = Math.max(1.2, size * 0.0035);
+      drawSegmentsByFlag(pts, flags, false);
+      sctx.strokeStyle = '#e2662d';
+      sctx.lineWidth = Math.max(1.8, size * 0.005);
+      drawSegmentsByFlag(pts, flags, true);
+    } else {
+      sctx.beginPath();
+      sctx.moveTo(pts[0].x, pts[0].y);
+      for (i = 1; i < pts.length; i++) sctx.lineTo(pts[i].x, pts[i].y);
+      sctx.lineTo(pts[0].x, pts[0].y);
+      sctx.lineWidth = Math.max(1.2, size * 0.0035);
+      sctx.strokeStyle = '#144d73';
+      sctx.stroke();
+    }
+  }
+
+  // draw only the segments whose flag matches wantHighlighted; pts is a
+  // closed loop (first point not repeated), flags[i] describes the segment
+  // pts[i] -> pts[(i+1) % pts.length]
+  function drawSegmentsByFlag(pts, flags, wantHighlighted){
+    var n = pts.length;
+    sctx.beginPath();
+    var drawing = false;
+    for (var i = 0; i < n; i++){
+      var nextIdx = (i + 1) % n;
+      if (!!flags[i] === wantHighlighted){
+        if (!drawing){
+          sctx.moveTo(pts[i].x, pts[i].y);
+          drawing = true;
+        }
+        sctx.lineTo(pts[nextIdx].x, pts[nextIdx].y);
+      } else {
+        drawing = false;
+      }
+    }
+    sctx.stroke();
+  }
+
+  function drawRuleDiagram(){
+    var dims = setupHiDPI(ruleCanvas, rctx);
+    var w = dims.w, h = dims.h;
+    rctx.clearRect(0, 0, w, h);
+
+    var margin = w * 0.08;
+    var p1 = { x: margin, y: h * 0.62 };
+    var p2 = { x: w - margin, y: h * 0.62 };
+
+    // faint original segment
+    rctx.strokeStyle = '#c3cad1';
+    rctx.lineWidth = 2;
+    rctx.setLineDash([4, 4]);
+    rctx.beginPath();
+    rctx.moveTo(p1.x, p1.y);
+    rctx.lineTo(p2.x, p2.y);
+    rctx.stroke();
+    rctx.setLineDash([]);
+
+    var pts = kochReplace(p1, p2);
+
+    rctx.strokeStyle = '#144d73';
+    rctx.lineWidth = 3;
+    rctx.lineJoin = 'round';
+    rctx.lineCap = 'round';
+    rctx.beginPath();
+    rctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) rctx.lineTo(pts[i].x, pts[i].y);
+    rctx.stroke();
+
+    // markers at the two division points and the peak
+    rctx.fillStyle = '#1d6fa5';
+    [pts[1], pts[2], pts[3]].forEach(function(pt){
+      rctx.beginPath();
+      rctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+      rctx.fill();
+    });
+
+    // endpoint markers
+    rctx.fillStyle = '#5a6572';
+    [pts[0], pts[4]].forEach(function(pt){
+      rctx.beginPath();
+      rctx.arc(pt.x, pt.y, 2.6, 0, Math.PI * 2);
+      rctx.fill();
+    });
+
+    rctx.fillStyle = '#5a6572';
+    rctx.font = '11px Arial, sans-serif';
+    rctx.textAlign = 'center';
+    rctx.fillText('1/3', (pts[0].x + pts[1].x) / 2, p1.y + 16);
+    rctx.fillText('1/3', (pts[3].x + pts[4].x) / 2, p1.y + 16);
+  }
+
+  // ---- stats ------------------------------------------------------
+
+  function fmt(n){
+    if (Math.abs(n) >= 1000) return n.toLocaleString(undefined, {maximumFractionDigits: 0});
+    if (Number.isInteger(n)) return n.toString();
+    return n.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+  }
+
+  function updateStats(){
+    var sides = 3 * Math.pow(4, current);
+    var sideLen = Math.pow(1 / 3, current);
+    var perim = Math.pow(4 / 3, current);
+    // area of Koch snowflake after n iterations relative to original triangle:
+    // A_n = A_0 * (1 + (3/5) * (1 - (4/9)^n)) [standard closed form, A_0 = 1]
+    var area = 1 + (3 / 5) * (1 - Math.pow(4 / 9, current));
+
+    statSides.textContent = fmt(sides);
+    statSideLen.textContent = current === 0 ? '1' : '(1/3)' + sup(current) + ' ≈ ' + fmt(sideLen);
+    statPerim.textContent = current === 0 ? '1' : '(4/3)' + sup(current) + ' ≈ ' + fmt(perim);
+    statArea.textContent = fmt(area) + (current >= MAX_ITER ? ' (→ 8/5 as n→∞)' : '');
+  }
+
+  function sup(n){
+    var map = {0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+    return String(n).split('').map(function(d){ return map[d] || d; }).join('');
+  }
+
+  // ---- UI wiring ----------------------------------------------------
+
+  function render(highlightNew){
+    iterSlider.value = current;
+    iterLabel.textContent = 'n = ' + current;
+    prevBtn.disabled = current <= 0 || animating;
+    nextBtn.disabled = current >= MAX_ITER || animating;
+    if (highlightNew && current > 0){
+      highlightUntil = performance.now() + 900;
+      requestAnimationFrame(fadeLoop);
+    } else {
+      highlightUntil = 0;
+    }
+    updateStats();
+    drawSnowflake();
+  }
+
+  function fadeLoop(){
+    drawSnowflake();
+    if (performance.now() < highlightUntil){
+      requestAnimationFrame(fadeLoop);
+    } else {
+      drawSnowflake();
+    }
+  }
+
+  function goTo(n, highlightNew){
+    current = Math.max(0, Math.min(MAX_ITER, n));
+    render(!!highlightNew);
+  }
+
+  function stopAnimation(){
+    animating = false;
+    if (animTimer){ clearTimeout(animTimer); animTimer = null; }
+    animateBtn.textContent = '▶ Animate through 0–5';
+    prevBtn.disabled = current <= 0;
+    nextBtn.disabled = current >= MAX_ITER;
+    iterSlider.disabled = false;
+  }
+
+  function startAnimation(){
+    animating = true;
+    animateBtn.textContent = '⏹ Stop';
+    iterSlider.disabled = true;
+    current = 0;
+    render(false);
+    step();
+
+    function step(){
+      if (!animating) return;
+      animTimer = setTimeout(function(){
+        if (!animating) return;
+        if (current >= ANIMATE_TO){
+          stopAnimation();
+          return;
+        }
+        current++;
+        render(true);
+        step();
+      }, 1100);
+    }
+  }
+
+  prevBtn.addEventListener('click', function(){ if (!animating) goTo(current - 1, false); });
+  nextBtn.addEventListener('click', function(){ if (!animating) goTo(current + 1, true); });
+  iterSlider.addEventListener('input', function(){
+    if (animating) return;
+    goTo(parseInt(iterSlider.value, 10), false);
+  });
+  resetBtn.addEventListener('click', function(){
+    stopAnimation();
+    goTo(0, false);
+  });
+  animateBtn.addEventListener('click', function(){
+    if (animating){
+      stopAnimation();
+    } else {
+      startAnimation();
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    drawSnowflake();
+    drawRuleDiagram();
+  });
+
+  // initial paint
+  drawRuleDiagram();
+  render(false);
+})();
+</script>
+</body>
+</html>

@@ -17,13 +17,11 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is truth? What is fact? Is there a difference?</li>
-            <li>What is inductive reasoning? When is it helpful? What are its shortcomings?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is truth? What is fact? Is there a difference?</li>
+          <li>What is inductive reasoning? When is it helpful? What are its shortcomings?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -117,7 +115,7 @@
           <xref ref="fig-dot-game-example" />.
         </p>
         <figure xml:id="fig-dot-game-example">
-          <image source="./images/dot-game-example.svg" width="35%" />
+          <image source="./images/dot-game-example" width="35%" />
         </figure>
         <p>
           However, there is a problem with this drawing: the lines cross! I know, this wasn't one of the rules above, but let's add it.
@@ -197,14 +195,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is deductive reasoning? How does it differ from inductive reasoning?</li>
-            <li>How is deductive reasoning employed in mathematics?</li>
-            <li>What are some strengths and weaknesses of deductive reasoning?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is deductive reasoning? How does it differ from inductive reasoning?</li>
+          <li>How is deductive reasoning employed in mathematics?</li>
+          <li>What are some strengths and weaknesses of deductive reasoning?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -463,7 +459,7 @@
       <exercise>
         <statement>
           <p>
-            While deductive proofs are crucial for the advancement of mathematical knowledge, they can often be complex and hard to understand, even for experts. An extreme example of this arose in the 1970s via the proof of the <url href="https://en.wikipedia.org/wiki/Four_color_theorem">four color theorem</url>. Read about this theorem and the controversy surrounding its proof, and write a one-paragraph summary. What is the current state of the theorem?
+            While deductive proofs are crucial for the advancement of mathematical knowledge, they can often be complex and hard to understand, even for experts. This complexity has been taken to new heights with recent AI-assisted/written <q>proofs</q> of famous matheamtical conjectures such as the Riemann Hypothesis in fall 2026.  Read about this controversy and write a one-paragraph summary. W
           </p>
         </statement>
       </exercise>

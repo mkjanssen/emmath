@@ -126,7 +126,7 @@
           View the first few iterations below.
         </p>
         <figure>
-          <image source="./images/Sierpinski_triangle_evolution.svg" />
+          <image source="./images/Sierpinski_triangle_evolution" />
           <caption>
             <url href="https://commons.wikimedia.org/wiki/File:Sierpinski_triangle_evolution.svg">Source</url>
           </caption>
@@ -156,7 +156,7 @@
       </statement>
       <!-- <solution>
         <figure>
-          <image source="./images/Dragon_curve_iterations_(2).svg" />
+          <image source="./images/Dragon_curve_iterations_(2)" />
           <caption>
             <url href="https://commons.wikimedia.org/wiki/File:Dragon_curve_iterations_(2).svg">Source</url>
           </caption>
@@ -316,7 +316,7 @@
       </p>
 
       <figure xml:id="fig-cx-num-plane">
-        <image xml:id="img-cx-plane" source="./cx-plane.svg" width="75%" /> 
+        <image xml:id="img-cx-plane" source="./cx-plane" width="75%" /> 
       </figure>
 
       <activity xml:id="act-cx-modulus">

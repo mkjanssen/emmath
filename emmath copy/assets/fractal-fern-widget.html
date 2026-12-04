@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractal Fern Explorer</title>
+<style>
+  :root{
+    --ink:#1f2933;
+    --muted:#5a6572;
+    --line:#d7dce1;
+    --paper:#ffffff;
+    --accent:#1d6fa5;
+    --accent-dark:#144d73;
+    --bg:#f4f6f8;
+    --focus:#1d6fa5;
+    --c-stem:#8a5a2b;
+    --c-main:#1f7a3d;
+    --c-left:#2c9e57;
+    --c-right:#5cbf7e;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 14px 18px;
+  }
+  h1{
+    font-size:1.05rem;
+    margin:0 0 2px;
+    font-weight:700;
+  }
+  p.sub{
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+  }
+  .layout{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .stage{
+    flex:1 1 380px;
+    min-width:280px;
+  }
+  canvas#fern{
+    width:100%;
+    height:auto;
+    aspect-ratio:3/4;
+    background:#fbfcfd;
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:block;
+    touch-action:none;
+  }
+  .side{
+    flex:0 0 250px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  fieldset{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px 12px;
+    margin:0;
+  }
+  legend{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    padding:0 4px;
+  }
+  .rule-caption{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin:4px 2px 0;
+    line-height:1.4;
+  }
+  .controls-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+  }
+  .count-label{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  input[type="range"]{
+    flex:1;
+    accent-color:var(--accent);
+  }
+  .btn-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+  }
+  button{
+    font:inherit;
+    font-size:0.82rem;
+    padding:6px 11px;
+    border-radius:6px;
+    border:1px solid var(--accent);
+    background:var(--paper);
+    color:var(--accent-dark);
+    cursor:pointer;
+    transition:background 0.15s, color 0.15s;
+  }
+  button:hover:not(:disabled){
+    background:var(--accent);
+    color:#fff;
+  }
+  button:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  button.primary{
+    background:var(--accent);
+    color:#fff;
+  }
+  button.primary:hover:not(:disabled){
+    background:var(--accent-dark);
+    border-color:var(--accent-dark);
+  }
+  button:focus-visible, input:focus-visible, label:focus-within{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  label.toggle{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.8rem;
+    color:var(--ink);
+    margin-top:8px;
+    cursor:pointer;
+  }
+  table.rules{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.76rem;
+  }
+  table.rules th, table.rules td{
+    text-align:left;
+    padding:3px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  table.rules td.prob{
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    display:inline-block;
+    margin-right:5px;
+    vertical-align:middle;
+  }
+  @media (prefers-reduced-motion: reduce){
+    * { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fractal Fern Explorer</h1>
+  <p class="sub">Not every fractal is built by a fixed replacement rule &mdash; this one emerges from thousands of random points.</p>
+
+  <div class="panel layout">
+    <div class="stage">
+      <canvas id="fern" width="480" height="640" role="img" aria-label="Fractal fern being plotted point by point"></canvas>
+      <div class="controls-row">
+        <span class="count-label" id="countLabel">0 points plotted</span>
+      </div>
+      <div class="btn-row">
+        <button id="playBtn" class="primary">&#9654; Start</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="colorToggle">
+        Color each point by which rule placed it
+      </label>
+    </div>
+
+    <div class="side">
+      <fieldset>
+        <legend>The &ldquo;chaos game&rdquo;</legend>
+        <p class="rule-caption">
+          Start anywhere. Randomly pick one of the four rules below (using their listed probabilities) and apply it to your current point to get the next one. Plot it. Repeat thousands of times. No point is placed &ldquo;on purpose&rdquo; &mdash; but the cloud of points settles into the same fern shape every time.
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>The four rules (Barnsley's fern)</legend>
+        <table class="rules">
+          <tr><th></th><th>does</th><th>chance</th></tr>
+          <tr><td><span class="dot" style="background:var(--c-stem)"></span></td><td>draws the stem</td><td class="prob">1%</td></tr>
+          <tr><td><span class="dot" style="background:var(--c-main)"></span></td><td>shrinks &amp; repeats the whole frond</td><td class="prob">85%</td></tr>
+          <tr><td><span class="dot" style="background:var(--c-left)"></span></td><td>places the left leaflets</td><td class="prob">7%</td></tr>
+          <tr><td><span class="dot" style="background:var(--c-right)"></span></td><td>places the right leaflets</td><td class="prob">7%</td></tr>
+        </table>
+        <p class="rule-caption">Turn on the coloring option above to see exactly which rule is responsible for each part of the fern.</p>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var canvas = document.getElementById('fern');
+  var ctx = canvas.getContext('2d');
+  var playBtn = document.getElementById('playBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var colorToggle = document.getElementById('colorToggle');
+  var countLabel = document.getElementById('countLabel');
+
+  // Barnsley fern IFS: [a, b, c, d, e, f, probability, colorVar]
+  var MAPS = [
+    { a: 0,     b: 0,     c: 0,     d: 0.16,  e: 0, f: 0,    p: 0.01, color: '#8a5a2b' }, // stem
+    { a: 0.85,  b: 0.04,  c: -0.04, d: 0.85,  e: 0, f: 1.6,  p: 0.85, color: '#1f7a3d' }, // main frond
+    { a: 0.2,   b: -0.26, c: 0.23,  d: 0.22,  e: 0, f: 1.6,  p: 0.07, color: '#2c9e57' }, // left leaflet
+    { a: -0.15, b: 0.28,  c: 0.26,  d: 0.24,  e: 0, f: 0.44, p: 0.07, color: '#5cbf7e' }  // right leaflet
+  ];
+  var CUM = (function(){
+    var c = [], sum = 0;
+    for (var i = 0; i < MAPS.length; i++){ sum += MAPS[i].p; c.push(sum); }
+    c[c.length - 1] = 1; // guard against float drift
+    return c;
+  })();
+
+  var x = 0, y = 0;
+  var plotted = 0;
+  var running = false;
+  var rafId = null;
+  var POINTS_PER_FRAME = 250;
+
+  // fern coordinate space roughly x in [-2.4, 2.6], y in [0, 10]
+  var X_MIN = -2.6, X_MAX = 2.8, Y_MIN = 0, Y_MAX = 10.2;
+
+  function setupHiDPI(){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    var w = rect.width || canvas.width;
+    var h = rect.height || canvas.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+
+  var dims = { w: canvas.width, h: canvas.height };
+
+  function toScreen(px, py){
+    var sx = (px - X_MIN) / (X_MAX - X_MIN) * dims.w;
+    var sy = dims.h - (py - Y_MIN) / (Y_MAX - Y_MIN) * dims.h;
+    return { x: sx, y: sy };
+  }
+
+  function pickMap(){
+    var r = Math.random();
+    for (var i = 0; i < CUM.length; i++){
+      if (r <= CUM[i]) return MAPS[i];
+    }
+    return MAPS[MAPS.length - 1];
+  }
+
+  function clear(){
+    dims = setupHiDPI();
+    ctx.clearRect(0, 0, dims.w, dims.h);
+    x = 0; y = 0;
+    plotted = 0;
+    countLabel.textContent = '0 points plotted';
+  }
+
+  function step(){
+    var useColor = colorToggle.checked;
+    for (var i = 0; i < POINTS_PER_FRAME; i++){
+      var m = pickMap();
+      var nx = m.a * x + m.b * y + m.e;
+      var ny = m.c * x + m.d * y + m.f;
+      x = nx; y = ny;
+      var pt = toScreen(x, y);
+      ctx.fillStyle = useColor ? m.color : '#1f7a3d';
+      ctx.fillRect(pt.x, pt.y, 1, 1);
+      plotted++;
+    }
+    countLabel.textContent = plotted.toLocaleString() + ' points plotted';
+    if (running){
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  function start(){
+    if (running) return;
+    running = true;
+    playBtn.textContent = '&#10074;&#10074; Pause';
+    playBtn.innerHTML = '&#10074;&#10074; Pause';
+    rafId = requestAnimationFrame(step);
+  }
+
+  function pause(){
+    running = false;
+    playBtn.innerHTML = '&#9654; Start';
+    if (rafId) cancelAnimationFrame(rafId);
+  }
+
+  playBtn.addEventListener('click', function(){
+    if (running) pause(); else start();
+  });
+
+  resetBtn.addEventListener('click', function(){
+    pause();
+    clear();
+  });
+
+  colorToggle.addEventListener('change', function(){
+    // recoloring existing points isn't practical (we don't store history),
+    // so just clear and restart cleanly under the new mode
+    var wasRunning = running;
+    pause();
+    clear();
+    if (wasRunning) start();
+  });
+
+  window.addEventListener('resize', function(){
+    // re-fit without losing accumulated shape would require replay; simplest
+    // robust behavior is to redraw the axes/canvas at the new size and keep
+    // plotting forward (existing pixels stay, new ones use new dims)
+    dims = setupHiDPI();
+  });
+
+  clear();
+  start();
+})();
+</script>
+</body>
+</html>

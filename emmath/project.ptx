@@ -3,6 +3,6 @@
 <project ptx-version="2">
   <targets>
     <target name="web" format="html" xsl="ibl-modernalgebra-html.xsl" />
-    <target name="print" format="pdf" />
+    <target name="print" format="pdf" xsl="emm-print-latex.xsl" />
   </targets>
 </project>

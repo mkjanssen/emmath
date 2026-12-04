@@ -10,14 +10,12 @@
     <assemblage>
       <title>Motivating Questions</title>
       <p>
-        <statement>
-          In this section, we will explore the following questions.
-          <ol>
-            <li>What is a voting system?</li>
-            <li>What are some common means of choosing winners of elections?</li>
-            <li>What are some drawbacks for these common systems?</li>
-          </ol>
-        </statement>
+        In this section, we will explore the following questions.
+        <ol>
+          <li>What is a voting system?</li>
+          <li>What are some common means of choosing winners of elections?</li>
+          <li>What are some drawbacks for these common systems?</li>
+        </ol>
       </p>
     </assemblage>
 
@@ -411,14 +409,12 @@
       <assemblage>
         <title>Motivating Questions</title>
         <p>
-          <statement>
-            In this section, we will explore the following questions.
-            <ol>
-              <li>How are elections with two candidates different from those with more than two?</li>
-              <li>What is a plurality, and how is it different than a majority?</li>
-              <li>How can we fairly evaluate voting systems with multiple candidates?</li>
-            </ol>
-          </statement>
+          In this section, we will explore the following questions.
+          <ol>
+            <li>How are elections with two candidates different from those with more than two?</li>
+            <li>What is a plurality, and how is it different than a majority?</li>
+            <li>How can we fairly evaluate voting systems with multiple candidates?</li>
+          </ol>
         </p>
       </assemblage>
 
@@ -1175,15 +1171,13 @@
       <assemblage>
         <title>Motivating Questions</title>
         <p>
-          <statement>
-            In this section, we will explore the following questions.
-            <ol>
-              <li>How should head-to-head preferences figure into an election outcome?</li>
-              <li>What is the method of pairwise comparisons? What are its strengths and weaknesses? </li>
-              <li>What is instant runoff voting? What are its strengths and weaknesses?</li>
-              <li>What does Arrow's Theorem say, and what are its consequences for democracy?</li>
-            </ol>
-          </statement>
+          In this section, we will explore the following questions.
+          <ol>
+            <li>How should head-to-head preferences figure into an election outcome?</li>
+            <li>What is the method of pairwise comparisons? What are its strengths and weaknesses? </li>
+            <li>What is instant runoff voting? What are its strengths and weaknesses?</li>
+            <li>What does Arrow's Theorem say, and what are its consequences for democracy?</li>
+          </ol>
         </p>
       </assemblage>
 
@@ -1952,8 +1946,7 @@
 
 
         <p>
-          In this section, we'll examine one last (new) voting system, called <term>instant runoff voting</term> (IRV) or <term>ranked choice voting</term> (RCV).
-        <aside><p>The nonpartisan election advocacy group, FairVote, refers to this system as RCV. I prefer calling the system <em>instant runoff</em>; the non-plurality systems we've looked at for three or more candidates all involve ranking candidates, so I find the term too general.</p></aside>
+          In this section, we'll examine one last (new) voting system, called <term>instant runoff voting</term> (IRV) or <term>ranked choice voting</term> (RCV).<fn>The nonpartisan election advocacy group, FairVote, refers to this system as RCV. I prefer calling the system <em>instant runoff</em>; the non-plurality systems we've looked at for three or more candidates all involve ranking candidates, so I find the term too general.</fn>
         This system was proposed in the mid-1800s by Thomas Hare, and has slowly grown in popularity.
         Other than plurality, it is likely the most widely used system for choosing elected officials in the U.S.
         For example, the <url href="http://vote.minneapolismn.gov/rcv/index.htm">City of Minneapolis</url> uses IRV for its city-wide elections, and <url href="http://www.rcvmaine.com">Maine uses it for all state-wide elections</url>, including, for the first time in 2020, for the <url href="https://www.huffpost.com/entry/maine-ranked-choice-voting-2020_n_5d72ca74e4b06451356df0f3">general election for president</url>.
@@ -2226,8 +2219,7 @@
           <title>Arrow's Impossibility Theorem</title>
 
           <p>
-            In an election with more than two candidates, it is impossible for a voting system to satisfy monotonicity, neutrality, anonymity, IIA, the majority criterion, and the CWC.
-          <aside><p>Technically, we also need to assume that the votes matter (not imposed rule), and that there is no dictator.</p></aside>
+            In an election with more than two candidates, it is impossible for a voting system to satisfy monotonicity, neutrality, anonymity, IIA, the majority criterion, and the CWC.<fn>Technically, we also need to assume that the votes matter (not imposed rule), and that there is no dictator.</fn>
           </p>
         </assemblage>
 
